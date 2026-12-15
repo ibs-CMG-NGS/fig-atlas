@@ -6,8 +6,18 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.1] — 2026-12-15
+
 ### Added
 
+- **Compendium PDF bookmarks**: compiled storyline compendia carry structured PDF bookmarks for
+  Cover, Main Figures, Supplementary Figures, Tables, Supplementary Tables, and Appendix.
+- **Hanging panel tags (`figures.tags.indent_mm`)**: reserves horizontal space left of panel outer
+  edges (`fit_in_cells(..., left_reserve_mm=...)` and `place_panel_tags(..., indent_mm=...)`,
+  default `0.0`) so `a/b/c` tags hang cleanly outside panel content on one vertical plumb line.
+- **Grouped table rendering (`group_col`, `group_rule_width`, `group_rule_color`,
+  `group_stripe`)**: `render_table` deduplicates repeated labels in `group_col`, draws optional
+  thin horizontal divider rules between groups, and supports alternating group-level row shading.
 - **One data request template** (`docs/contracts/data_request_template.md`): every request for a
   bundle -- new, corrected, a missing column, a rerun -- starts from the same form, written by a person
   or an agent. It carries the front matter `fa storyline requests` reads, the sections a producer needs
