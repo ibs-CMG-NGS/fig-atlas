@@ -95,3 +95,31 @@ def test_a_long_table_shows_the_rows_that_fit_and_names_the_rest(tmp_path):
     assert f"first {shown:,} of 5,000 rows" in text and "sorted by p (ascending)" in text
     assert f"other {5000 - shown:,} are in the CSV file" in text
     assert "g4999" in text, "sorted by p: the smallest p is shown first"
+
+
+def test_render_table_group_col_rules_and_striping():
+    """group_col blanks repeated labels, draws hairline dividers between groups when
+    group_rule_width > 0, and alternates shading by group when group_stripe is True."""
+    import matplotlib.pyplot as plt
+    from fig_atlas.renderers import render_table
+
+    df = pd.DataFrame({
+        "stage": ["Set up", "Set up", "Trace", "Trace", "Paper"],
+        "cmd": ["fa init", "fa new", "fa status", "fa impact", "fa promote"],
+    })
+    fig = plt.figure(figsize=(6, 4), dpi=100)
+    ax = fig.add_axes([0.05, 0.05, 0.9, 0.9])
+    fig.canvas.draw()
+    printed = render_table(ax, df, {
+        "group_col": "stage",
+        "group_rule_width": 0.4,
+        "group_stripe": True,
+    })
+    assert list(printed["stage"]) == ["Set up", "", "Trace", "", "Paper"]
+    # 3 classic rules (top, header, bottom) + 2 group divider rules (before Trace and Paper) = 5 lines
+    assert len(ax.lines) == 5
+    # Only the Trace group (group index 1, 2 rows) gets alternating group stripe polygons
+    assert len(ax.patches) == 2
+    with pytest.raises(ValueError, match="group_col"):
+        render_table(ax, df, {"group_col": "missing_col"})
+    plt.close(fig)

@@ -305,7 +305,8 @@ def finish(fig, layout: Layout, fcfg: dict) -> list:
 
     Call after everything is drawn: the fitting measures the panels' outer
     bounding boxes (tick labels, titles and legends included), and the tags
-    sit on that outer edge, ``figures.tags.pad_pt`` above the panel
+    sit on that outer edge, ``figures.tags.pad_pt`` above the panel and
+    optionally ``figures.tags.indent_mm`` left of it as a hanging indent
     (AGENTS.md 1.5). ``figures.tags.show: false`` places no letters.
 
     Call it once, on the outermost layout: layouts drawn in its cells are
@@ -322,13 +323,16 @@ def finish(fig, layout: Layout, fcfg: dict) -> list:
     show = bool(tags.get("show", True))
     size = float(tags.get("size", 9.0))
     pad_pt = float(tags.get("pad_pt", 2.0))
+    indent_mm = float(tags.get("indent_mm", 0.0))
+    if indent_mm < 0:
+        raise ValueError(f"figures.tags.indent_mm cannot be negative, not {indent_mm}")
     top_pt = size + pad_pt if show else 0.0
     panels = [(cell, list(cell.axes), _kept_size(fcfg, letter, cell))
               for letter, cell in layout.cells.items() if list(cell.axes)]
     fit_in_cells(fig, panels, pad_mm=float((fcfg or {}).get("panel_pad_mm", 1.0)),
-                 top_reserve_pt=top_pt)
+                 top_reserve_pt=top_pt, left_reserve_mm=(indent_mm if show else 0.0))
     if not show:
         return []
     columns = [[(letter, list(layout.cells[letter].axes)) for letter in group]
                for group in layout.columns]
-    return place_panel_tags(fig, columns, size, pad_pt=pad_pt, align_rows=layout.rows)
+    return place_panel_tags(fig, columns, size, pad_pt=pad_pt, align_rows=layout.rows, indent_mm=indent_mm)

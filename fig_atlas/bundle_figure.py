@@ -121,8 +121,11 @@ def draw_plots(fig, plots: dict, root: Path, layout: dict | None = None, load=No
         fitted.append((sf, axes))                 # all of a panel's axes (and colourbars) fitted together
         columns.setdefault(i % cols, []).append((string.ascii_lowercase[i], axes))
     tags = layout.get("tags", {}) or {}
-    top_pt = float(tags.get("size", 9.0)) + float(tags.get("pad_pt", 2.0)) if tags.get("show", True) else 0.0
-    fit_in_cells(fig, fitted, pad_mm=float(layout.get("panel_pad_mm", 1.0)), top_reserve_pt=top_pt)
+    show = bool(tags.get("show", True))
+    top_pt = float(tags.get("size", 9.0)) + float(tags.get("pad_pt", 2.0)) if show else 0.0
+    indent_mm = float(tags.get("indent_mm", 0.0)) if show else 0.0
+    fit_in_cells(fig, fitted, pad_mm=float(layout.get("panel_pad_mm", 1.0)),
+                 top_reserve_pt=top_pt, left_reserve_mm=indent_mm)
     return [columns[c] for c in sorted(columns)]
 
 
@@ -147,11 +150,13 @@ def draw_bundle(bundle: Path, width_mm: float = 85.0, height_mm: float = 62.0, r
     draw_plots(fig, {bundle.name: block}, root, layout={"columns": 1, "tags": {"show": False}})
     return fig
 
-def fit_in_cells(fig, panels: list, pad_mm: float = 1.0, top_reserve_pt: float = 0.0, passes: int = 3) -> None:
+def fit_in_cells(fig, panels: list, pad_mm: float = 1.0, top_reserve_pt: float = 0.0,
+                 left_reserve_mm: float = 0.0, passes: int = 3) -> None:
     """Resize each panel's axes so its outer bounding box -- tick labels, axis
     titles, title and legend included -- fills its grid cell, ``pad_mm``
-    inside the edges, with ``top_reserve_pt`` kept free above it for the panel
-    tag (AGENTS.md 1.5). Nothing is cut off at the canvas edge, and panels in
+    inside the edges, with ``top_reserve_pt`` kept free above it and
+    ``left_reserve_mm`` kept free to its left for a hanging panel tag
+    (AGENTS.md 1.5). Nothing is cut off at the canvas edge, and panels in
     one column start on the same line. A few passes, since tick labels can
     change when the axes change size.
 
@@ -162,11 +167,14 @@ def fit_in_cells(fig, panels: list, pad_mm: float = 1.0, top_reserve_pt: float =
     ``(cell, axes, "drawn")`` keeps the size its axes were drawn at.
     If it is larger than its cell it overlaps a neighbour; preflight reports
     that."""
+    if left_reserve_mm < 0:
+        raise ValueError(f"left_reserve_mm cannot be negative, not {left_reserve_mm}")
     if not panels:
         return
     from matplotlib.transforms import Bbox
     pad = pad_mm / 25.4 * fig.dpi
     top = top_reserve_pt / 72.0 * fig.dpi
+    left = left_reserve_mm / 25.4 * fig.dpi
     for _ in range(passes):
         fig.canvas.draw()
         renderer = fig.canvas.get_renderer()
@@ -179,11 +187,11 @@ def fit_in_cells(fig, panels: list, pad_mm: float = 1.0, top_reserve_pt: float =
             box = Bbox.union([a.get_window_extent(renderer) for a in group])
             if fixed and fixed[0] is not None:    # printed size kept: place it, do not scale it to the cell
                 w, h = (box.width, box.height) if fixed[0] == "drawn" else (v / 25.4 * fig.dpi for v in fixed[0])
-                x0 = cell.x0 + pad + (box.x0 - outer.x0)
+                x0 = cell.x0 + pad + left + (box.x0 - outer.x0)
                 y1 = cell.y1 - pad - top - (outer.y1 - box.y1)
                 x1, y0 = x0 + w, y1 - h
             else:
-                x0 = box.x0 + (cell.x0 + pad - outer.x0)
+                x0 = box.x0 + (cell.x0 + pad + left - outer.x0)
                 x1 = box.x1 + (cell.x1 - pad - outer.x1)
                 y0 = box.y0 + (cell.y0 + pad - outer.y0)
                 y1 = box.y1 + (cell.y1 - pad - top - outer.y1)

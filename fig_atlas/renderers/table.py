@@ -57,6 +57,10 @@ SCHEMA = Schema("table", params=[
           role="Shade every other row (off in the publication convention; on for a screen table)"),
     Param("row_stripe_color", "color", StyleRef("table.row_stripe_color", "#f8fafc"), unit="hex color",
           role="Shading colour of the striped rows"),
+    Param("group_col", str, None,
+          role="Column whose consecutive repeated values are blanked so each group prints its label once (default: none)"),
+    Param("group_stripe", bool, StyleRef("table.group_stripe", False),
+          role="Shade alternating groups defined by group_col instead of alternating rows"),
     # [Rules] The three horizontal rules of a classic table; no vertical rules.
     Param("rule_color", "color", StyleRef("table.rule_color", "#111827"), unit="hex color",
           role="Colour of the horizontal rules"),
@@ -68,6 +72,10 @@ SCHEMA = Schema("table", params=[
           role="Rule under the last row (0 hides it)"),
     Param("rule_group_width", float, StyleRef("table.rule_group_width", 0.5), unit="pt", range=(0, None),
           role="Rule under a spanning heading, over its own columns only (0 hides it)"),
+    Param("group_rule_width", float, StyleRef("table.group_rule_width", 0.0), unit="pt", range=(0, None),
+          role="Horizontal divider rule width between consecutive groups of group_col (0 hides it)"),
+    Param("group_rule_color", "color", StyleRef("table.group_rule_color", "#cbd5e1"), unit="hex color",
+          role="Colour of the horizontal divider rules between groups of group_col"),
     # [Typography]
     Param("font_family", str, None, role="Font of the table text (default: the figure's font)"),
     Param("header_size", float, StyleRef("table.header_size", 6.0), unit="pt", range=(0, None),
@@ -193,8 +201,9 @@ def render_table(ax: plt.Axes, df: pd.DataFrame, params: dict) -> pd.DataFrame:
 
     params: columns, column_labels, column_align, column_format, column_width,
       column_groups, na_text ('--'), max_rows (40), truncation_note, row_stripe (False),
-      rule_color ('#111827'), rule_top_width (1.0), rule_header_width (0.6),
-      rule_bottom_width (1.0), header_size (6.0), cell_size (5.5), header_weight ('bold'),
+      group_col (None), group_stripe (False), rule_color ('#111827'), rule_top_width (1.0),
+      rule_header_width (0.6), rule_bottom_width (1.0), group_rule_width (0.0),
+      group_rule_color ('#cbd5e1'), header_size (6.0), cell_size (5.5), header_weight ('bold'),
       col_gap (6.0 pt), row_pad (1.6 pt), wrap (True), max_lines (3),
       title, title_size (6.5), footnotes, footnote_size (5.0)
     """
@@ -213,6 +222,23 @@ def render_table(ax: plt.Axes, df: pd.DataFrame, params: dict) -> pd.DataFrame:
     body = df.iloc[:max_rows]
 
     printed = pd.DataFrame({c: [_format_cell(v, fmt.get(c), na_text) for v in body[c]] for c in cols})
+    group_col = params.get("group_col") or None
+    group_ids: list[int] = []
+    group_starts: set[int] = set()
+    if group_col is not None:
+        if group_col not in body.columns:
+            raise ValueError(f"table: group_col not in the data: {group_col!r}")
+        raw_groups = [_format_cell(v, fmt.get(group_col), na_text) for v in body[group_col]]
+        prev_g: object = object()
+        gid = -1
+        for r_idx, gval in enumerate(raw_groups):
+            if gval != prev_g:
+                gid += 1
+                group_starts.add(r_idx)
+                prev_g = gval
+            group_ids.append(gid)
+        if group_col in printed.columns:
+            printed[group_col] = [v if r_idx in group_starts else "" for r_idx, v in enumerate(printed[group_col])]
     heads = [str(labels.get(c, c)) for c in cols]
     align = {c: align_cfg.get(c, "right" if pd.api.types.is_numeric_dtype(df[c]) else "left") for c in cols}
 
@@ -356,11 +382,18 @@ def render_table(ax: plt.Axes, df: pd.DataFrame, params: dict) -> pd.DataFrame:
     y += float(params.get("header_pad", 2.4))
 
     stripe = bool(params.get("row_stripe", False))
+    group_stripe = bool(params.get("group_stripe", False))
+    group_rule_w = float(params.get("group_rule_width", 0.0))
+    group_rule_color = params.get("group_rule_color", "#cbd5e1")
     cell_color = params.get("cell_color", "#1f2937")
     for r, lines_per_col in enumerate(row_lines):
         y_row_top = y
+        if group_col and r > 0 and r in group_starts and group_rule_w > 0:
+            ax.plot([0, 1], [to_y(y_row_top - row_pad)] * 2, color=group_rule_color,
+                    lw=group_rule_w, solid_capstyle="butt", zorder=1)
         y = draw_cells(lines_per_col, f_cell, cell_color, y)
-        if stripe and r % 2 == 1:
+        shaded = (group_ids[r] % 2 == 1) if (group_stripe and group_col) else (stripe and r % 2 == 1)
+        if shaded:
             ax.axhspan(to_y(y + row_pad), to_y(y_row_top - row_pad),
                        color=params.get("row_stripe_color", "#f8fafc"), zorder=0)
         y += row_pad * 2

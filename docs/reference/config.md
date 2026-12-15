@@ -59,7 +59,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 | [`stacked_bar`](#stacked_bar) | core | 34 |
 | [`stacked_share_hbar`](#stacked_share_hbar) | core | 28 |
 | [`survival`](#survival) | core | 33 |
-| [`table`](#table) | core | 35 |
+| [`table`](#table) | core | 39 |
 | [`tf_expression_scatter_grid`](#tf_expression_scatter_grid) | fig_atlas_omics.renderers | 36 |
 | [`threshold_scatter`](#threshold_scatter) | core | 73 |
 | [`tier_hbar`](#tier_hbar) | core | 16 |
@@ -2308,11 +2308,15 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 | `truncation_note` | text | `... and {n} more rows (full table in the source data)` |  | Note printed under a truncated table; {n} is the number of rows dropped |
 | `row_stripe` | true / false | style `table.row_stripe` (else `False`) |  | Shade every other row (off in the publication convention; on for a screen table) |
 | `row_stripe_color` | colour | style `table.row_stripe_color` (else `#f8fafc`) | hex color | Shading colour of the striped rows |
+| `group_col` | text | auto |  | Column whose consecutive repeated values are blanked so each group prints its label once (default: none) |
+| `group_stripe` | true / false | style `table.group_stripe` (else `False`) |  | Shade alternating groups defined by group_col instead of alternating rows |
 | `rule_color` | colour | style `table.rule_color` (else `#111827`) | hex color | Colour of the horizontal rules |
 | `rule_top_width` | number | style `table.rule_top_width` (else `1.0`) | pt | Rule above the headings (0 hides it) |
 | `rule_header_width` | number | style `table.rule_header_width` (else `0.6`) | pt | Rule between the headings and the first row (0 hides it) |
 | `rule_bottom_width` | number | style `table.rule_bottom_width` (else `1.0`) | pt | Rule under the last row (0 hides it) |
 | `rule_group_width` | number | style `table.rule_group_width` (else `0.5`) | pt | Rule under a spanning heading, over its own columns only (0 hides it) |
+| `group_rule_width` | number | style `table.group_rule_width` (else `0.0`) | pt | Horizontal divider rule width between consecutive groups of group_col (0 hides it) |
+| `group_rule_color` | colour | style `table.group_rule_color` (else `#cbd5e1`) | hex color | Colour of the horizontal divider rules between groups of group_col |
 | `font_family` | text | auto |  | Font of the table text (default: the figure's font) |
 | `header_size` | number | style `table.header_size` (else `6.0`) | pt | Heading font size — lower if a heading wraps to three lines |
 | `cell_size` | number | style `table.cell_size` (else `5.5`) | pt | Cell font size — the print floor is 5.0 pt (print_check.min_font_pt) |

@@ -289,3 +289,38 @@ def test_fixed_size_must_be_a_positive_width_and_height(size):
     with pytest.raises(ValueError, match=r"figures\.cells\.a\.size_mm"):
         layouts.finish(fig, lay, fcfg)
     plt.close(fig)
+
+
+def test_tags_indent_mm_hangs_tags_left_of_fitted_and_fixed_panels():
+    """figures.tags.indent_mm shifts panel outer edges right and places tags on one shared
+    plumb line indent_mm left of the panels (both auto-fit and fixed mm_axes panels)."""
+    from matplotlib.transforms import Bbox
+    fig = plt.figure(figsize=(160 / 25.4, 120 / 25.4), dpi=100)
+    fcfg = {"panel_pad_mm": 1.0, "tags": {"size": 9.0, "pad_pt": 2.0, "indent_mm": 3.5}}
+    lay = layouts.stack(fig, fcfg, "ab")
+    _draw(lay.cells["a"], title="fitted")
+    ax_b = layouts.mm_axes(lay.cells["b"], 0, 10, 50, 25)
+    ax_b.plot([0, 1], [0, 1])
+    tags = layouts.finish(fig, lay, fcfg)
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    mm = 25.4 / fig.dpi
+    (ax_a,) = lay.cells["a"].axes
+    outer_a = ax_a.get_tightbbox(r)
+    outer_b = ax_b.get_tightbbox(r)
+    assert (outer_a.x0 - lay.cells["a"].bbox.x0) * mm == pytest.approx(4.5, abs=0.1)
+    assert (outer_b.x0 - lay.cells["b"].bbox.x0) * mm == pytest.approx(4.5, abs=0.1)
+    tx = [t.get_window_extent(r).x0 for t in tags]
+    assert max(tx) - min(tx) < 0.5
+    assert (min(outer_a.x0, outer_b.x0) - tx[0]) * mm == pytest.approx(3.5, abs=0.2)
+    plt.close(fig)
+
+
+def test_tags_indent_mm_cannot_be_negative():
+    fig = plt.figure(figsize=(4, 3))
+    lay = layouts.stack(fig, {}, "ab")
+    _draw(lay.cells["a"])
+    _draw(lay.cells["b"])
+    with pytest.raises(ValueError, match="indent_mm"):
+        layouts.finish(fig, lay, {"tags": {"indent_mm": -1.0}})
+    plt.close(fig)

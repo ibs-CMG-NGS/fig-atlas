@@ -21,10 +21,13 @@ table:
   rule_header_width: 0.6      # pt; rule between the headings and the first row -- lighter than the outer two
   rule_bottom_width: 1.0      # pt; rule under the last row -- matches the top rule
   rule_group_width: 0.5       # pt; rule under a spanning heading, over its own columns only (the convention's cmidrule)
+  group_rule_width: 0.0       # pt; horizontal divider rule between consecutive groups of group_col (0 hides it)
+  group_rule_color: "#cbd5e1" # hex color; light hairline rule between consecutive row groups
 
   # [Fills] Off in print: shading rows is a screen habit and costs ink.
   row_stripe: false           # true shades every other row -- leave false for print
-  row_stripe_color: "#f8fafc" # hex color; only read when row_stripe is true
+  group_stripe: false         # true shades alternating groups of group_col instead of alternating rows
+  row_stripe_color: "#f8fafc" # hex color; only read when row_stripe or group_stripe is true
 
   # [Typography] Printed sizes. The heading is one step above the cells so the
   # header row reads as a header without a fill behind it.

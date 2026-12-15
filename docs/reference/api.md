@@ -302,7 +302,7 @@ changes (AGENTS.md 4.7). Returns the recorded entry.
 `from fig_atlas.renderers import place_panel_tags`
 
 ```python
-place_panel_tags(fig, columns, label_size, pad_pt=2.0, fontweight='bold', align_rows=None)
+place_panel_tags(fig, columns, label_size, pad_pt=2.0, fontweight='bold', align_rows=None, indent_mm=0.0)
 ```
 
 Place panel letters on each panel's measured outer bounding box.
@@ -311,9 +311,15 @@ Place panel letters on each panel's measured outer bounding box.
 ``(letter, [axes, ...])`` for the panels stacked in it. Each tag's left
 edge sits on the column's shared plumb line -- the leftmost outer edge
 (tick labels, axis titles, legends included) of any panel in that
-column -- and its baseline sits ``pad_pt`` above its own panel's outer
-top edge (AGENTS.md rule 1.5: tags follow the outer bounding box, not the
-plot spine, and stacked panels share one vertical line).
+column minus ``indent_mm`` -- and its baseline sits ``pad_pt`` above its
+own panel's outer top edge (AGENTS.md rule 1.5: tags follow the outer
+bounding box, not the plot spine, and stacked panels share one vertical
+line).
+
+``indent_mm`` (default ``0.0``) places the column's tags that many
+millimetres left of the column's outer bounding box (a hanging indent);
+pair it with ``fit_in_cells(..., left_reserve_mm=indent_mm)`` (or
+``figures.tags.indent_mm`` in ``layouts.finish``) so cells leave room.
 
 ``align_rows`` (optional) lists groups of letters that sit in one
 layout row, e.g. ``[["a", "b"], ["c", "d", "e"]]``; each group's tags
