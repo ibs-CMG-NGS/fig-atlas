@@ -13,6 +13,7 @@
 | [0007](0007-renderers-draw-results-they-do-not-compute.md) | 렌더러는 그림이 인쇄하는 결과를 그리고, 계산은 분석 스크립트가 한다 | 채택 (2026-10-27) |
 | [0008](0008-bundles-state-where-they-came-from.md) | 번들은 자신이 어디서 왔는지 적을 수 있다(`upstream`, 선택). fig-atlas는 싣고 보여 줄 뿐 확인하지 않는다 | 제안 (2026-11-11) |
 | [0009](0009-project-renderers-stay-in-the-project.md) | 프로젝트의 렌더러는 프로젝트에 남고, 그것이 기대는 것은 공개 계약이다 | 제안 (2026-11-18) |
+| [0010](0010-the-package-is-named-figrism.md) | 패키지 이름은 Figrism이다. 옛 이름은 1.0까지 동작한다 | 채택 (2026-12-17) |
 
 ## 새 결정 쓰기
 
