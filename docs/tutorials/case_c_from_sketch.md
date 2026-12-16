@@ -20,7 +20,7 @@ Gclm,1.064,0.554,1.573,0.000596
 
 And a hand-drawn sketch of the figure wanted, with notes:
 
-<!-- img/: copied or drawn by `fa reference` from this page's own files; do not edit by hand -->
+<!-- img/: copied or drawn by `figrism reference` from this page's own files; do not edit by hand -->
 ![The sketch: per gene a dot with a horizontal confidence interval, a dashed line at 0, and the notes "biggest up on top", "red = up, blue = down (only if padj < 0.05)" and "same style as our other panels!"](img/case_c_sketch.png)
 
 The request to the AI assistant:
@@ -101,11 +101,11 @@ From here you can follow along. At the repository root, create the project and a
 
 <!-- run -->
 ```bash
-fa new project antioxidant-effects
+figrism new project antioxidant-effects
 mkdir -p raw_data/antioxidant-effects
 cp -r examples/case_c/effects_bundle raw_data/antioxidant-effects/
-fa bundle check raw_data/antioxidant-effects/effects_bundle
-fa ingest bundle raw_data/antioxidant-effects/effects_bundle --project antioxidant-effects
+figrism bundle check raw_data/antioxidant-effects/effects_bundle
+figrism ingest bundle raw_data/antioxidant-effects/effects_bundle --project antioxidant-effects
 ```
 
 Make it single column, as answered in D: change two lines of the `figures` block in `configs/config_antioxidant-effects.yaml`.
@@ -122,7 +122,7 @@ Make it single column, as answered in D: change two lines of the `figures` block
 
 <!-- run -->
 ```bash
-fa build antioxidant-effects --preflight
+figrism build antioxidant-effects --preflight
 ```
 
 You get `[ok] antioxidant-effects: 0 error(s), 0 warning(s)` and `PASS: 5/5 checks passed`.
@@ -142,8 +142,8 @@ With the result, the AI reported what matched the sketch and what did not.
 ## 6. What remains
 
 - **The bundle:** the original data (unchanged), the sketch (`reference.png`), and values that say where each came from.
-- **The config:** the block `fa ingest bundle` wrote, with every parameter and its explanation. Later adjustments are made here.
+- **The config:** the block `figrism ingest bundle` wrote, with every parameter and its explanation. Later adjustments are made here.
 - **The renderer:** the new options of `effect_dots`. The next request for this shape only needs interpreting.
 - **The provenance record:** which data, code and settings made the figure (`figure_01.provenance.json`).
 
-If the shape matches no existing renderer, the AI makes a new one (`fa new renderer`). Confirming the interpretation and reviewing the result stay the same.
+If the shape matches no existing renderer, the AI makes a new one (`figrism new renderer`). Confirming the interpretation and reviewing the result stay the same.

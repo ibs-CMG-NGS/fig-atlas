@@ -2,7 +2,7 @@
 
 스크립트 없이 그리면 프로젝트의 패널은 등분 그리드에 놓입니다. 이 튜토리얼은 패널 세 개짜리 그림을 **레이아웃**으로 옮깁니다. 먼저 작은 패널 두 개 아래에 넓은 패널 하나를 놓고, 다음에는 레이아웃 하나로는 없는 모양을 레이아웃 두 개를 겹쳐 만듭니다. 분석 스크립트 몇 줄과 설정 값 몇 개만 바꾸고, 결과가 깔끔한지는 검사가 알려 줍니다.
 
-**배우는 것:** 레이아웃 고르기(`fa layouts`), 그 칸에 패널 그리기, 설정 파일로 다듬기, 두 번째 레이아웃으로 칸 나누기(합성). 개념은 [안내서 7장](../guide/07-layouts.md)에 있습니다.
+**배우는 것:** 레이아웃 고르기(`figrism layouts`), 그 칸에 패널 그리기, 설정 파일로 다듬기, 두 번째 레이아웃으로 칸 나누기(합성). 개념은 [안내서 7장](../guide/07-layouts.md)에 있습니다.
 
 ## 시작하기 전에
 
@@ -14,25 +14,25 @@
 
 <!-- run -->
 ```bash
-fa new project panel-layout
-fa bundle check examples/dose_response examples/screen_hits examples/gallery/column_scatter
-fa ingest bundle examples/dose_response --project panel-layout
-fa ingest bundle examples/screen_hits --project panel-layout
-fa ingest bundle examples/gallery/column_scatter --project panel-layout
+figrism new project panel-layout
+figrism bundle check examples/dose_response examples/screen_hits examples/gallery/column_scatter
+figrism ingest bundle examples/dose_response --project panel-layout
+figrism ingest bundle examples/screen_hits --project panel-layout
+figrism ingest bundle examples/gallery/column_scatter --project panel-layout
 ```
 
 검사를 켜고 빌드합니다.
 
 <!-- run -->
 ```bash
-fa build panel-layout --preflight
+figrism build panel-layout --preflight
 ```
 
 ```text
 [ok] panel-layout: 1 error(s), 3 warning(s)
 ```
 
-<!-- img/: drawn by `fa reference` from this page's own steps; do not edit by hand -->
+<!-- img/: drawn by `figrism reference` from this page's own steps; do not edit by hand -->
 ![한 줄에 놓인 패널 세 개: 용량-반응 곡선, 스크린, IL-6 비교. 패널 c의 그룹 이름이 서로 붙어 있음](img/layouts_one_row.png)
 
 스크립트 없이 그리면 세 패널이 한 줄을 나눠 써서, 각각 페이지 폭의 3분의 1이 됩니다. 오류는 패널 c에 있습니다. 그룹 이름이 서로 겹칩니다(`tick_label_collision`). 곡선도 더 넓으면 읽기 좋습니다. 배치를 바꾸면 둘 다 해결됩니다.
@@ -41,8 +41,8 @@ fa build panel-layout --preflight
 
 <!-- run -->
 ```bash
-fa layouts
-fa layouts wide_bottom
+figrism layouts
+figrism layouts wide_bottom
 ```
 
 첫 명령은 레이아웃 다섯 개를 보여 주고, 두 번째는 하나를 자세히 보여 줍니다. 모양, 부르는 법, `figures:`에서 읽는 값 전부입니다. `wide_bottom`은 패널 한 줄 아래에 전체 폭 패널 하나를 놓습니다. 위에 스크린과 IL-6 비교, 아래에 곡선을 전체 폭으로 둡니다.
@@ -97,7 +97,7 @@ from figrism.bundle_figure import draw_plot  # noqa: E402
 
 <!-- run -->
 ```bash
-fa build panel-layout --preflight
+figrism build panel-layout --preflight
 ```
 
 ```text
@@ -156,7 +156,7 @@ fa build panel-layout --preflight
 
 <!-- run -->
 ```bash
-fa build panel-layout --preflight
+figrism build panel-layout --preflight
 ```
 
 ```text
@@ -179,6 +179,6 @@ fa build panel-layout --preflight
 
 ## 다음
 
-- **레이아웃 다섯 가지와 그 값:** `fa layouts`, 그리고 그림이 있는 [레이아웃 카탈로그](../reference/layouts.md).
+- **레이아웃 다섯 가지와 그 값:** `figrism layouts`, 그리고 그림이 있는 [레이아웃 카탈로그](../reference/layouts.md).
 - **손으로 다듬은 기존 그림을 옮길 때**는 짧은 재조정이 필요합니다. 예전 배치에 맞춘 비율이 달라지고, 축 밖에 축 비율로 놓은 글자는 움직입니다([7장](../guide/07-layouts.md)).
-- **AI 도우미와 함께:** "panel-layout의 아래 줄을 패널 두 개로 나눠 줘"라고 말하면 됩니다. AI도 같은 `fa layouts` 목록을 읽습니다.
+- **AI 도우미와 함께:** "panel-layout의 아래 줄을 패널 두 개로 나눠 줘"라고 말하면 됩니다. AI도 같은 `figrism layouts` 목록을 읽습니다.

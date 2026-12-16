@@ -14,7 +14,7 @@ This page shows how to make a pack from scratch, with an electrophysiology pack 
 | Analysis helpers | Spike detection, computing input resistance |
 | Shapes that mean something only in this field | (rare) a sequence logo, genome tracks |
 
-**Renderers are shapes.** Lines, bars, scatter plots and heatmaps go in the core even if the first data they draw are electrophysiology (AGENTS.md §3). For most of a field's figures, a recipe on a core shape is enough. `fa renderers` lists the shapes you can use.
+**Renderers are shapes.** Lines, bars, scatter plots and heatmaps go in the core even if the first data they draw are electrophysiology (AGENTS.md §3). For most of a field's figures, a recipe on a core shape is enough. `figrism renderers` lists the shapes you can use.
 
 ## 2. Package layout
 
@@ -23,7 +23,7 @@ figrism_ephys/
   __init__.py
   contracts.py        # bundle contracts + plot_type -> renderer mapping
   recipes.py          # recipes
-  cli.py              # (optional) `fa ephys ...` commands
+  cli.py              # (optional) `figrism ephys ...` commands
 ```
 
 A pack may import the core, but the core never imports a pack.
@@ -79,7 +79,7 @@ def render_iv_curve(ax, df, params=None):
 
 ## 5. (Optional) commands
 
-A pack can add its own commands under `fa`. `register` creates the subcommands and returns `{name: handler}`. If a name is the same as a core command, the core wins.
+A pack can add its own commands under `figrism`. `register` creates the subcommands and returns `{name: handler}`. If a name is the same as a core command, the core wins.
 
 <!-- file: figrism_ephys/cli.py -->
 ```python
@@ -121,10 +121,10 @@ ephys = "figrism_ephys.cli:register"
 | Group | Value | Used by |
 |---|---|---|
 | `figrism.renderers` | A renderer package (`"pack.renderers"`) | Only when the field has shapes of its own |
-| `figrism.contracts` | A list of `Contract` | `fa bundle check` |
-| `figrism.ingest` | `{plot_type: "module:function"}` | `fa bundle check` shows the renderer that draws it |
-| `figrism.recipes` | A list of `Recipe` | `figrism.render("name", ...)`, `fa renderers` |
-| `figrism.commands` | A `register(subparsers)` function | `fa <pack command>` |
+| `figrism.contracts` | A list of `Contract` | `figrism bundle check` |
+| `figrism.ingest` | `{plot_type: "module:function"}` | `figrism bundle check` shows the renderer that draws it |
+| `figrism.recipes` | A list of `Recipe` | `figrism.render("name", ...)`, `figrism renderers` |
+| `figrism.commands` | A `register(subparsers)` function | `figrism <pack command>` |
 
 Then install it. Entry points are registered at installation, so run it again after each change to them.
 
@@ -135,10 +135,10 @@ pip install -e .
 ## 7. Checking
 
 ```bash
-fa renderers                    # iv_curve should appear as a recipe
-fa bundle contracts             # ephys.iv should appear
-fa bundle check <bundle-folder>  # checks a plot_type: iv_curve bundle against its contract
-fa ephys list                   # the pack's command
+figrism renderers                    # iv_curve should appear as a recipe
+figrism bundle contracts             # ephys.iv should appear
+figrism bundle check <bundle-folder>  # checks a plot_type: iv_curve bundle against its contract
+figrism ephys list                   # the pack's command
 ```
 
 In an analysis script you draw by name, without knowing which pack the recipe is in.
@@ -148,7 +148,7 @@ import figrism
 figrism.render("iv_curve", ax, df, params={"error": "sem"})
 ```
 
-If the pack has renderers, each must have a `SCHEMA` (`tests/test_renderer_schemas.py` checks every registered package) and no hardcoded style values (`fa lint --hardcoded`).
+If the pack has renderers, each must have a `SCHEMA` (`tests/test_renderer_schemas.py` checks every registered package) and no hardcoded style values (`figrism lint --hardcoded`).
 
 ## Checklist
 
@@ -156,4 +156,4 @@ If the pack has renderers, each must have a `SCHEMA` (`tests/test_renderer_schem
 - [ ] Each contract has a human-readable document (`doc`)
 - [ ] Recipes' `defaults` and `aliases` use only the core renderer's parameter names
 - [ ] The entry points are in `pyproject.toml`, and `pip install -e .` was run again
-- [ ] The pack's entries appear in `fa renderers` and `fa bundle contracts`
+- [ ] The pack's entries appear in `figrism renderers` and `figrism bundle contracts`

@@ -9,7 +9,7 @@ Creating projects, ingesting bundles, promoting and retiring existed only as pro
 
 ## Decision
 
-- Mechanical procedures become `fa` commands: `fa new project|renderer`, `fa ingest bundle`, `fa promote`, `fa retire`.
+- Mechanical procedures become `figrism` commands: `figrism new project|renderer`, `figrism ingest bundle`, `figrism promote`, `figrism retire`.
 - Common conventions of the commands that change files:
   - `--dry-run`: shows only the files that would change and the diff.
   - `--json`: gives results for machines.
@@ -17,7 +17,7 @@ Creating projects, ingesting bundles, promoting and retiring existed only as pro
   - An unexpected file is not overwritten but reported as a conflict.
   - Moves are made with `git mv`.
   - A build checks the result afterwards.
-- AI calls the same commands as **MCP tools** (`fa mcp`).
+- AI calls the same commands as **MCP tools** (`figrism mcp`).
   - The tool definitions are generated from the CLI parser.
   - Without `apply: true` a changing tool is a dry run; the agent shows the diff to the user and applies it after they agree.
   - The server uses only the standard library (the official `mcp` package's API is changing fast at 2.x).
@@ -29,4 +29,4 @@ Creating projects, ingesting bundles, promoting and retiring existed only as pro
 - The skill documents shrink to "which command when + the points of judgement".
 - What keeps it:
   - `tests/test_repo_commands.py`: idempotence, conflicts, full builds of the skeletons
-  - `tests/test_mcp_server.py`: every tool call is a correct `fa` command
+  - `tests/test_mcp_server.py`: every tool call is a correct `figrism` command

@@ -15,7 +15,7 @@ You can do the same things in two ways. This guide is written around the first, 
 | Way | How | For |
 |---|---|---|
 | 💬 **Ask an AI** | Tell an AI assistant (Claude Code, Gemini CLI, Antigravity, opencode, ...) "make a figure from this data". The AI runs Figrism commands for you and shows what will change before it changes any file. | Most researchers |
-| ⌨ **Commands** | Type a command such as `fa build project-name` in a terminal (command window). | When you want to run things yourself. The commands are listed in Appendix C |
+| ⌨ **Commands** | Type a command such as `figrism build project-name` in a terminal (command window). | When you want to run things yourself. The commands are listed in Appendix C |
 
 No particular editor or program is needed. You can open and edit the config files in any text editor (Notepad, VS Code, ...), and you open the figures in your file browser. A few chapters add a 💡 **Tip** for a particular editor (such as VS Code), but you can skip them.
 

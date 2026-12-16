@@ -54,7 +54,7 @@ plt.tight_layout()
 plt.savefig("qpcr_antioxidant.png", dpi=300)
 ```
 
-<!-- img/: drawn by `fa reference` from the files of this page; do not edit by hand -->
+<!-- img/: drawn by `figrism reference` from the files of this page; do not edit by hand -->
 ![The figure the original script draws: for each of four genes, a vehicle (grey) and an H2O2 (orange) bar, replicate dots and standard error bars](img/case_a_original.png)
 
 Why this figure is hard to use as it is: changing a text size means changing the code, you cannot tell how small the text will get at journal size, and nothing records how data, code and figure are linked.
@@ -128,21 +128,21 @@ From here you follow along. At the repository root, create the project and copy 
 
 <!-- run -->
 ```bash
-fa new project qpcr-antioxidant
+figrism new project qpcr-antioxidant
 mkdir -p raw_data/qpcr-antioxidant
 cp -r examples/case_a/qpcr_bundle raw_data/qpcr-antioxidant/
-fa bundle check raw_data/qpcr-antioxidant/qpcr_bundle
+figrism bundle check raw_data/qpcr-antioxidant/qpcr_bundle
 ```
 
 It says `ok` and `plot_type bar_scatter -> contract core.bar_scatter`. Attach the bundle to the project and build.
 
 <!-- run -->
 ```bash
-fa ingest bundle raw_data/qpcr-antioxidant/qpcr_bundle --project qpcr-antioxidant
-fa build qpcr-antioxidant --preflight
+figrism ingest bundle raw_data/qpcr-antioxidant/qpcr_bundle --project qpcr-antioxidant
+figrism build qpcr-antioxidant --preflight
 ```
 
-You should get `[ok] qpcr-antioxidant: 0 error(s), 0 warning(s)` and `PASS: 5/5 checks passed`. `fa ingest bundle` adds the rest of the renderer's parameters to the bundle's values and writes the block, with explaining comments, into `configs/config_qpcr-antioxidant.yaml`. From now on this file is where you adjust the figure.
+You should get `[ok] qpcr-antioxidant: 0 error(s), 0 warning(s)` and `PASS: 5/5 checks passed`. `figrism ingest bundle` adds the rest of the renderer's parameters to the bundle's values and writes the block, with explaining comments, into `configs/config_qpcr-antioxidant.yaml`. From now on this file is where you adjust the figure.
 
 ## 4. Compare with the original
 
@@ -162,7 +162,7 @@ Now that the printed size of the text is fixed, to fit a journal you lower `titl
 | `qpcr_results.csv` | `raw_data/qpcr-antioxidant/qpcr_bundle/inputs/data.csv` (copied unchanged, read only) |
 | Every value of the figure (`fontsize=`, `colors`, `set_ylim`, `capsize=` …) | `plots.qpcr` in `configs/config_qpcr-antioxidant.yaml` (each with its unit and explanation) |
 | The loops drawing bars, dots and error bars | The renderer `bar_scatter` (shared with other projects, tested) |
-| `plt.savefig("qpcr_antioxidant.png", dpi=300)` | `fa build`: PNG, PDF, SVG, the print check, the provenance record, a README |
+| `plt.savefig("qpcr_antioxidant.png", dpi=300)` | `figrism build`: PNG, PDF, SVG, the print check, the provenance record, a README |
 | (nothing) | A record of which data, code and settings made the figure (`figure_01.provenance.json`) |
 
 ## 6. When no renderer draws this shape
@@ -170,11 +170,11 @@ Now that the printed size of the text is fixed, to fit a journal you lower `titl
 If the shape is not in the gallery, a renderer has to be made, usually by the AI assistant again. The script's drawing part becomes the renderer, and every number becomes a parameter. If a close shape exists, start from it.
 
 ```bash
-fa new renderer my_shape --from bar_scatter --plot-type my_shape
+figrism new renderer my_shape --from bar_scatter --plot-type my_shape
 ```
 
 The new renderer goes in this project repository's `renderers/`, and other projects of the same repository use it too. The full process is in [guide, chapter 5](../guide/05-entry-paths.md).
 
 ## Without AI
 
-You can do section 2 yourself: copy the data to `inputs/data.csv`, choose the renderer in the [gallery](../reference/gallery.md), and write the code's values into `metadata.yaml` under the key names of the [config reference](../reference/config.md). Then continue as in section 3. If a key name is wrong, `fa lint qpcr-antioxidant` suggests the close names.
+You can do section 2 yourself: copy the data to `inputs/data.csv`, choose the renderer in the [gallery](../reference/gallery.md), and write the code's values into `metadata.yaml` under the key names of the [config reference](../reference/config.md). Then continue as in section 3. If a key name is wrong, `figrism lint qpcr-antioxidant` suggests the close names.

@@ -6,7 +6,7 @@
 ## Context
 
 Most people install a release of Figrism and keep their figures in a project repository made with
-`fa init`. When no installed renderer draws the plot they need, `fa new renderer` writes one into
+`figrism init`. When no installed renderer draws the plot they need, `figrism new renderer` writes one into
 that repository's `renderers/` folder, which Figrism finds without installing anything
 (`figrism/plugins.py`). With an AI agent this becomes the ordinary way to get a new plot shape:
 the agent writes a renderer in minutes, and a figure made from a mockup (Case C) nearly always ends
@@ -14,7 +14,7 @@ in one.
 
 [Decision 0003](0003-renderers-are-shapes.md) says where a renderer goes *in the Figrism source*:
 a shape belongs in the core. It says nothing about renderers outside the source, and the tooling
-leaned toward bringing them in: `fa new renderer` told the user that a shape other projects could
+leaned toward bringing them in: `figrism new renderer` told the user that a shape other projects could
 use "is worth offering to the Figrism core later", and the rules speak of renderers being "added
 back so future projects inherit them". A path for that -- a command that turns a project renderer
 into a pull request to the core -- was considered.
@@ -50,27 +50,27 @@ depends on -- until now they were internal, changed whenever the core renderers 
    (`DeprecationWarning`), and the changelog says so under "Changed" with what a project renderer
    has to do. Anything else -- a module or name starting with `_`, a helper inside another
    renderer's module -- may change in any release.
-4. **The project repository checks its own renderers.** The rules `fa init` writes (`AGENTS.md`)
+4. **The project repository checks its own renderers.** The rules `figrism init` writes (`AGENTS.md`)
    tell people and agents to draw a new shape as a renderer in `renderers/`, starting from
-   `fa renderers` and `fa new renderer --from`, never as drawing code in an analysis script or an
-   edit to the installed package. The CI workflow `fa init` writes runs `tests/renderers` when the
+   `figrism renderers` and `figrism new renderer --from`, never as drawing code in an analysis script or an
+   edit to the installed package. The CI workflow `figrism init` writes runs `tests/renderers` when the
    repository has renderers, so an upgrade that breaks one shows up in the pull request that pins
    the new release.
 
 ## Consequences
 
-- `fa new renderer` in a project repository no longer suggests offering the renderer to the core;
+- `figrism new renderer` in a project repository no longer suggests offering the renderer to the core;
   it says the renderer relies only on the contract.
-- `fa new renderer --from` copies a core renderer whole, and many core renderers use internal
+- `figrism new renderer --from` copies a core renderer whole, and many core renderers use internal
   helpers (`figrism.renderers._basic`). The command lists the copy's imports that are outside the
   contract, so the user knows which lines a later release may break. If copies keep needing the
   same helper, that helper should get a public name and join the contract, rather than every copy
   depending on an internal one.
 - `tests/test_renderer_api.py` fails when a contract name disappears, and checks that the templates
-  `fa new renderer` writes import only contract names.
+  `figrism new renderer` writes import only contract names.
 - Figrism follows semantic versioning, which before 1.0 lets a minor release change anything;
   for the renderer interface this decision promises more: a release that warns comes first.
-- Repositories made by an earlier `fa init` keep their old `AGENTS.md` and CI workflow; they can
-  copy the new rule and step from a fresh `fa init` in an empty folder.
+- Repositories made by an earlier `figrism init` keep their old `AGENTS.md` and CI workflow; they can
+  copy the new rule and step from a fresh `figrism init` in an empty folder.
 - [Decision 0003](0003-renderers-are-shapes.md) stands for the Figrism source: there a shape still
   belongs in the core.

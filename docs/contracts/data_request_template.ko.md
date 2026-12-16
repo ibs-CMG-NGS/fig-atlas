@@ -7,7 +7,7 @@
 **쓰는 법**
 
 1. 아래 블록을 `docs/data_contracts/<이름>_request.md`로 복사한다. 이름은 `_request.md`로 끝나야 한다.
-   `fa storyline requests`와 `fa storyline evidence`가 그것으로 요청서를 찾는다.
+   `figrism storyline requests`와 `figrism storyline evidence`가 그것으로 요청서를 찾는다.
 2. 모든 절을 채운다. 해당하지 않는 절은 지우지 말고 "없음." 한 줄을 남긴다. 지우면 만드는 쪽은 그 절을
    빠뜨린 것인지 알 수 없다.
 3. 다 채우면 `<!-- ... -->` 안내 주석을 지운다.
@@ -86,7 +86,7 @@ upstream:
 
 Before delivering:
 
-- [ ] `fa bundle check raw_data/<...>/<bundle>` reports no error for each bundle
+- [ ] `figrism bundle check raw_data/<...>/<bundle>` reports no error for each bundle
 - [ ] every column of section 2 is present with exactly that name
 - [ ] `upstream` is filled in each `metadata.yaml` (section 3)
 - [ ] <checks specific to this request: expected row count, value range, a known value to match>
@@ -116,8 +116,8 @@ saying what was delivered and anything that differs from this request>
 
 **데이터가 도착하면** (요청한 사람이나 에이전트가):
 
-1. 납품된 번들마다 `fa bundle check`를 돌린다.
+1. 납품된 번들마다 `figrism bundle check`를 돌린다.
 2. 머리말의 `delivered`(이곳에서 번들을 만들었으면 `derived`도)를 채우고 `status`를 정한다
    (`delivered`, 또는 빠진 것을 8절에 적고 `partial`).
-3. `fa storyline requests`는 모든 요청과 그 상태, 그리고 어느 게시 그림이 그것을 쓰는지 보여 준다.
-   `fa storyline evidence <slot|project>`는 그림에서 이 요청까지 거슬러 올라가는 사슬을 보여 준다.
+3. `figrism storyline requests`는 모든 요청과 그 상태, 그리고 어느 게시 그림이 그것을 쓰는지 보여 준다.
+   `figrism storyline evidence <slot|project>`는 그림에서 이 요청까지 거슬러 올라가는 사슬을 보여 준다.

@@ -15,8 +15,8 @@ The top three rows of the table below are the column specifications of omics plo
 
 > **Where they are, and automatic checks (2026-10-08, roadmap 6a.2)**: the three omics contracts (DE+GO, integrated, cross-condition) and the ATAC extension plan moved to the omics pack, `figrism_omics/contracts/`. Only documents independent of any field stay in this folder.
 > Each contract also has a machine-checkable form (`figrism_omics/contracts/__init__.py`; core contracts in `figrism/contracts.py`).
-> - `fa bundle check <bundle folder>` (or `--all` for the whole of `raw_data/`): checks a bundle's structure, the contract for its `plot_type`, and the renderer that draws it. A column the renderer cannot do without is an **error**; any other column the contract requires is a **warning**.
-> - `fa bundle contracts`: shows the registered contracts and the `plot_type` → renderer mapping.
+> - `figrism bundle check <bundle folder>` (or `--all` for the whole of `raw_data/`): checks a bundle's structure, the contract for its `plot_type`, and the renderer that draws it. A column the renderer cannot do without is an **error**; any other column the contract requires is a **warning**.
+> - `figrism bundle contracts`: shows the registered contracts and the `plot_type` → renderer mapping.
 > - A new contract is added as code and document together. `tests/test_plugins.py` fails if a contract points to a missing document or a `plot_type` has no renderer.
 
 **Asking for data.** Every request for a bundle -- new, corrected, a missing column, a rerun -- starts from one form, the [data request template](data_request_template.md): copy it to `docs/data_contracts/<name>_request.md`, fill it in, and send it with these contracts. It also asks each bundle to state its `upstream` files ([decision 0008](../decisions/0008-bundles-state-where-they-came-from.md)).

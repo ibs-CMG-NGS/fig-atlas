@@ -2,7 +2,7 @@
 
 Without a script, a project's panels sit in an even grid. This tutorial moves a three-panel figure to a **layout** -- first one wide panel under two small ones, then a shape no single layout has, made of two layouts one inside the other. You change a few lines of the analysis script and a few values in the config; the checks tell you whether the result is clean.
 
-**What you learn:** to choose a layout (`fa layouts`), to draw the panels into its cells, to tune it from the config, and to split a cell with a second layout (composition). The ideas are in [chapter 7 of the guide](../guide/07-layouts.md).
+**What you learn:** to choose a layout (`figrism layouts`), to draw the panels into its cells, to tune it from the config, and to split a cell with a second layout (composition). The ideas are in [chapter 7 of the guide](../guide/07-layouts.md).
 
 ## Before you start
 
@@ -14,25 +14,25 @@ Make the project and attach three example bundles: the dose-response curves and 
 
 <!-- run -->
 ```bash
-fa new project panel-layout
-fa bundle check examples/dose_response examples/screen_hits examples/gallery/column_scatter
-fa ingest bundle examples/dose_response --project panel-layout
-fa ingest bundle examples/screen_hits --project panel-layout
-fa ingest bundle examples/gallery/column_scatter --project panel-layout
+figrism new project panel-layout
+figrism bundle check examples/dose_response examples/screen_hits examples/gallery/column_scatter
+figrism ingest bundle examples/dose_response --project panel-layout
+figrism ingest bundle examples/screen_hits --project panel-layout
+figrism ingest bundle examples/gallery/column_scatter --project panel-layout
 ```
 
 Build it with the checks on.
 
 <!-- run -->
 ```bash
-fa build panel-layout --preflight
+figrism build panel-layout --preflight
 ```
 
 ```text
 [ok] panel-layout: 1 error(s), 3 warning(s)
 ```
 
-<!-- img/: drawn by `fa reference` from this page's own steps; do not edit by hand -->
+<!-- img/: drawn by `figrism reference` from this page's own steps; do not edit by hand -->
 ![Three panels in one row: the dose-response curves, the screen and the IL-6 comparison, whose group names run into each other](img/layouts_one_row.png)
 
 Without a script the three panels share one row, so each is a third of the page wide. The error is in panel c: its group names run into each other (`tick_label_collision`). The curves would also read better wider. A different arrangement fixes both.
@@ -41,8 +41,8 @@ Without a script the three panels share one row, so each is a third of the page 
 
 <!-- run -->
 ```bash
-fa layouts
-fa layouts wide_bottom
+figrism layouts
+figrism layouts wide_bottom
 ```
 
 The first command lists the five layouts; the second shows one in full -- its shape, how to call it and every value it reads from `figures:`. `wide_bottom` puts a row of panels over one full-width panel: the screen and the IL-6 comparison on top, the curves across the bottom.
@@ -97,7 +97,7 @@ Two rows need more height, and the layout reads its own values from `figures:` (
 
 <!-- run -->
 ```bash
-fa build panel-layout --preflight
+figrism build panel-layout --preflight
 ```
 
 ```text
@@ -156,7 +156,7 @@ The outer layout reads `figures.stack`; the row that splits cell b reads its val
 
 <!-- run -->
 ```bash
-fa build panel-layout --preflight
+figrism build panel-layout --preflight
 ```
 
 ```text
@@ -179,6 +179,6 @@ The panels themselves -- data, colours, sizes -- did not change; only where they
 
 ## Next
 
-- **The five layouts and their values:** `fa layouts`, and the [layout catalog](../reference/layouts.md) with a picture of each.
+- **The five layouts and their values:** `figrism layouts`, and the [layout catalog](../reference/layouts.md) with a picture of each.
 - **Moving an existing, hand-tuned figure** to a layout takes a short re-tuning pass: ratios tuned for the old placement change, and labels placed outside the axes by fractions of the axes move ([chapter 7](../guide/07-layouts.md)).
-- **With an AI assistant:** "split the bottom row of panel-layout into two panels" -- it reads the same `fa layouts` list.
+- **With an AI assistant:** "split the bottom row of panel-layout into two panels" -- it reads the same `figrism layouts` list.

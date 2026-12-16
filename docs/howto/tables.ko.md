@@ -23,12 +23,12 @@
 ```bash
 cp -r <figrism>/examples/gallery/table raw_data/<project>/group_summary
 # raw_data/<project>/group_summary/inputs/data.csv 를 내 표로 바꿉니다
-fa bundle check raw_data/<project>/group_summary
-fa ingest bundle raw_data/<project>/group_summary --project <project>
-fa build <project> --preflight
+figrism bundle check raw_data/<project>/group_summary
+figrism ingest bundle raw_data/<project>/group_summary --project <project>
+figrism build <project> --preflight
 ```
 
-`fa ingest bundle`이 `plots.<이름>` 블록 전체를 프로젝트 설정에 써 줍니다 — 모든 파라미터를 단위와 "무엇이 바뀌는지" 주석과 함께. 그다음부터는 다른 패널과 똑같이 설정 파일에서 표를 조정합니다. `fa bundle check`는 `columns`에 적었는데 데이터에 없는 열을 오류로 보고하고, 어떤 열도 가리키지 않는 열별 키를 경고합니다(`column_format`의 오타는 그러지 않으면 보이지 않습니다 — 그 숫자만 서식 없이 찍힐 뿐입니다).
+`figrism ingest bundle`이 `plots.<이름>` 블록 전체를 프로젝트 설정에 써 줍니다 — 모든 파라미터를 단위와 "무엇이 바뀌는지" 주석과 함께. 그다음부터는 다른 패널과 똑같이 설정 파일에서 표를 조정합니다. `figrism bundle check`는 `columns`에 적었는데 데이터에 없는 열을 오류로 보고하고, 어떤 열도 가리키지 않는 열별 키를 경고합니다(`column_format`의 오타는 그러지 않으면 보이지 않습니다 — 그 숫자만 서식 없이 찍힐 뿐입니다).
 
 ## 2. 표답게 보이게 하는 것은 열별 처리입니다
 
@@ -81,7 +81,7 @@ project:
 
 ## 4. 컴펜디움의 표 페이지
 
-스토리라인의 `tables:` 항목은 그림 페이지 뒤에 표 한 개당 한 쪽씩, 이 렌더러로 그려집니다(`fa storyline compile`). 각 항목은 CSV를 지정하고, `render:` 블록을 가질 수 있습니다 — 렌더러 파라미터에, 표가 아니라 페이지에 속하는 키 몇 개가 더해집니다.
+스토리라인의 `tables:` 항목은 그림 페이지 뒤에 표 한 개당 한 쪽씩, 이 렌더러로 그려집니다(`figrism storyline compile`). 각 항목은 CSV를 지정하고, `render:` 블록을 가질 수 있습니다 — 렌더러 파라미터에, 표가 아니라 페이지에 속하는 키 몇 개가 더해집니다.
 
 ```yaml
 tables:
@@ -137,7 +137,7 @@ source_data.add(printed, panel="b", title="Latency by treatment group")
 
 ## 다음에 볼 곳
 
-- [표 번들 계약](../contracts/table_bundle_contract.md) — `plot_type: table`과 `fa bundle check`가 검사하는 것
+- [표 번들 계약](../contracts/table_bundle_contract.md) — `plot_type: table`과 `figrism bundle check`가 검사하는 것
 - [렌더러 갤러리](../reference/gallery.md#table) — 예제 번들, 그 데이터와 복사해 쓸 명령
 - [설정 키](../reference/config.md) — 스키마에서 생성된 렌더러의 모든 파라미터
 - [그림이 인쇄하는 숫자 계산하기](analysis_recipes.md) — 표의 숫자가 어디서 오는지

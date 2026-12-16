@@ -11,7 +11,7 @@ This matters on the day a question is raised about a figure. Data behind papers 
 
 In the case study's repository, none of 270 bundle metadata files names an upstream file in a structured field. Some say a good deal in free-text `notes` (model, client version, reference genome): the will to write it down is there, a place for it is not.
 
-A stronger design was considered and set aside: declaring storage locations and having `fa verify` require, by hash and with dated receipts, that every input of a published figure exists in at least N of them. It guards against the loss itself, but it only works while someone keeps running the checks, and a check that must pass for a figure to stay valid is a hurdle people route around when they do not feel the risk. Keeping data is also the laboratory's and the institution's responsibility, with tools made for it (rsync, git-annex or DataLad, an institutional store, a repository with a DOI), not a figure tool's.
+A stronger design was considered and set aside: declaring storage locations and having `figrism verify` require, by hash and with dated receipts, that every input of a published figure exists in at least N of them. It guards against the loss itself, but it only works while someone keeps running the checks, and a check that must pass for a figure to stay valid is a hurdle people route around when they do not feel the risk. Keeping data is also the laboratory's and the institution's responsibility, with tools made for it (rsync, git-annex or DataLad, an institutional store, a repository with a DOI), not a figure tool's.
 
 ## Decision
 
@@ -29,8 +29,8 @@ upstream:
 
 1. **Written by whoever makes the bundle, when it is made.** That is the only moment the information is at hand, and it costs a few lines. Every field is optional; a `files` entry with a path and no hash is better than no entry.
 2. **The main path is the data request.** Most bundles are made on request, often by an agent that knows exactly which files it read and which script it ran, and can run `sha256sum` where the files are. The one request template, [`docs/contracts/data_request_template.md`](../contracts/data_request_template.md), asks for the `upstream` block in every bundle, so it is filled without relying on anyone's memory.
-3. **A person making a bundle by hand gets help, not a rule.** The bundle metadata template carries the block, commented; a command fills `files` (path, hash, size) from the files one points it at, when they can be opened on that machine; `fa bundle check` and `fa ingest bundle` say in one line of information when a bundle states no upstream.
-4. **Figrism carries and shows it.** The block goes into the input's `bundle` entry of the provenance record as written, and `fa storyline evidence` shows it in the chain: request, upstream files, bundle, figure. A summary line counts the published figures' bundles that state none.
+3. **A person making a bundle by hand gets help, not a rule.** The bundle metadata template carries the block, commented; a command fills `files` (path, hash, size) from the files one points it at, when they can be opened on that machine; `figrism bundle check` and `figrism ingest bundle` say in one line of information when a bundle states no upstream.
+4. **Figrism carries and shows it.** The block goes into the input's `bundle` entry of the provenance record as written, and `figrism storyline evidence` shows it in the chain: request, upstream files, bundle, figure. A summary line counts the published figures' bundles that state none.
 5. **Nothing fails.** A missing or partial block is never an error or a warning, at build, verify or publish. Existing bundles are not filled in after the fact; the convention starts with new deliveries.
 
 ## Consequences

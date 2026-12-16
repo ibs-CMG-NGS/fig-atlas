@@ -66,7 +66,7 @@ panel_position:
   row: 3          # 0-indexed, row 0 = summary row
 ```
 
-**신규 렌더러가 필요한 경우**: `plot_type`에 새 이름을 적고, `example/plot.png`와 `example/script.R`을 함께 제출하면 Figrism 쪽에서 렌더러를 합성합니다(`SKILL.md` Case C 절차). 기존 렌더러 목록은 `docs/reference/renderer_inventory.md`를 참고하세요(범용 `figrism/renderers/`, 오믹스 `figrism_omics/renderers/`). 새로 합성한 렌더러는 파라미터 스키마(`SCHEMA`)를 함께 갖추며(테스트가 강제), 그 뒤로는 `fa param scaffold <renderer>`가 조정 가능한 전체 파라미터를 설명과 함께 보여 줍니다.
+**신규 렌더러가 필요한 경우**: `plot_type`에 새 이름을 적고, `example/plot.png`와 `example/script.R`을 함께 제출하면 Figrism 쪽에서 렌더러를 합성합니다(`SKILL.md` Case C 절차). 기존 렌더러 목록은 `docs/reference/renderer_inventory.md`를 참고하세요(범용 `figrism/renderers/`, 오믹스 `figrism_omics/renderers/`). 새로 합성한 렌더러는 파라미터 스키마(`SCHEMA`)를 함께 갖추며(테스트가 강제), 그 뒤로는 `figrism param scaffold <renderer>`가 조정 가능한 전체 파라미터를 설명과 함께 보여 줍니다.
 
 ---
 

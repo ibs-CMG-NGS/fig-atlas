@@ -34,7 +34,7 @@ The build keeps this record on its own, without any change to the analysis scrip
 
 💬 **What changed:** "Show what changed in Figure 3 since the last storyline snapshot." It lists the input files, config keys and numbers that changed. Useful when writing a response to reviewers.
 
-Then build the stale figures again (💬 "rebuild all stale figures", or ⌨ check with `fa status`, then `fa build project-name`).
+Then build the stale figures again (💬 "rebuild all stale figures", or ⌨ check with `figrism status`, then `figrism build project-name`).
 
 ## Good to know
 

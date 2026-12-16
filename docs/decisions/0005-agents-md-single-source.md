@@ -28,6 +28,6 @@ The same rules existed twice, in `CLAUDE.md` and in `.agents/AGENTS.md` (differi
 - Changing a rule once shows every agent and every person the same rule.
 - `tests/test_agent_docs.py`, which keeps it, checks:
   - that `CLAUDE.md` only imports `AGENTS.md`
-  - that the repository paths and `fa` commands named in `AGENTS.md` and the skill documents exist
+  - that the repository paths and `figrism` commands named in `AGENTS.md` and the skill documents exist
   - that the Gemini settings point to `AGENTS.md`
 - Some "CLAUDE.md §x" references in code comments and analysis scripts were left as they are: changing a file that makes figures changes its content hash and would mark those figures "stale". Since `CLAUDE.md` imports `AGENTS.md`, those references reach the same rules.

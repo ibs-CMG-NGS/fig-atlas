@@ -25,5 +25,5 @@ Figrism은 NGS 논문에서 시작했지만, 다른 분야(이미징, 전기생�
 - 기존 오믹스 렌더러는 한 번에 하나씩 코어 모양 + 레시피로 옮긴다(로드맵 6a.3). volcano·ma_plot이 첫 사례다.
 - 지키는 장치:
   - `tests/test_core_boundary.py`: 코어가 팩을 import하지 않는지
-  - `fa renderers`: 어디에 무엇이 있는지 목록
-  - `fa new renderer`: 기본 위치가 코어이고, 팩을 고르면 이 원칙을 안내한다
+  - `figrism renderers`: 어디에 무엇이 있는지 목록
+  - `figrism new renderer`: 기본 위치가 코어이고, 팩을 고르면 이 원칙을 안내한다

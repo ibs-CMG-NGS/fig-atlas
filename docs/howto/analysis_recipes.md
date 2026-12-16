@@ -193,4 +193,4 @@ Computing is the script's job; the package keeps the display and the record:
 - **The build** writes every registered table to `figure_NN_statistics/`, and `verify` fails when a figure that draws marks has no table beside it. The table is the provenance: which test, which n, which P.
 - **The legacy** path: a few older renderers still offer a `stat_test` setting and run the comparison themselves through `figrism.stats` (the omics `tf_expression_bars` is the last one). They keep working, and they are not extended — new figures pass the P value in a column, as above.
 
-If a study has no analysis script yet, the honest path is short: compute the value in the script that builds the figure, write the column, register the table. A number typed into a config or a title is what `fa claims --check` is there to catch.
+If a study has no analysis script yet, the honest path is short: compute the value in the script that builds the figure, write the column, register the table. A number typed into a config or a title is what `figrism claims --check` is there to catch.

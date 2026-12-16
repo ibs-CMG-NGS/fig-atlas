@@ -6,6 +6,39 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.0] — 2026-12-17
+
+**fig-atlas is now Figrism** (FIGures Reproducible In Scientific Manuscripts;
+[decision 0010](docs/decisions/0010-the-package-is-named-figrism.md)). Figures come out the same, and
+project repositories keep working as they are until 1.0.
+
+**Do not install this version over fig-atlas.** Run `pip uninstall fig-atlas` first, or make a new
+environment; removing fig-atlas afterwards takes the old import names and `fa` with it. The steps, and
+what to look for in your own scripts: [Move from fig-atlas](docs/howto/move_from_fig_atlas.md).
+
+### Changed
+
+- **Package**: the distribution is `figrism`; the imports are `figrism` and `figrism_omics`.
+- **Command**: `figrism`, with the same subcommands and options as `fa`.
+- **MCP tools**: `figrism_build`, `figrism_list`, ... instead of `fa_build`, `fa_list`, .... An agent
+  client that allows tools by name asks once more.
+- **New repositories** (`figrism init`) carry the marker `.figrism`.
+- **Marks and variables**: `# figrism: allow-literal`, the axes mark `figrism-allow:<name>`,
+  `FIGRISM_ROOT` and `FIGRISM_SCHEMA`.
+- **Plugin groups**: `figrism.renderers` and the other entry-point groups of a domain pack.
+
+### Deprecated
+
+- Every old name keeps working until 1.0: `import fig_atlas` and `fig_atlas_omics` (with a
+  `DeprecationWarning`), `fa` (with a one-line notice on stderr), the marker `.fig-atlas`, the `fa_*`
+  tool names, `renderer:` paths in configs, entry-point groups, marks and `FA_*` variables.
+  `figrism/old_names.py` holds all of it.
+
+### Unchanged
+
+- The formats of provenance records and storyline revisions keep their `fig-atlas/...` identifiers, so
+  records written by fig-atlas are read as before.
+
 ## [0.4.1] — 2026-12-15
 
 ### Added

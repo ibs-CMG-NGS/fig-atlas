@@ -65,7 +65,8 @@ plugins:
             "A microscopy figure": "현미경 이미지 그림"
             "After the data change (promotion, storyline revision)": "데이터가 바뀐 뒤 (승격·스토리라인 개편)"
             "Install Figrism": "Figrism 설치"
-            "Connect AI agents (fa mcp)": "AI 에이전트 연결 (fa mcp)"
+            "Move from fig-atlas": "fig-atlas에서 옮겨 오기"
+            "Connect AI agents (figrism mcp)": "AI 에이전트 연결 (figrism mcp)"
             "Write a domain pack": "새 분야 팩 만들기"
             "Switch to a journal's format": "저널 규격으로 바꾸기"
             "Reference": "레퍼런스"
@@ -141,7 +142,8 @@ nav:
       - After the data change (promotion, storyline revision): tutorials/data_change.md
   - How-to:
       - Install Figrism: howto/install.md
-      - Connect AI agents (fa mcp): howto/ai_agents.md
+      - Move from fig-atlas: howto/move_from_fig_atlas.md
+      - Connect AI agents (figrism mcp): howto/ai_agents.md
       - Write a domain pack: howto/new_domain_pack.md
       - Switch to a journal's format: howto/journal_presets.md
       - Compute the numbers a figure prints: howto/analysis_recipes.md
@@ -170,3 +172,4 @@ nav:
           - 0007 Renderers draw results, they do not compute them: decisions/0007-renderers-draw-results-they-do-not-compute.md
           - 0008 A bundle may state where it came from: decisions/0008-bundles-state-where-they-came-from.md
           - 0009 Project renderers stay in the project: decisions/0009-project-renderers-stay-in-the-project.md
+          - 0010 The package is named Figrism: decisions/0010-the-package-is-named-figrism.md

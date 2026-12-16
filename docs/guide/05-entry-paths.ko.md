@@ -39,7 +39,7 @@ flowchart TD
 
 💬 **AI에게:** "`raw_data/…/volcano_bundle`을 프로젝트 `lab-acute-1d-de`에 붙여 줘."
 
-⌨ **명령:** `fa ingest bundle 번들폴더 --project 이름`
+⌨ **명령:** `figrism ingest bundle 번들폴더 --project 이름`
 
 번들의 그림 종류(`plot_type`)를 그리는 부품이 이미 있어야 합니다. 없으면 AI가 알려 주고, 그 그림 종류를 새로 만드는 일은 Case A나 C처럼 진행합니다.
 
@@ -102,7 +102,7 @@ metadata.yaml 항목:
   plot_params: 그 그림의 값 -- 어느 열을 가로축·세로축·집단으로 쓰는지, 축 범위, 임계값, 색, 제목
 ```
 
-`plot_type`에 쓸 수 있는 이름과 그림 종류별로 필요한 열은 [데이터 번들 계약서](../contracts/README.md)에 있습니다(⌨ `fa bundle contracts`).
+`plot_type`에 쓸 수 있는 이름과 그림 종류별로 필요한 열은 [데이터 번들 계약서](../contracts/README.md)에 있습니다(⌨ `figrism bundle contracts`).
 
 ## 알아 두면 좋은 것
 

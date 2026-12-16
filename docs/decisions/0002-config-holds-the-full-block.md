@@ -17,9 +17,9 @@ A bundle's `metadata/metadata.yaml` often already has `plot_params`. So it is te
 
 - One config shows and changes every value of a figure. The price is longer configs (paper configs of 158–737 lines).
 - Tools do the copying instead of people:
-  - `fa ingest bundle`: writes the whole block, with comments, from the bundle's values and the schema defaults.
-  - `fa param scaffold`: prints a renderer's whole block.
-  - `fa param sync --apply`: fills in keys the build took from defaults.
-  - `fa lint`: finds missing keys, keys never read and typos.
+  - `figrism ingest bundle`: writes the whole block, with comments, from the bundle's values and the schema defaults.
+  - `figrism param scaffold`: prints a renderer's whole block.
+  - `figrism param sync --apply`: fills in keys the build took from defaults.
+  - `figrism lint`: finds missing keys, keys never read and typos.
 - A renderer's `SCHEMA` keeps its keys' defaults and descriptions in one place. `tests/test_renderer_schemas.py` checks that schema and code agree.
 - Gate G0: once the tools are stable, decide again whether to switch to "only keys that differ from the defaults in the config" (policy A). If so, a new record replaces this one.

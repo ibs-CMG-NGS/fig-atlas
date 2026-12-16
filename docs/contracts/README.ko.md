@@ -15,8 +15,8 @@
 
 > **위치와 자동 검사 (2026-10-08, 로드맵 6a.2)**: 오믹스 전용 계약서 3개(DE+GO, 통합, 교차조건)와 ATAC 확장 계획은 오믹스 팩 `figrism_omics/contracts/`로 옮겼습니다. 이 폴더에는 분야와 무관한 문서(이 README, 신규 plot type 절차)만 남습니다.
 > 각 계약서는 기계로 검사할 수 있는 형태(`figrism_omics/contracts/__init__.py`, 코어 계약은 `figrism/contracts.py`)도 함께 갖습니다.
-> - `fa bundle check <번들 폴더>`(또는 `--all`로 `raw_data/` 전체): 번들 구조, `plot_type`에 맞는 계약, 그릴 렌더러를 검사합니다. 렌더러가 꼭 필요로 하는 열이 없으면 **오류**, 계약서가 필수라고 적은 나머지 열이 없으면 **경고**입니다.
-> - `fa bundle contracts`: 등록된 계약과 `plot_type` → 렌더러 매핑을 보여 줍니다.
+> - `figrism bundle check <번들 폴더>`(또는 `--all`로 `raw_data/` 전체): 번들 구조, `plot_type`에 맞는 계약, 그릴 렌더러를 검사합니다. 렌더러가 꼭 필요로 하는 열이 없으면 **오류**, 계약서가 필수라고 적은 나머지 열이 없으면 **경고**입니다.
+> - `figrism bundle contracts`: 등록된 계약과 `plot_type` → 렌더러 매핑을 보여 줍니다.
 > - 새 계약은 코드와 문서를 함께 추가합니다. 계약이 가리키는 문서가 없거나 렌더러가 없는 `plot_type`이면 `tests/test_plugins.py`가 실패합니다.
 
 **데이터를 요청할 때.** 번들을 요청하는 모든 경우(새 번들, 고친 번들, 빠진 열, 재실행)는 양식 하나, [데이터 요청서 양식](data_request_template.md)에서 시작한다. `docs/data_contracts/<이름>_request.md`로 복사해 채우고, 이 계약서들과 함께 보낸다. 양식은 번들마다 `upstream` 원본 파일을 적어 달라고도 요청한다([설계 결정 0008](../decisions/0008-bundles-state-where-they-came-from.md)).

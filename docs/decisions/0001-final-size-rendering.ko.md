@@ -18,4 +18,4 @@
 
 - config의 pt 값이 인쇄된 크기와 같아져, 연구자가 숫자만 보고 결과를 예측할 수 있다.
 - compendium 6개 그림이 모두 A4 한 쪽, 배율 1.00에 들어간다. 넘치는 그림은 나누거나, 줄이거나, 보충 표로 돌린다.
-- 지키는 장치: `figrism/page.py`(`PageSpec`, `save_page_figure`), `figrism/print_check.py`, `fa audit-print`, `fa build --preflight`(최소 글자·선 크기, 한 쪽 초과). `fa new project`의 골격도 페이지 크기로 그린다.
+- 지키는 장치: `figrism/page.py`(`PageSpec`, `save_page_figure`), `figrism/print_check.py`, `figrism audit-print`, `figrism build --preflight`(최소 글자·선 크기, 한 쪽 초과). `figrism new project`의 골격도 페이지 크기로 그린다.

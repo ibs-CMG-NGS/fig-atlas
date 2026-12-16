@@ -49,7 +49,7 @@ When a bundle is attached, the tool writes into its panel block **every value th
 
 ## What a generated panel block looks like
 
-Attaching a bundle (`fa ingest bundle`) writes a block like this under `plots:`, shortened from the `dose_response` block of the chapter 4 example.
+Attaching a bundle (`figrism ingest bundle`) writes a block like this under `plots:`, shortened from the `dose_response` block of the chapter 4 example.
 
 ```yaml
   dose_response:
@@ -99,7 +99,7 @@ The figure built again: panel a's colours changed, the two panels' titles are th
 
 The AI first shows the lines it will change in the config. **Check that those lines match what you asked**, then tell it to go ahead. The AI changes only the values and never deletes the explaining comments (that is a rule).
 
-✏ **Editing it yourself:** open the config in a text editor, change the value, save, and build again (💬 "build first-figure again" or ⌨ `fa build first-figure`).
+✏ **Editing it yourself:** open the config in a text editor, change the value, save, and build again (💬 "build first-figure again" or ⌨ `figrism build first-figure`).
 
 💡 **Tip (if you use VS Code):** it colours the indentation of the config, which prevents mistakes, and after saving, `Ctrl+Shift+B` builds again at once.
 

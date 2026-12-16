@@ -1,6 +1,6 @@
 # 계약서: 표 번들 (범용 모양 — 선 + 오차 띠, 효과 대 유의성 산점도)
 
-분야와 무관한 표 데이터 번들의 스펙입니다. 코어의 범용 렌더러는 열 이름을 정해 두지 않습니다. 어느 열이 x이고 어느 열이 y인지는 `metadata.yaml`의 `plot_params`에 적습니다(`x_col: dose`처럼). `fa bundle check`는 이렇게 지정된 열이 실제로 있는지 검사하고, `fa ingest bundle`은 그 이름을 config에 그대로 옮깁니다. 폴더 구조와 공통 원칙은 [`README.md`](README.md)를 따릅니다.
+분야와 무관한 표 데이터 번들의 스펙입니다. 코어의 범용 렌더러는 열 이름을 정해 두지 않습니다. 어느 열이 x이고 어느 열이 y인지는 `metadata.yaml`의 `plot_params`에 적습니다(`x_col: dose`처럼). `figrism bundle check`는 이렇게 지정된 열이 실제로 있는지 검사하고, `figrism ingest bundle`은 그 이름을 config에 그대로 옮깁니다. 폴더 구조와 공통 원칙은 [`README.md`](README.md)를 따릅니다.
 
 ## 폴더 구조
 
@@ -296,7 +296,7 @@ plot_params:
 
 ## 검사
 
-`fa bundle check <번들>`이 오류로 보고하는 것:
+`figrism bundle check <번들>`이 오류로 보고하는 것:
 - 필수 역할의 열 이름이 `plot_params`에 없고 기본 이름도 없을 때
 - 지정된(또는 기본) 이름의 열이 `data.csv`에 없을 때. `columns`에 적은 이름도 포함합니다
 

@@ -14,7 +14,7 @@ Figrism의 코어(`figrism`)는 분야와 무관합니다. 전기생리, 이미�
 | 분석 도우미 | 스파이크 검출, 입력 저항 계산 |
 | 이 분야에서만 의미 있는 모양 | (드묾) 서열 로고, 유전체 트랙 |
 
-**렌더러는 모양 단위입니다.** 선, 막대, 산점도, 히트맵은 처음 쓰는 데이터가 전기생리여도 코어에 둡니다(AGENTS.md §3). 대부분의 분야 그림은 코어 모양에 레시피를 얹는 것으로 충분합니다. 쓸 수 있는 모양은 `fa renderers`로 봅니다.
+**렌더러는 모양 단위입니다.** 선, 막대, 산점도, 히트맵은 처음 쓰는 데이터가 전기생리여도 코어에 둡니다(AGENTS.md §3). 대부분의 분야 그림은 코어 모양에 레시피를 얹는 것으로 충분합니다. 쓸 수 있는 모양은 `figrism renderers`로 봅니다.
 
 ## 2. 패키지 구조
 
@@ -23,7 +23,7 @@ figrism_ephys/
   __init__.py
   contracts.py        # 번들 계약 + plot_type -> 렌더러 매핑
   recipes.py          # 레시피
-  cli.py              # (선택) `fa ephys ...` 명령
+  cli.py              # (선택) `figrism ephys ...` 명령
 ```
 
 팩은 코어를 import해도 되지만, 코어는 팩을 import하지 않습니다.
@@ -79,7 +79,7 @@ def render_iv_curve(ax, df, params=None):
 
 ## 5. (선택) 명령
 
-팩은 `fa` 아래에 자기 명령을 붙일 수 있습니다. `register`는 하위 명령을 만들고 `{이름: 처리 함수}`를 돌려줍니다. 코어 명령과 이름이 같으면 코어가 우선합니다.
+팩은 `figrism` 아래에 자기 명령을 붙일 수 있습니다. `register`는 하위 명령을 만들고 `{이름: 처리 함수}`를 돌려줍니다. 코어 명령과 이름이 같으면 코어가 우선합니다.
 
 <!-- file: figrism_ephys/cli.py -->
 ```python
@@ -121,10 +121,10 @@ ephys = "figrism_ephys.cli:register"
 | 그룹 | 값 | 쓰임 |
 |---|---|---|
 | `figrism.renderers` | 렌더러 패키지 (`"pack.renderers"`) | 이 분야 고유 모양이 있을 때만 |
-| `figrism.contracts` | `Contract` 목록 | `fa bundle check` |
-| `figrism.ingest` | `{plot_type: "module:function"}` | `fa bundle check`가 그릴 렌더러를 보여 줌 |
-| `figrism.recipes` | `Recipe` 목록 | `figrism.render("이름", ...)`, `fa renderers` |
-| `figrism.commands` | `register(subparsers)` 함수 | `fa <팩 명령>` |
+| `figrism.contracts` | `Contract` 목록 | `figrism bundle check` |
+| `figrism.ingest` | `{plot_type: "module:function"}` | `figrism bundle check`가 그릴 렌더러를 보여 줌 |
+| `figrism.recipes` | `Recipe` 목록 | `figrism.render("이름", ...)`, `figrism renderers` |
+| `figrism.commands` | `register(subparsers)` 함수 | `figrism <팩 명령>` |
 
 그다음 설치합니다. 진입점은 설치할 때 등록되므로, 바꿀 때마다 다시 실행합니다.
 
@@ -135,10 +135,10 @@ pip install -e .
 ## 7. 확인
 
 ```bash
-fa renderers                    # iv_curve가 recipe로 보여야 합니다
-fa bundle contracts             # ephys.iv가 보여야 합니다
-fa bundle check <bundle-folder>  # plot_type: iv_curve 번들을 계약으로 검사
-fa ephys list                   # 팩의 명령
+figrism renderers                    # iv_curve가 recipe로 보여야 합니다
+figrism bundle contracts             # ephys.iv가 보여야 합니다
+figrism bundle check <bundle-folder>  # plot_type: iv_curve 번들을 계약으로 검사
+figrism ephys list                   # 팩의 명령
 ```
 
 분석 스크립트에서는 이름으로 그립니다. 레시피가 어느 팩에 있는지 몰라도 됩니다.
@@ -148,7 +148,7 @@ import figrism
 figrism.render("iv_curve", ax, df, params={"error": "sem"})
 ```
 
-팩에 렌더러를 넣었다면 각 렌더러에 `SCHEMA`가 있어야 하고(`tests/test_renderer_schemas.py`가 모든 등록 패키지를 검사합니다), 하드코딩된 스타일 값이 없어야 합니다(`fa lint --hardcoded`).
+팩에 렌더러를 넣었다면 각 렌더러에 `SCHEMA`가 있어야 하고(`tests/test_renderer_schemas.py`가 모든 등록 패키지를 검사합니다), 하드코딩된 스타일 값이 없어야 합니다(`figrism lint --hardcoded`).
 
 ## 체크리스트
 
@@ -156,4 +156,4 @@ figrism.render("iv_curve", ax, df, params={"error": "sem"})
 - [ ] 계약마다 사람이 읽는 문서(`doc`)가 있다
 - [ ] 레시피의 `defaults`와 `aliases`는 코어 렌더러의 파라미터 이름만 쓴다
 - [ ] `pyproject.toml`에 진입점을 적고 `pip install -e .`를 다시 실행했다
-- [ ] `fa renderers`, `fa bundle contracts`에 팩의 항목이 보인다
+- [ ] `figrism renderers`, `figrism bundle contracts`에 팩의 항목이 보인다

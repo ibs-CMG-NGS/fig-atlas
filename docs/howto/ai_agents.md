@@ -1,9 +1,9 @@
-# How-to: connect Figrism to AI agents (`fa mcp`)
+# How-to: connect Figrism to AI agents (`figrism mcp`)
 
-Figrism's procedures (new project, bringing in a bundle, building, checking, promoting, retiring) are all `fa` commands. People run the commands themselves; AI agents call the same commands as **MCP (Model Context Protocol) tools**. MCP is the common protocol for agents to call outside tools, so with one server many agents — Claude Code, Gemini CLI, opencode, Antigravity, Cursor, Codex and others — use the same tools.
+Figrism's procedures (new project, bringing in a bundle, building, checking, promoting, retiring) are all `figrism` commands. People run the commands themselves; AI agents call the same commands as **MCP (Model Context Protocol) tools**. MCP is the common protocol for agents to call outside tools, so with one server many agents — Claude Code, Gemini CLI, opencode, Antigravity, Cursor, Codex and others — use the same tools.
 
 ```bash
-fa mcp                     # or: python -m figrism mcp [--root <repository>]
+figrism mcp                     # or: python -m figrism mcp [--root <repository>]
 ```
 
 The agent starts this command as a child process and talks to it over standard input and output. Nothing more needs installing.
@@ -12,15 +12,15 @@ The agent starts this command as a child process and talks to it over standard i
 
 | Tool | What it does | Changes files? |
 |---|---|---|
-| `fa_list`, `fa_renderers`, `fa_layouts`, `fa_bundle_contracts` | Lists projects, the figures that can be drawn, the panel layouts, the bundle contracts | No |
-| `fa_bundle_check` | Checks a bundle against its contract | No |
-| `fa_status`, `fa_impact`, `fa_lineage` | Stale figures, what a file affects, where a figure came from | No |
-| `fa_lint`, `fa_claims` | Config keys never read and typos, hand-typed numbers | No |
-| `fa_build`, `fa_verify` | Building (with preflight) and verifying | Only `outputs/` |
-| `fa_figure_images` | Returns the built figures and preflight overlays as images | No |
-| `fa_new_project`, `fa_new_renderer`, `fa_ingest_bundle`, `fa_promote`, `fa_retire` | Creating projects and renderers, bringing in bundles, promoting, retiring | **Yes** (section 2) |
+| `figrism_list`, `figrism_renderers`, `figrism_layouts`, `figrism_bundle_contracts` | Lists projects, the figures that can be drawn, the panel layouts, the bundle contracts | No |
+| `figrism_bundle_check` | Checks a bundle against its contract | No |
+| `figrism_status`, `figrism_impact`, `figrism_lineage` | Stale figures, what a file affects, where a figure came from | No |
+| `figrism_lint`, `figrism_claims` | Config keys never read and typos, hand-typed numbers | No |
+| `figrism_build`, `figrism_verify` | Building (with preflight) and verifying | Only `outputs/` |
+| `figrism_figure_images` | Returns the built figures and preflight overlays as images | No |
+| `figrism_new_project`, `figrism_new_renderer`, `figrism_ingest_bundle`, `figrism_promote`, `figrism_retire` | Creating projects and renderers, bringing in bundles, promoting, retiring | **Yes** (section 2) |
 
-The tools' names, arguments and descriptions are generated from the `fa` commands' help, so they cannot drift from the CLI (`tests/test_mcp_server.py` checks that every tool call becomes a correct `fa` command). The result is each command's `--json` output.
+The tools' names, arguments and descriptions are generated from the `figrism` commands' help, so they cannot drift from the CLI (`tests/test_mcp_server.py` checks that every tool call becomes a correct `figrism` command). The result is each command's `--json` output.
 
 ## 2. Safeguards on the tools that change files
 
@@ -31,7 +31,7 @@ The tools' names, arguments and descriptions are generated from the `fa` command
 
 ## 3. Settings per agent
 
-In the examples below, `<python>` is the Python of the environment you installed Figrism into: a release, as in [Install](install.md), is all an agent needs. For a conda environment it is the python in that environment's folder that `conda env list` shows (e.g. on Windows `C:\Users\<user>\miniconda3\envs\figures\python.exe`, or `envs\figrism` for the development environment of `environment.yml`; for a venv, `.venv\Scripts\python.exe`; in a shell with the environment on, `python -c "import sys; print(sys.executable)"` prints it too). If `fa` is on the PATH, `fa` can replace `<python> -m figrism`. The server puts the DLL folder of a Windows conda environment (`Library/bin`) into its child processes, so that needs no setting. If you start the agent outside the repository, add `--root <repository path>` before `mcp`.
+In the examples below, `<python>` is the Python of the environment you installed Figrism into: a release, as in [Install](install.md), is all an agent needs. For a conda environment it is the python in that environment's folder that `conda env list` shows (e.g. on Windows `C:\Users\<user>\miniconda3\envs\figures\python.exe`, or `envs\figrism` for the development environment of `environment.yml`; for a venv, `.venv\Scripts\python.exe`; in a shell with the environment on, `python -c "import sys; print(sys.executable)"` prints it too). If `figrism` is on the PATH, `figrism` can replace `<python> -m figrism`. The server puts the DLL folder of a Windows conda environment (`Library/bin`) into its child processes, so that needs no setting. If you start the agent outside the repository, add `--root <repository path>` before `mcp`.
 
 **opencode** (tested, 2026-10-08) — the repository's `opencode.json`, or the file `OPENCODE_CONFIG` points to:
 
@@ -77,7 +77,7 @@ claude mcp add figrism -- <python> -m figrism mcp
 # (inside double quotes, \ is a special character in TOML).
 command = 'C:\Users\<user>\miniconda3\envs\figrism\python.exe'
 args = ["-m", "figrism", "mcp"]
-# A build (fa_build) can take more than a minute depending on the figure. Raise the longest time (seconds) one tool may take.
+# A build (figrism_build) can take more than a minute depending on the figure. Raise the longest time (seconds) one tool may take.
 tool_timeout_sec = 600
 ```
 
@@ -87,7 +87,7 @@ Entries without "tested" follow the format of each agent's documentation and hav
 
 ## 4. Checking the connection
 
-Ask the agent "show me the project list with the Figrism tools", and `fa_list` should be called. Also check that the agent's MCP list command (`opencode mcp list`, `agy mcp list`, `claude mcp list`, ...) shows `figrism` as connected.
+Ask the agent "show me the project list with the Figrism tools", and `figrism_list` should be called. Also check that the agent's MCP list command (`opencode mcp list`, `agy mcp list`, `claude mcp list`, ...) shows `figrism` as connected.
 
 ## 5. The rules agents follow
 
@@ -97,10 +97,10 @@ On connecting, the server sends a short note pointing to the detailed rules in t
 
 The same task (a new exploratory project → bundle check → bringing it in → building with preflight → looking at the figure → promoting it to paper Figure 1) was done three ways.
 
-- (a) by a person with `fa` commands
+- (a) by a person with `figrism` commands
 - (b) by opencode with MCP tools only (shell and file editing tools off)
 - (c) by Antigravity CLI with MCP tools only
 
-The config, analysis script, figure spec and `.vscode/tasks.json` of the three results were all the same, and the built PDF and PNG were identical byte for byte. In opencode's call log, every step that changes files came first as a dry run, then with `apply: true`. Both agents read the Venn numbers (A only 18, B only 15, shared 12) from the figure returned by `fa_figure_images`.
+The config, analysis script, figure spec and `.vscode/tasks.json` of the three results were all the same, and the built PDF and PNG were identical byte for byte. In opencode's call log, every step that changes files came first as a dry run, then with `apply: true`. Both agents read the Venn numbers (A only 18, B only 15, shared 12) from the figure returned by `figrism_figure_images`.
 
 On 2026-10-13 the same task was done again with Claude Code (claude-sonnet-5). Shell and file tools were off (`--strict-mcp-config --disallowedTools ...`), only MCP tools were used, and nothing was approved in advance in the prompt. At each of the three changing steps the agent showed the dry-run result and asked the person, and called again with `apply: true` only after the person approved. Compared with a person's (CLI) run with that day's code, all six files were identical byte for byte.

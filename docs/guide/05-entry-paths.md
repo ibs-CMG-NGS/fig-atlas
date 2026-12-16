@@ -39,7 +39,7 @@ This is what you did in chapter 4. Example to follow: [Tutorial: first figure](.
 
 💬 **Ask an AI:** "Attach `raw_data/…/volcano_bundle` to the project `lab-acute-1d-de`."
 
-⌨ **Command:** `fa ingest bundle bundle-folder --project name`
+⌨ **Command:** `figrism ingest bundle bundle-folder --project name`
 
 A component that draws the bundle's kind of figure (`plot_type`) must already exist. If not, the AI tells you, and making that kind of figure goes like Case A or C.
 
@@ -102,7 +102,7 @@ metadata.yaml entries:
   plot_params: the figure's values -- which columns are the x axis, y axis and groups, axis ranges, thresholds, colours, title
 ```
 
-The names you can use for `plot_type`, and the columns each kind of figure needs, are in the [data bundle contracts](../contracts/README.md) (⌨ `fa bundle contracts`).
+The names you can use for `plot_type`, and the columns each kind of figure needs, are in the [data bundle contracts](../contracts/README.md) (⌨ `figrism bundle contracts`).
 
 ## Good to know
 

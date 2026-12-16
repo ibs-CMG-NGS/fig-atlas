@@ -8,7 +8,7 @@
 
 ## 준비
 
-이 튜토리얼은 Figrism 저장소 사본의 예제 데이터를 씁니다. [Figrism 설치](../howto/install.md)의 "Figrism 자체를 고칠 때" 절대로 준비하고(`conda activate figrism`), 저장소 루트에서 시작합니다. `fa --help`가 명령 목록을 보여 주면 준비가 된 것입니다.
+이 튜토리얼은 Figrism 저장소 사본의 예제 데이터를 씁니다. [Figrism 설치](../howto/install.md)의 "Figrism 자체를 고칠 때" 절대로 준비하고(`conda activate figrism`), 저장소 루트에서 시작합니다. `figrism --help`가 명령 목록을 보여 주면 준비가 된 것입니다.
 
 예제 데이터는 [`examples/`](../../examples/README.md)에 있습니다. 시뮬레이션으로 만든 두 번들입니다(실측값이 아님).
 
@@ -23,14 +23,14 @@
 
 <!-- run -->
 ```bash
-fa new project first-figure --dry-run
+figrism new project first-figure --dry-run
 ```
 
 config, 분석 스크립트, figure spec 세 파일이 생긴다고 나옵니다(VS Code 빌드 목록 `.vscode/tasks.json`이 있는 저장소라면 그 목록의 한 줄도). 이제 실제로 만듭니다.
 
 <!-- run -->
 ```bash
-fa new project first-figure
+figrism new project first-figure
 ```
 
 `--domain lab --category exploratory`처럼 연구 단위를 주면 `configs/lab/exploratory/` 아래에 만들어집니다. 이 튜토리얼은 연습용이라 루트에 둡니다.
@@ -41,7 +41,7 @@ fa new project first-figure
 
 <!-- run -->
 ```bash
-fa bundle check examples/dose_response examples/screen_hits
+figrism bundle check examples/dose_response examples/screen_hits
 ```
 
 번들마다 결과와 함께 어떤 그림인지(`plot_type`), 맞는 계약, 그릴 렌더러, 행 수가 나옵니다.
@@ -59,8 +59,8 @@ ok           examples/screen_hits
 
 <!-- run -->
 ```bash
-fa ingest bundle examples/dose_response --project first-figure
-fa ingest bundle examples/screen_hits --project first-figure
+figrism ingest bundle examples/dose_response --project first-figure
+figrism ingest bundle examples/screen_hits --project first-figure
 ```
 
 각 명령은 `configs/config_first-figure.yaml`의 `plots:` 아래에 블록 하나를 쓰고 빌드합니다. 블록에는 렌더러가 읽는 **모든** 파라미터가 설명 주석과 함께 들어갑니다. 번들에서 온 값에는 "(from the bundle)" 표시가 붙습니다. 이제 이 파일이 그림을 조정하는 곳입니다. 파이썬 코드는 열 필요가 없습니다.
@@ -69,12 +69,12 @@ fa ingest bundle examples/screen_hits --project first-figure
 
 <!-- run -->
 ```bash
-fa build first-figure --preflight
+figrism build first-figure --preflight
 ```
 
 그림은 `outputs/first-figure/figures/figure_01_main/figure_01.png`(PDF·SVG도)에 있습니다. A4 본문 폭(184.6 mm)에 **실제 인쇄 크기로** 그려졌고, 패널 a·b의 태그는 각 패널의 바깥 경계(눈금 글자·축 제목 포함)에 맞춰져 있습니다.
 
-<!-- img/: drawn by `fa reference` from this page's own steps; do not edit by hand -->
+<!-- img/: drawn by `figrism reference` from this page's own steps; do not edit by hand -->
 ![첫 빌드 결과: 패널 a는 세 처리군의 용량-반응 곡선(파랑, 주황, 초록), 패널 b는 스크리닝 결과의 효과 크기-유의도 산점도](img/first_figure_build.png)
 
 `--preflight`는 인쇄 전 검사입니다. 출력은 이렇습니다.
@@ -129,14 +129,14 @@ warn  cvd_indistinct  legend of axes[0] 'Viability after 48 h': #ff7f0e and #2ca
 
 <!-- run -->
 ```bash
-fa build first-figure --preflight
+figrism build first-figure --preflight
 ```
 
 이번에는 경고 없이 통과합니다(`0 error(s), 0 warning(s)`). 패널 a의 세 색이 색각이상 독자도 구분할 수 있는 파랑, 주황, 회색으로 바뀌었습니다. 파이썬 코드는 건드리지 않았고 config 한 블록만 바꿨습니다.
 
 ![config를 고친 뒤: 패널 a가 Okabe-Ito 팔레트(파랑, 주황, 회색)로 바뀜](img/first_figure_fixed.png)
 
-글자 크기, 축 범위, 임계값, 라벨 개수 같은 다른 값도 같은 방법으로 바꿉니다. 키마다 단위와 조정 방향이 주석으로 적혀 있습니다. 어떤 값이 어디서 왔는지는 `fa param explain first-figure plots.dose_response.band_alpha`처럼 확인합니다.
+글자 크기, 축 범위, 임계값, 라벨 개수 같은 다른 값도 같은 방법으로 바꿉니다. 키마다 단위와 조정 방향이 주석으로 적혀 있습니다. 어떤 값이 어디서 왔는지는 `figrism param explain first-figure plots.dose_response.band_alpha`처럼 확인합니다.
 
 ## 6. 그림 설명 쓰기
 
@@ -149,7 +149,7 @@ figure spec(`figure_specs/figure_01_first-figure.py`)에는 그림 제목, 패�
 
 <!-- run -->
 ```bash
-fa build first-figure --preflight
+figrism build first-figure --preflight
 ```
 
 그림 폴더의 `README.md` 제목이 바뀌고, 검사는 그대로 `0 error(s), 0 warning(s)`입니다. `--preflight`를 빼고 빌드하면 마지막 검사가 그림보다 오래되었다는 경고(`preflight results are older than the published figures`)가 나옵니다. 그림을 바꿨으면 검사도 다시 하라는 뜻입니다.
@@ -158,8 +158,8 @@ fa build first-figure --preflight
 
 ## 다음으로
 
-- **내 데이터로**: 같은 형식의 번들을 `raw_data/<study>/<project>/` 아래에 두고 같은 명령을 씁니다. 지원하는 그림과 열 규칙은 `fa bundle contracts`와 [계약서 목록](../contracts/README.md)에 있습니다.
-- **논문 그림으로**: 탐색 프로젝트를 `fa promote <project> --figure 1 --slug <slug>`로 논문 Figure로 승격합니다.
+- **내 데이터로**: 같은 형식의 번들을 `raw_data/<study>/<project>/` 아래에 두고 같은 명령을 씁니다. 지원하는 그림과 열 규칙은 `figrism bundle contracts`와 [계약서 목록](../contracts/README.md)에 있습니다.
+- **논문 그림으로**: 탐색 프로젝트를 `figrism promote <project> --figure 1 --slug <slug>`로 논문 Figure로 승격합니다.
 - **이미지 그림**: [현미경 이미지 튜토리얼](imaging_figure.md)
 - **AI 에이전트와 함께**: 같은 과정을 에이전트가 MCP 도구로 할 수 있습니다([연결 방법](../howto/ai_agents.md)). 파일을 바꾸는 단계마다 먼저 diff를 보여 줍니다.
 - **정리**: 연습 프로젝트를 지우려면 생성된 세 파일(`configs/config_first-figure.yaml`, `analysis/first-figure_analysis.py`, `figure_specs/figure_01_first-figure.py`), `outputs/first-figure/`를 지웁니다. VS Code 빌드 목록이 있는 저장소라면 `.vscode/tasks.json`에서 그 이름도 지웁니다.

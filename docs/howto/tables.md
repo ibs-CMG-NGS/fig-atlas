@@ -23,12 +23,12 @@ Any CSV is a table bundle: there are no required columns, because any table can 
 ```bash
 cp -r <figrism>/examples/gallery/table raw_data/<project>/group_summary
 # replace raw_data/<project>/group_summary/inputs/data.csv with your table
-fa bundle check raw_data/<project>/group_summary
-fa ingest bundle raw_data/<project>/group_summary --project <project>
-fa build <project> --preflight
+figrism bundle check raw_data/<project>/group_summary
+figrism ingest bundle raw_data/<project>/group_summary --project <project>
+figrism build <project> --preflight
 ```
 
-`fa ingest bundle` writes the whole `plots.<name>` block into the project config -- every parameter with its unit and what it changes -- and from then on the table is tuned from the config like any panel. `fa bundle check` reports a column named in `columns` that the data does not have, and warns about a per-column key that names no column (a typo in `column_format` is otherwise invisible: the number simply prints unformatted).
+`figrism ingest bundle` writes the whole `plots.<name>` block into the project config -- every parameter with its unit and what it changes -- and from then on the table is tuned from the config like any panel. `figrism bundle check` reports a column named in `columns` that the data does not have, and warns about a per-column key that names no column (a typo in `column_format` is otherwise invisible: the number simply prints unformatted).
 
 ## 2. The per-column treatment is what makes it look like a table
 
@@ -81,7 +81,7 @@ project:
 
 ## 4. A table page in the compendium
 
-A storyline's `tables:` entries become pages after the figure pages, one page per table, drawn by this renderer (`fa storyline compile`). Each entry names the CSV and may carry a `render:` block -- the renderer's parameters, plus a few keys that belong to the page rather than the table.
+A storyline's `tables:` entries become pages after the figure pages, one page per table, drawn by this renderer (`figrism storyline compile`). Each entry names the CSV and may carry a `render:` block -- the renderer's parameters, plus a few keys that belong to the page rather than the table.
 
 ```yaml
 tables:
@@ -137,7 +137,7 @@ A typed table drifts silently, and the drift is invisible: the figures get corre
 
 ## Where to look next
 
-- [Table bundle contract](../contracts/table_bundle_contract.md) -- `plot_type: table` and what `fa bundle check` checks
+- [Table bundle contract](../contracts/table_bundle_contract.md) -- `plot_type: table` and what `figrism bundle check` checks
 - [Renderer gallery](../reference/gallery.md#table) -- the example bundle, with its data and the commands to copy it
 - [Config keys](../reference/config.md) -- every parameter of the renderer, generated from its schema
 - [Compute the numbers a figure prints](analysis_recipes.md) -- where a table's numbers come from

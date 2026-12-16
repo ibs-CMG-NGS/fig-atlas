@@ -64,7 +64,7 @@ panel_position:
   row: 3          # 0-indexed, row 0 = summary row
 ```
 
-**When a new renderer is needed**: write a new name in `plot_type` and submit `example/plot.png` and `example/script.R` with it; Figrism then synthesises the renderer (the Case C procedure of `SKILL.md`). The existing renderers are listed in `docs/reference/renderer_inventory.md` (generic ones in `figrism/renderers/`, omics ones in `figrism_omics/renderers/`). A newly synthesised renderer comes with its parameter schema (`SCHEMA`, enforced by the tests), and from then on `fa param scaffold <renderer>` shows every adjustable parameter with its explanation.
+**When a new renderer is needed**: write a new name in `plot_type` and submit `example/plot.png` and `example/script.R` with it; Figrism then synthesises the renderer (the Case C procedure of `SKILL.md`). The existing renderers are listed in `docs/reference/renderer_inventory.md` (generic ones in `figrism/renderers/`, omics ones in `figrism_omics/renderers/`). A newly synthesised renderer comes with its parameter schema (`SCHEMA`, enforced by the tests), and from then on `figrism param scaffold <renderer>` shows every adjustable parameter with its explanation.
 
 ---
 

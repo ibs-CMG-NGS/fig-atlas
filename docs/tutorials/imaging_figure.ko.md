@@ -41,12 +41,12 @@ python scripts/fetch_bbbc013.py
 ## 3. 빌드
 
 ```bash
-fa build pilot-imaging --preflight
+figrism build pilot-imaging --preflight
 ```
 
 한 번의 명령으로 분석 → 출판 → 검사가 이어집니다. 결과가 `[ok] pilot-imaging: 0 error(s), 0 warning(s)`와 `PASS: 12/12 checks passed`이면 됩니다. 그림은 이렇게 나옵니다.
 
-<!-- img/: drawn by `fa reference` from this project where the BBBC013 data is present; do not edit by hand -->
+<!-- img/: drawn by `figrism reference` from this project where the BBBC013 data is present; do not edit by hand -->
 ![완성된 그림: a는 약물 없음과 Wortmannin 150 nM의 대표 이미지(GFP 초록, DNA 자홍), b는 웰별 핵/세포질 GFP 비율 막대와 점, c는 농도 반응 곡선](img/imaging_build.png)
 
 약물이 없으면 GFP(초록)가 세포질 전체에 퍼져 있고, Wortmannin을 넣으면 핵으로 모여 핵이 밝은 청록색으로 보입니다. b와 c는 이를 숫자로 보여 줍니다.
@@ -71,8 +71,8 @@ README의 **Images** 절에는 패널 a의 원본 파일, 크롭 좌표, 채널�
 그림이 어디서 왔는지는 이렇게 봅니다.
 
 ```bash
-fa lineage pilot-imaging        # 출력 <- 실행 <- config <- 코드 <- 데이터
-fa verify pilot-imaging         # 출판 후 무엇이 바뀌었는지 (원본 이미지가 바뀌면 FAIL)
+figrism lineage pilot-imaging        # 출력 <- 실행 <- config <- 코드 <- 데이터
+figrism verify pilot-imaging         # 출판 후 무엇이 바뀌었는지 (원본 이미지가 바뀌면 FAIL)
 ```
 
 ## 5. config만 바꿔 그림 조정하기
@@ -87,13 +87,13 @@ fa verify pilot-imaging         # 출판 후 무엇이 바뀌었는지 (원본 �
 
 ![패널 a 비교: 왼쪽은 원래 범위, 오른쪽은 GFP 범위를 0-100으로 좁혀 초록이 더 밝음](img/imaging_display_range.png)
 
-바꾼 뒤 `fa build pilot-imaging --preflight`를 다시 실행합니다. 어떤 값이 어디서 왔는지 궁금하면 `fa param explain pilot-imaging <키>`로 봅니다.
+바꾼 뒤 `figrism build pilot-imaging --preflight`를 다시 실행합니다. 어떤 값이 어디서 왔는지 궁금하면 `figrism param explain pilot-imaging <키>`로 봅니다.
 
 ## 6. 내 데이터로 옮기기
 
 1. **데이터 준비:** 이미지를 [이미지 번들 계약](../contracts/image_bundle_contract.md)에 맞춰 `raw_data/<study>/<project>/<bundle>/`에 둡니다. 채널마다 원본 파일 하나, `metadata.yaml`에 `pixel_size`와 `channels`를 적습니다. `pixel_size`를 알면 `plots.images.scale_bar`로 스케일바가 그려집니다. 이 공개 데이터는 픽셀 크기가 없어 스케일바가 없습니다.
-2. **번들 검사:** `fa bundle check <번들 폴더>`로 계약을 검사합니다.
-3. **프로젝트 만들기:** `fa new project <이름>`으로 프로젝트를 만들고, 이 프로젝트의 분석 스크립트와 설정을 참고해 채웁니다.
-4. **정량 바꾸기:** 핵 분할 같은 정량은 실험에 맞게 분석 스크립트에서 바꿉니다. 그리기는 렌더러가 하므로 그대로 둡니다. 쓸 수 있는 렌더러는 `fa renderers`로 봅니다.
+2. **번들 검사:** `figrism bundle check <번들 폴더>`로 계약을 검사합니다.
+3. **프로젝트 만들기:** `figrism new project <이름>`으로 프로젝트를 만들고, 이 프로젝트의 분석 스크립트와 설정을 참고해 채웁니다.
+4. **정량 바꾸기:** 핵 분할 같은 정량은 실험에 맞게 분석 스크립트에서 바꿉니다. 그리기는 렌더러가 하므로 그대로 둡니다. 쓸 수 있는 렌더러는 `figrism renderers`로 봅니다.
 
 전기생리처럼 분야 전용 데이터 읽기나 레시피가 필요해지면 [새 분야 팩 만들기](../howto/new_domain_pack.md)를 보세요.

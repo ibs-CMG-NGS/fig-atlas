@@ -32,7 +32,7 @@ AI는 다음 순서로 진행합니다.
 2. **번들마다 설정 파일에 더해질 내용을 보여 줍니다.** `plots:` 아래에 `dose_response:`, `screen_hits:` 블록이 생기고, 줄마다 설명 주석이 붙어 있습니다. 확인하고 진행합니다.
 3. **빌드하고 결과를 알려 줍니다.** 그림 위치와 검사 결과(오류·경고 수)를 말해 줍니다. AI에게 "그림을 보여 줘"라고 하면 그림을 보고 설명해 주기도 합니다.
 
-⌨ **명령:** `fa new project first-figure` → `fa ingest bundle examples/dose_response --project first-figure` (두 번째 번들도 같은 방식) → 이후 다시 그릴 때는 `fa build first-figure`. 파일을 바꾸는 명령은 `--dry-run`을 붙이면 바뀔 내용만 보여 줍니다.
+⌨ **명령:** `figrism new project first-figure` → `figrism ingest bundle examples/dose_response --project first-figure` (두 번째 번들도 같은 방식) → 이후 다시 그릴 때는 `figrism build first-figure`. 파일을 바꾸는 명령은 `--dry-run`을 붙이면 바뀔 내용만 보여 줍니다.
 
 💡 **팁 (VS Code를 쓴다면):** 이 저장소에는 VS Code용 빌드 목록이 들어 있어서, `Ctrl+Shift+B` → **Build Figure Atlas (Select Project)** → 프로젝트 선택으로 다시 빌드할 수 있습니다. 새 프로젝트는 이 목록에 자동으로 더해집니다.
 

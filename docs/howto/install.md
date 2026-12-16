@@ -1,8 +1,8 @@
 # Install Figrism
 
-Figrism is a Python package with a command-line tool, `fa`. Most people install a **release** into
+Figrism is a Python package with a command-line tool, `figrism`. Most people install a **release** into
 the environment they use for their figures, and keep their figures in a separate *project
-repository* (made with `fa init`). Only people who change Figrism itself need a copy of its source
+repository* (made with `figrism init`). Only people who change Figrism itself need a copy of its source
 (the last section).
 
 There is no PyPI package yet, so `pip install figrism` does not work. pip installs a release
@@ -20,14 +20,14 @@ straight from GitHub instead, which pins the version just as well.
 ## Install a release
 
 Pick the newest release from the [releases page](https://github.com/ibs-CMG-NGS/figrism/releases);
-the commands below use `v0.4.1`.
+the commands below use `v0.5.0`.
 
 With conda:
 
 ```bash
 conda create -n figures python=3.12
 conda activate figures
-pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.4.1"
+pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.5.0"
 ```
 
 With `venv`:
@@ -36,38 +36,38 @@ With `venv`:
 python -m venv .venv
 .venv\Scripts\activate                 # Windows (PowerShell or cmd)
 source .venv/bin/activate              # macOS, Linux
-pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.4.1"
+pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.5.0"
 ```
 
 Run these in the folder you work in, usually your project repository. `python -m venv .venv`
 makes a folder `.venv` that holds a Python of its own, and pip installs Figrism inside it, under
 `.venv\Lib\site-packages\figrism` (`.venv/lib/python3.12/site-packages/figrism` on macOS and
 Linux). That is expected: it is the installed package, not a copy to edit. Leave the folder alone
-and keep it out of git (the `.gitignore` that `fa init` writes does); to start over, delete it and
-run the commands again. Activate it in every new terminal before you run `fa`.
+and keep it out of git (the `.gitignore` that `figrism init` writes does); to start over, delete it and
+run the commands again. Activate it in every new terminal before you run `figrism`.
 
 Without Git, install the release archive instead (same package):
 
 ```bash
-pip install "https://github.com/ibs-CMG-NGS/figrism/archive/refs/tags/v0.4.1.zip"
+pip install "https://github.com/ibs-CMG-NGS/figrism/archive/refs/tags/v0.5.0.zip"
 ```
 
 Optional parts are named in brackets: `workflow` (Snakemake), `docs` (to build this documentation
 site), `test` (pytest).
 
 ```bash
-pip install "figrism[workflow] @ git+https://github.com/ibs-CMG-NGS/figrism@v0.4.1"
+pip install "figrism[workflow] @ git+https://github.com/ibs-CMG-NGS/figrism@v0.5.0"
 ```
 
 ## Check the installation
 
 ```bash
-fa --version
-fa --help
+figrism --version
+figrism --help
 ```
 
-`fa --version` prints the version and the folder the package is imported from, for example
-`fa 0.4.1 (.../site-packages)`. `fa renderers` and `fa layouts` show what it can draw and arrange, even before you make a project repository. Then make a project repository and a first figure:
+`figrism --version` prints the version and the folder the package is imported from, for example
+`figrism 0.5.0 (.../site-packages)`. `figrism renderers` and `figrism layouts` show what it can draw and arrange, even before you make a project repository. Then make a project repository and a first figure:
 [Tutorial: first figure](../tutorials/first_figure.md).
 
 ## Pin the version in your project repository
@@ -76,7 +76,7 @@ Write the release into a `requirements.txt` at the top of your project repositor
 (a co-author, a reviewer, you in two years) installs the same Figrism:
 
 ```text
-figrism @ git+https://github.com/ibs-CMG-NGS/figrism@v0.4.1
+figrism @ git+https://github.com/ibs-CMG-NGS/figrism@v0.5.0
 ```
 
 ```bash
@@ -88,13 +88,16 @@ the code it was built with.
 
 ## Upgrade
 
+Coming from fig-atlas, the name up to 0.4.x: do not install over it. Follow
+[Move from fig-atlas](move_from_fig_atlas.md).
+
 Read the [changelog](https://github.com/ibs-CMG-NGS/figrism/blob/main/CHANGELOG.md) for the new
 release, change the version in `requirements.txt`, and install again:
 
 ```bash
 pip install --upgrade -r requirements.txt
-fa --version
-fa build --all --preflight
+figrism --version
+figrism build --all --preflight
 ```
 
 Rebuild and look at the figures before you send them on: a new release can change defaults, and
@@ -103,11 +106,11 @@ the checks report what moved.
 ## Working with an AI agent
 
 Install a release as above; the agent does not need the Figrism source. It works in your project
-repository, where `fa init` writes the rules it reads (`AGENTS.md`, and `CLAUDE.md` for Claude
-Code), and runs the installed `fa` commands, in a shell or as MCP tools
-([Connect AI agents](ai_agents.md)). `fa <command> --help` and these pages answer what the rules
+repository, where `figrism init` writes the rules it reads (`AGENTS.md`, and `CLAUDE.md` for Claude
+Code), and runs the installed `figrism` commands, in a shell or as MCP tools
+([Connect AI agents](ai_agents.md)). `figrism <command> --help` and these pages answer what the rules
 leave open. Clone Figrism only when you, or the agent, are to change Figrism itself, and keep
-the clone in a folder of its own beside the project repository, not inside it, so `fa` in the
+the clone in a folder of its own beside the project repository, not inside it, so `figrism` in the
 project still runs the release (see the last table).
 
 ## Develop Figrism itself
@@ -129,8 +132,8 @@ installed editable. Run the tests with `python -m pytest`.
 
 | Problem | Cause and fix |
 |---|---|
-| `fa: command not found` (`'fa' is not recognized` on Windows) | The environment is not active: `conda activate figures` (or activate the `venv`). `python -m figrism` works the same as `fa`. |
-| `git: command not found` during the install | Use the archive form above (`.../archive/refs/tags/v0.4.1.zip`), or install Git. |
-| `fa --version` shows a folder you did not expect | Python found another copy of Figrism, often because you ran it inside a Figrism source folder. Run `fa` from your project repository. |
+| `figrism: command not found` (`'figrism' is not recognized` on Windows) | The environment is not active: `conda activate figures` (or activate the `venv`). `python -m figrism` works the same as `figrism`. |
+| `git: command not found` during the install | Use the archive form above (`.../archive/refs/tags/v0.5.0.zip`), or install Git. |
+| `figrism --version` shows a folder you did not expect | Python found another copy of Figrism, often because you ran it inside a Figrism source folder. Run `figrism` from your project repository. |
 | On Windows, a DLL error when you run the environment's `python.exe` directly | Activate the environment first; it puts the libraries (`Library\bin`) on the path. |
 | The checks report a substituted font | Install Arial (Linux), or use a preset with a font you have. |

@@ -25,5 +25,5 @@ Figrism started with an NGS paper, but it must also manage figures in other fiel
 - The existing omics renderers move, one at a time, to core shapes + recipes (roadmap 6a.3). volcano and ma_plot are the first.
 - What keeps it:
   - `tests/test_core_boundary.py`: the core does not import a pack
-  - `fa renderers`: lists what is where
-  - `fa new renderer`: the core is the default place, and choosing a pack explains this principle
+  - `figrism renderers`: lists what is where
+  - `figrism new renderer`: the core is the default place, and choosing a pack explains this principle

@@ -70,7 +70,7 @@ source:
 ## 검사
 
 ```bash
-fa bundle check raw_data/<study>/<project>/<bundle_name>
+figrism bundle check raw_data/<study>/<project>/<bundle_name>
 ```
 
 - **오류:** 이미지 파일이 없음, `metadata.yaml`에 `pixel_size`나 `channels` 키가 없음, `channels`가 가리키는 파일이 `inputs/`에 없음

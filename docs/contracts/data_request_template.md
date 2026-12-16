@@ -8,7 +8,7 @@ what was asked, what arrived and where it came from.
 **How to use it**
 
 1. Copy the block below into `docs/data_contracts/<name>_request.md`. The name must end in
-   `_request.md`: that is how `fa storyline requests` and `fa storyline evidence` find it.
+   `_request.md`: that is how `figrism storyline requests` and `figrism storyline evidence` find it.
 2. Fill in every section. A section that does not apply is kept with one line saying so ("None.");
    deleting it leaves the producer guessing whether it was forgotten.
 3. Delete the `<!-- ... -->` guidance comments once filled in.
@@ -85,7 +85,7 @@ upstream:
 
 Before delivering:
 
-- [ ] `fa bundle check raw_data/<...>/<bundle>` reports no error for each bundle
+- [ ] `figrism bundle check raw_data/<...>/<bundle>` reports no error for each bundle
 - [ ] every column of section 2 is present with exactly that name
 - [ ] `upstream` is filled in each `metadata.yaml` (section 3)
 - [ ] <checks specific to this request: expected row count, value range, a known value to match>
@@ -115,8 +115,8 @@ saying what was delivered and anything that differs from this request>
 
 **When the data arrive** (the person or agent who asked):
 
-1. Run `fa bundle check` on each delivered bundle.
+1. Run `figrism bundle check` on each delivered bundle.
 2. Fill `delivered` (and `derived` if bundles were built here) in the front matter and set `status`
    (`delivered`, or `partial` with what is missing in section 8).
-3. `fa storyline requests` lists every request with its status and which published figures use it;
-   `fa storyline evidence <slot|project>` shows the chain from a figure back to this request.
+3. `figrism storyline requests` lists every request with its status and which published figures use it;
+   `figrism storyline evidence <slot|project>` shows the chain from a figure back to this request.

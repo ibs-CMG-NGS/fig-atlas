@@ -70,7 +70,7 @@ Crop position, display range and gamma are not put in the bundle. They can diffe
 ## Checks
 
 ```bash
-fa bundle check raw_data/<study>/<project>/<bundle_name>
+figrism bundle check raw_data/<study>/<project>/<bundle_name>
 ```
 
 - **Errors:** no image files; no `pixel_size` or `channels` key in `metadata.yaml`; a file named in `channels` is not in `inputs/`

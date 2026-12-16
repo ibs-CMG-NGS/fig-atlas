@@ -17,9 +17,9 @@
 
 - config 하나로 그림의 모든 값을 보고 바꿀 수 있다. 대가로 config가 길어진다(paper config 158–737줄).
 - 손으로 복사하지 않게 도구가 대신한다.
-  - `fa ingest bundle`: 번들 값과 스키마 기본값으로 블록 전체를 주석과 함께 쓴다.
-  - `fa param scaffold`: 렌더러의 전체 블록을 출력한다.
-  - `fa param sync --apply`: 빌드가 기본값으로 대신한 키를 채운다.
-  - `fa lint`: 빠진 키, 안 읽힌 키, 오타를 찾는다.
+  - `figrism ingest bundle`: 번들 값과 스키마 기본값으로 블록 전체를 주석과 함께 쓴다.
+  - `figrism param scaffold`: 렌더러의 전체 블록을 출력한다.
+  - `figrism param sync --apply`: 빌드가 기본값으로 대신한 키를 채운다.
+  - `figrism lint`: 빠진 키, 안 읽힌 키, 오타를 찾는다.
 - 렌더러 `SCHEMA`가 키의 기본값과 설명을 한 곳에 둔다. `tests/test_renderer_schemas.py`가 스키마와 코드가 일치하는지 확인한다.
 - 게이트 G0: 도구가 안정되면 "기본값과 다른 키만 config에"(정책 A)로 바꿀지 다시 정한다. 바꾸면 이 기록을 대체한다.

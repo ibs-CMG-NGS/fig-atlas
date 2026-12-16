@@ -1,6 +1,6 @@
 # Contract: table bundles (generic shapes — line with error band, effect versus significance scatter)
 
-The specification of tabular data bundles for any field. The core's generic renderers do not fix column names: which column is x and which is y is written in `plot_params` of `metadata.yaml` (as in `x_col: dose`). `fa bundle check` checks that the columns named exist, and `fa ingest bundle` copies those names into the config. The folder structure and common principles follow [`README.md`](README.md).
+The specification of tabular data bundles for any field. The core's generic renderers do not fix column names: which column is x and which is y is written in `plot_params` of `metadata.yaml` (as in `x_col: dose`). `figrism bundle check` checks that the columns named exist, and `figrism ingest bundle` copies those names into the config. The folder structure and common principles follow [`README.md`](README.md).
 
 ## Folder structure
 
@@ -296,7 +296,7 @@ plot_params:
 
 ## Checks
 
-`fa bundle check <bundle>` reports as errors:
+`figrism bundle check <bundle>` reports as errors:
 - a required role whose column name is not in `plot_params` and has no default name
 - a named (or default) column that is not in `data.csv`, including a name listed in `columns`
 

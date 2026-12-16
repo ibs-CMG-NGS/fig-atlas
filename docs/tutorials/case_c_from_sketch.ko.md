@@ -20,7 +20,7 @@ Gclm,1.064,0.554,1.573,0.000596
 
 그리고 원하는 그림을 손으로 그린 스케치입니다. 메모가 붙어 있습니다.
 
-<!-- img/: copied or drawn by `fa reference` from this page's own files; do not edit by hand -->
+<!-- img/: copied or drawn by `figrism reference` from this page's own files; do not edit by hand -->
 ![스케치: 유전자마다 점과 가로 신뢰구간, 0에 점선, "biggest up on top", "red = up, blue = down (only if padj < 0.05)", "same style as our other panels!" 메모](img/case_c_sketch.png)
 
 AI 도우미에게는 이렇게 요청합니다.
@@ -101,11 +101,11 @@ plot_params:
 
 <!-- run -->
 ```bash
-fa new project antioxidant-effects
+figrism new project antioxidant-effects
 mkdir -p raw_data/antioxidant-effects
 cp -r examples/case_c/effects_bundle raw_data/antioxidant-effects/
-fa bundle check raw_data/antioxidant-effects/effects_bundle
-fa ingest bundle raw_data/antioxidant-effects/effects_bundle --project antioxidant-effects
+figrism bundle check raw_data/antioxidant-effects/effects_bundle
+figrism ingest bundle raw_data/antioxidant-effects/effects_bundle --project antioxidant-effects
 ```
 
 크기는 D의 답대로 단일 칼럼으로 합니다. `configs/config_antioxidant-effects.yaml`의 `figures` 블록에서 두 줄을 바꿉니다.
@@ -122,7 +122,7 @@ fa ingest bundle raw_data/antioxidant-effects/effects_bundle --project antioxida
 
 <!-- run -->
 ```bash
-fa build antioxidant-effects --preflight
+figrism build antioxidant-effects --preflight
 ```
 
 `[ok] antioxidant-effects: 0 error(s), 0 warning(s)`와 `PASS: 5/5 checks passed`가 나옵니다.
@@ -142,8 +142,8 @@ AI는 결과와 함께 스케치와 무엇이 같고 무엇이 다른지 보고�
 ## 6. 남는 것
 
 - **번들:** 원본 데이터(그대로), 스케치(`reference.png`), 해석의 출처가 적힌 값.
-- **config:** `fa ingest bundle`이 쓴, 모든 파라미터가 설명과 함께 적힌 블록. 이후 조정은 여기서 합니다.
+- **config:** `figrism ingest bundle`이 쓴, 모든 파라미터가 설명과 함께 적힌 블록. 이후 조정은 여기서 합니다.
 - **렌더러:** `effect_dots`의 새 옵션. 다음에 같은 모양을 요청하면 해석만 하면 됩니다.
 - **출처 기록:** 그림이 어떤 데이터·코드·설정으로 만들어졌는지(`figure_01.provenance.json`).
 
-모양이 기존 렌더러 어느 것과도 맞지 않으면 AI가 렌더러를 새로 만듭니다(`fa new renderer`). 그때도 해석안 확인과 결과 검토는 같습니다.
+모양이 기존 렌더러 어느 것과도 맞지 않으면 AI가 렌더러를 새로 만듭니다(`figrism new renderer`). 그때도 해석안 확인과 결과 검토는 같습니다.

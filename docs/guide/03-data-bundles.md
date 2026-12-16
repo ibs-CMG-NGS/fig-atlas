@@ -72,7 +72,7 @@ Before drawing, check that the bundle matches its contract.
 
 💬 **Ask an AI:** "Check the bundle `examples/dose_response`."
 
-⌨ **Command:** `fa bundle check examples/dose_response`
+⌨ **Command:** `figrism bundle check examples/dose_response`
 
 The result is one of three.
 
