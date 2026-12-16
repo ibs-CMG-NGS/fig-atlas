@@ -71,14 +71,14 @@ The result is **PASS / WARN / FAIL**. On FAIL the build ends as failed and tells
 
 The rules tell the AI to fix errors in the config but to **ask first before a change that alters what the figure means, such as colours or design**. Warnings it does not fix, only reports. The decision is yours.
 
-⌨ **Command:** `fa build first-figure --preflight`
+⌨ **Command:** `figrism build first-figure --preflight`
 
 💡 **Tip (if you use VS Code):** the `Ctrl+Shift+B` build button builds without preflight. To include the checks, use the command above or the AI.
 
 ## Good to know
 
 - **When a warning can stay:** background points greyed out on purpose, decorative elements with low text contrast and the like. It is enough that the researcher has confirmed the intent.
-- **A figure that shows a defect on purpose:** if the point is to show a defect (a teaching figure, a "before" panel), mark its axes with `fa-allow:<name>` (ask the AI) and write `<name>: "<reason>"` under `allow:` in the config's `preflight:` block. Findings inside those axes become info, with the reason. Without a reason, nothing is allowed.
+- **A figure that shows a defect on purpose:** if the point is to show a defect (a teaching figure, a "before" panel), mark its axes with `figrism-allow:<name>` (ask the AI) and write `<name>: "<reason>"` under `allow:` in the config's `preflight:` block. Findings inside those axes become info, with the reason. Without a reason, nothing is allowed.
 - **Strict mode before submission:** put `mode: enforce` under `preflight:` in the config, and preflight errors make verify fail. Nothing can slip through with errors left.
 - **Where the overlays are:** `outputs/preflight/project-name/`. The full list of findings is in `outputs/preflight/preflight_findings.csv`.
 

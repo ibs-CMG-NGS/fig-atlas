@@ -9,10 +9,10 @@ from pathlib import Path
 import pytest
 import yaml
 
-# Make the in-repo fig_atlas package importable without installation.
+# Make the in-repo figrism package importable without installation.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from fig_atlas import ProjectConfig  # noqa: E402
+from figrism import ProjectConfig  # noqa: E402
 
 
 def _write_config(project_root: Path, extra_paths: dict | None = None,
@@ -69,7 +69,7 @@ class Kit:
 
     @staticmethod
     def tags(fig) -> list:
-        from fig_atlas.renderers.panels import PANEL_TAG_GID
+        from figrism.renderers.panels import PANEL_TAG_GID
 
         return sorted(t.get_text() for t in fig.texts if t.get_gid() == PANEL_TAG_GID)
 

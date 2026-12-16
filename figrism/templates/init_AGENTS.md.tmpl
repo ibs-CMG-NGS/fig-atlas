@@ -1,0 +1,45 @@
+# Project rules
+
+This repository holds figure projects built with **Figrism**
+(https://github.com/ibs-cmg-ngs/figrism). These rules are for people and AI agents
+alike; agents read this file (`CLAUDE.md` imports it). The full rules and their
+reasons are in the Figrism documentation.
+
+## Rules
+
+1. **Raw data are read-only.** Data enter as bundles under `raw_data/<study>/<project>/<bundle>/`
+   (`inputs/data.csv` + `metadata/metadata.yaml`) and are never edited. Renaming, filtering and
+   axis limits are done at render time through the config.
+2. **Every visual value lives in the project config** (`configs/**/config_<project>.yaml`), with a
+   comment giving its role, unit and how to tune it; no style numbers in analysis code. The config
+   holds the full parameter block of each panel (`figrism ingest bundle` and `figrism param scaffold` write it).
+   Edit configs without stripping comments.
+3. **Never edit `outputs/` by hand**: change the config or the figure spec and rebuild.
+4. **Figures are drawn at final print size**; a figure is done when `figrism build <project> --preflight`
+   reports no errors. Report warnings to the user; do not change colours or design without asking.
+5. **Numbers in legends come from the data** (`figrism.claims.record` + `{name}` placeholders);
+   significance marks come from `figrism.stats`, with the test table published beside the figure.
+6. **Images are adjusted in the panel** (`render_image_panel`), never as edited copies.
+7. **Paper figures**: `<domain>-paper-main-fig<N>-<slug>` matches Main Figure N of the storyline
+   (`docs/storylines/`); promote with `figrism promote`, retire with `figrism retire` (never delete), and log
+   every storyline change as a numbered revision.
+8. **A new plot shape is a renderer in this repository's `renderers/`**, never drawing code in an
+   analysis script and never an edit to the installed Figrism. First look for one that fits
+   (`figrism renderers`); if one is close, start from a copy (`figrism new renderer <name> --from <renderer>`),
+   otherwise `figrism new renderer <name> [--plot-type <type>]`. Every visual value is a `Param` in its
+   `SCHEMA`; keep its test in `tests/renderers/` passing (`python -m pytest tests/renderers`). The
+   renderer stays here and every project in this repository can use it; it relies only on the
+   renderer contract Figrism keeps across releases, so after upgrading Figrism run its tests
+   and rebuild.
+
+## Commands
+
+Procedures are `figrism` commands (`figrism --help`); commands that change files take `--dry-run`.
+Agents connected over MCP (`figrism mcp`) call the same commands as tools and apply changes only
+after the user has seen the dry-run diff.
+
+- New project: `figrism new project <name> --domain <d> --category exploratory`
+- Add a data bundle: `figrism bundle check <bundle>`, then `figrism ingest bundle <bundle> --project <name>`
+- Build and check: `figrism build <name> --preflight`
+- A new plot shape: `figrism renderers`, then `figrism new renderer <name> [--from <renderer>] [--plot-type <type>]`
+- Paper lifecycle: `figrism promote`, `figrism retire`, `figrism storyline ...`

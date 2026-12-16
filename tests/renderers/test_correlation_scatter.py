@@ -10,7 +10,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.renderers import render_correlation_scatter  # noqa: E402
+from figrism.renderers import render_correlation_scatter  # noqa: E402
 
 POINTS = pd.DataFrame({"x": [0.0, 1.0, 2.0, 3.0, 0.0, 1.0, 2.0, 3.0],
                        "y": [1.0, 3.0, 2.0, 4.0, 4.0, 3.0, 1.0, 0.5],

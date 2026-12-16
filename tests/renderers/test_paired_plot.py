@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.renderers import render_paired_plot  # noqa: E402
+from figrism.renderers import render_paired_plot  # noqa: E402
 
 PAIRS = pd.DataFrame({"subject": ["s1", "s1", "s2", "s2", "s3", "s3"],
                       "condition": ["before", "after"] * 3,

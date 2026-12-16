@@ -4,7 +4,7 @@ This spec describes what the figure is about. The actual layout and plotting
 logic live in analysis/example_analysis.py.
 """
 
-from fig_atlas import FigureSpec, get_config, publish
+from figrism import FigureSpec, get_config, publish
 
 SPEC = FigureSpec(
     number=1,

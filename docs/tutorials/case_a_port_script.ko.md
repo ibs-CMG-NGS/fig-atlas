@@ -15,7 +15,7 @@
 ```python
 # plot_qpcr.py -- qPCR of four antioxidant genes after H2O2 (a student's script)
 #
-# Case A example of fig-atlas (docs/tutorials/case_a_port_script.md): the kind
+# Case A example of Figrism (docs/tutorials/case_a_port_script.md): the kind
 # of script a figure starts from -- every size, colour and limit typed into the
 # code. The data in qpcr_results.csv are synthetic, not measurements.
 #
@@ -54,7 +54,7 @@ plt.tight_layout()
 plt.savefig("qpcr_antioxidant.png", dpi=300)
 ```
 
-<!-- img/: drawn by `fa reference` from the files of this page; do not edit by hand -->
+<!-- img/: drawn by `figrism reference` from the files of this page; do not edit by hand -->
 ![원래 스크립트가 그린 그림: 네 유전자마다 vehicle(회색)과 H2O2(주황) 막대, 반복 측정 점, 표준오차 막대](img/case_a_original.png)
 
 이 그림을 그대로 쓰기 어려운 이유는 이렇습니다. 글자 크기를 바꾸려면 코드를 고쳐야 하고, 저널 크기로 줄이면 글자가 얼마나 작아질지 모르고, 데이터와 코드와 그림이 어떻게 이어지는지 남지 않습니다.
@@ -63,7 +63,7 @@ plt.savefig("qpcr_antioxidant.png", dpi=300)
 
 AI 도우미에게 이렇게 말합니다.
 
-> "`examples/case_a/original/plot_qpcr.py`와 `qpcr_results.csv`로 그린 그림을 fig-atlas로 들여와 줘(Case A). 프로젝트는 `qpcr-antioxidant`로 새로 만들어 줘."
+> "`examples/case_a/original/plot_qpcr.py`와 `qpcr_results.csv`로 그린 그림을 Figrism으로 들여와 줘(Case A). 프로젝트는 `qpcr-antioxidant`로 새로 만들어 줘."
 
 AI는 코드를 데이터 읽기, 그림의 값, 그리기로 나눈 뒤 다음을 합니다.
 
@@ -128,21 +128,21 @@ plot_params:
 
 <!-- run -->
 ```bash
-fa new project qpcr-antioxidant
+figrism new project qpcr-antioxidant
 mkdir -p raw_data/qpcr-antioxidant
 cp -r examples/case_a/qpcr_bundle raw_data/qpcr-antioxidant/
-fa bundle check raw_data/qpcr-antioxidant/qpcr_bundle
+figrism bundle check raw_data/qpcr-antioxidant/qpcr_bundle
 ```
 
 `ok`와 `plot_type bar_scatter -> contract core.bar_scatter`가 나옵니다. 번들을 프로젝트에 붙이고 빌드합니다.
 
 <!-- run -->
 ```bash
-fa ingest bundle raw_data/qpcr-antioxidant/qpcr_bundle --project qpcr-antioxidant
-fa build qpcr-antioxidant --preflight
+figrism ingest bundle raw_data/qpcr-antioxidant/qpcr_bundle --project qpcr-antioxidant
+figrism build qpcr-antioxidant --preflight
 ```
 
-`[ok] qpcr-antioxidant: 0 error(s), 0 warning(s)`와 `PASS: 5/5 checks passed`가 나오면 됩니다. `fa ingest bundle`은 번들의 값에 렌더러의 나머지 파라미터까지 더해, 설명 주석이 달린 블록을 `configs/config_qpcr-antioxidant.yaml`에 씁니다. 이제 이 파일이 그림을 조정하는 곳입니다.
+`[ok] qpcr-antioxidant: 0 error(s), 0 warning(s)`와 `PASS: 5/5 checks passed`가 나오면 됩니다. `figrism ingest bundle`은 번들의 값에 렌더러의 나머지 파라미터까지 더해, 설명 주석이 달린 블록을 `configs/config_qpcr-antioxidant.yaml`에 씁니다. 이제 이 파일이 그림을 조정하는 곳입니다.
 
 ## 4. 원래 그림과 비교
 
@@ -162,7 +162,7 @@ fa build qpcr-antioxidant --preflight
 | `qpcr_results.csv` | `raw_data/qpcr-antioxidant/qpcr_bundle/inputs/data.csv` (그대로 복사, 읽기 전용) |
 | 그림의 모든 값(`fontsize=`, `colors`, `set_ylim`, `capsize=` …) | `configs/config_qpcr-antioxidant.yaml`의 `plots.qpcr` (값마다 단위와 설명) |
 | 막대·점·오차 막대를 그리는 반복문 | 렌더러 `bar_scatter` (다른 프로젝트와 공유, 테스트됨) |
-| `plt.savefig("qpcr_antioxidant.png", dpi=300)` | `fa build`: PNG·PDF·SVG, 인쇄 검사, 출처 기록, README |
+| `plt.savefig("qpcr_antioxidant.png", dpi=300)` | `figrism build`: PNG·PDF·SVG, 인쇄 검사, 출처 기록, README |
 | (없었음) | 그림이 어떤 데이터·코드·설정으로 만들어졌는지의 기록(`figure_01.provenance.json`) |
 
 ## 6. 이 모양을 그리는 렌더러가 없을 때
@@ -170,11 +170,11 @@ fa build qpcr-antioxidant --preflight
 갤러리에 없는 모양이면 렌더러를 하나 만들어야 합니다. 이때도 AI 도우미에게 맡기는 것이 보통입니다. 스크립트의 그리는 부분이 렌더러가 되고, 숫자는 모두 파라미터로 빠집니다. 가까운 모양이 있으면 그것에서 시작합니다.
 
 ```bash
-fa new renderer my_shape --from bar_scatter --plot-type my_shape
+figrism new renderer my_shape --from bar_scatter --plot-type my_shape
 ```
 
 새 렌더러는 이 프로젝트 저장소의 `renderers/`에 생기고, 같은 저장소의 다른 프로젝트도 씁니다. 자세한 과정은 [가이드 5장](../guide/05-entry-paths.md)에 있습니다.
 
 ## AI 없이 하려면
 
-2절의 일을 직접 해도 됩니다. 데이터를 `inputs/data.csv`로 복사하고, 그릴 렌더러를 [갤러리](../reference/gallery.md)에서 고르고, 코드의 값을 [설정 레퍼런스](../reference/config.md)의 키 이름으로 `metadata.yaml`에 적습니다. 그다음은 3절과 같습니다. 키 이름이 틀리면 `fa lint qpcr-antioxidant`가 비슷한 이름을 알려 줍니다.
+2절의 일을 직접 해도 됩니다. 데이터를 `inputs/data.csv`로 복사하고, 그릴 렌더러를 [갤러리](../reference/gallery.md)에서 고르고, 코드의 값을 [설정 레퍼런스](../reference/config.md)의 키 이름으로 `metadata.yaml`에 적습니다. 그다음은 3절과 같습니다. 키 이름이 틀리면 `figrism lint qpcr-antioxidant`가 비슷한 이름을 알려 줍니다.

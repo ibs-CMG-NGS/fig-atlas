@@ -1,6 +1,6 @@
 # How-to: draw a summary table
 
-A figure is not the only thing a paper shows. A table of group means, a table of constructs, a table of sequencing runs -- these belong on a page beside the figures, and until now they were the one thing fig-atlas could not draw: they were pasted in as a screenshot from a spreadsheet, at whatever font the spreadsheet happened to use.
+A figure is not the only thing a paper shows. A table of group means, a table of constructs, a table of sequencing runs -- these belong on a page beside the figures, and until now they were the one thing Figrism could not draw: they were pasted in as a screenshot from a spreadsheet, at whatever font the spreadsheet happened to use.
 
 The `table` renderer draws them at print size, in the publication convention, from the same bundles and the same config as a figure.
 
@@ -21,14 +21,14 @@ and submit the CSV itself -- `inputs/data.csv`, or the `outputs/supplementary/*.
 Any CSV is a table bundle: there are no required columns, because any table can be printed.
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/table raw_data/<project>/group_summary
+cp -r <figrism>/examples/gallery/table raw_data/<project>/group_summary
 # replace raw_data/<project>/group_summary/inputs/data.csv with your table
-fa bundle check raw_data/<project>/group_summary
-fa ingest bundle raw_data/<project>/group_summary --project <project>
-fa build <project> --preflight
+figrism bundle check raw_data/<project>/group_summary
+figrism ingest bundle raw_data/<project>/group_summary --project <project>
+figrism build <project> --preflight
 ```
 
-`fa ingest bundle` writes the whole `plots.<name>` block into the project config -- every parameter with its unit and what it changes -- and from then on the table is tuned from the config like any panel. `fa bundle check` reports a column named in `columns` that the data does not have, and warns about a per-column key that names no column (a typo in `column_format` is otherwise invisible: the number simply prints unformatted).
+`figrism ingest bundle` writes the whole `plots.<name>` block into the project config -- every parameter with its unit and what it changes -- and from then on the table is tuned from the config like any panel. `figrism bundle check` reports a column named in `columns` that the data does not have, and warns about a per-column key that names no column (a typo in `column_format` is otherwise invisible: the number simply prints unformatted).
 
 ## 2. The per-column treatment is what makes it look like a table
 
@@ -70,7 +70,7 @@ Everything else -- the rules, the fonts, the spacing -- comes from the style pre
 
 ## 3. The look comes from a style preset
 
-`table_classic` is the publication convention: three horizontal rules (above the headings, under them, under the last row), no vertical rules, no fills. It ships with fig-atlas and is the renderer's default, so a project that sets nothing already draws it that way.
+`table_classic` is the publication convention: three horizontal rules (above the headings, under them, under the last row), no vertical rules, no fills. It ships with Figrism and is the renderer's default, so a project that sets nothing already draws it that way.
 
 For a table meant to be read on a screen rather than printed, `row_stripe: true` shades every other row. Do not put it in a paper.
 
@@ -81,7 +81,7 @@ project:
 
 ## 4. A table page in the compendium
 
-A storyline's `tables:` entries become pages after the figure pages, one page per table, drawn by this renderer (`fa storyline compile`). Each entry names the CSV and may carry a `render:` block -- the renderer's parameters, plus a few keys that belong to the page rather than the table.
+A storyline's `tables:` entries become pages after the figure pages, one page per table, drawn by this renderer (`figrism storyline compile`). Each entry names the CSV and may carry a `render:` block -- the renderer's parameters, plus a few keys that belong to the page rather than the table.
 
 ```yaml
 tables:
@@ -110,10 +110,10 @@ A column format nobody sets is chosen from the data: a whole-number float loses 
 A script draws a table like any other shape, by name, and registers what it printed as that panel's source data:
 
 ```python
-import fig_atlas
-from fig_atlas import source_data
+import figrism
+from figrism import source_data
 
-printed = fig_atlas.render("table", ax, summary, cfg.get("plots", {}).get("group_summary", {}))
+printed = figrism.render("table", ax, summary, cfg.get("plots", {}).get("group_summary", {}))
 source_data.add(printed, panel="b", title="Latency by treatment group")
 ```
 
@@ -137,7 +137,7 @@ A typed table drifts silently, and the drift is invisible: the figures get corre
 
 ## Where to look next
 
-- [Table bundle contract](../contracts/table_bundle_contract.md) -- `plot_type: table` and what `fa bundle check` checks
+- [Table bundle contract](../contracts/table_bundle_contract.md) -- `plot_type: table` and what `figrism bundle check` checks
 - [Renderer gallery](../reference/gallery.md#table) -- the example bundle, with its data and the commands to copy it
 - [Config keys](../reference/config.md) -- every parameter of the renderer, generated from its schema
 - [Compute the numbers a figure prints](analysis_recipes.md) -- where a table's numbers come from

@@ -1,6 +1,6 @@
 """The layout core: letters, cells, tags, and parity with ``draw_plots``.
 
-``layouts.grid`` must build the same cells ``fig_atlas.bundle_figure.draw_plots``
+``layouts.grid`` must build the same cells ``figrism.bundle_figure.draw_plots``
 builds from the same panel count and ``figures.columns`` -- that parity is what
 lets a script move from ``draw_plots`` to an explicit layout without the figure
 changing (plans/PLAN_LAYOUT_CATALOG.md, card L-05).
@@ -16,8 +16,8 @@ matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt  # noqa: E402
 
-from fig_atlas import bundle_figure, layouts  # noqa: E402
-from fig_atlas.renderers.panels import PANEL_TAG_GID  # noqa: E402
+from figrism import bundle_figure, layouts  # noqa: E402
+from figrism.renderers.panels import PANEL_TAG_GID  # noqa: E402
 
 
 def _bounds(sf) -> list:
@@ -202,7 +202,7 @@ def test_draw_plot_draws_one_block_into_a_layout_cell():
     import pandas as pd
     fig = plt.figure(figsize=(6, 3))
     lay = layouts.row(fig, {}, "ab")
-    block = {"renderer": "fig_atlas.renderers:render_line_band", "x_col": "x", "y_col": "y"}
+    block = {"renderer": "figrism.renderers:render_line_band", "x_col": "x", "y_col": "y"}
     loaded = []
 
     def load(name, blk):

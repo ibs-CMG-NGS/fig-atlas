@@ -1,10 +1,10 @@
 # Documentation site (roadmap 8.2): `mkdocs serve` to read it locally, `mkdocs build --strict`
 # in CI. Install with `pip install -e .[docs]`. Pages are organised the Diataxis way:
 # tutorials (learn), how-to guides (do a task), reference (look up), explanation (why).
-site_name: fig-atlas
+site_name: Figrism
 site_description: Config-driven, reproducible publication figures -- with checks, provenance and a paper lifecycle
-site_url: https://ibs-cmg-ngs.github.io/fig-atlas/
-repo_url: https://github.com/ibs-cmg-ngs/fig-atlas
+site_url: https://ibs-cmg-ngs.github.io/figrism/
+repo_url: https://github.com/ibs-cmg-ngs/figrism
 edit_uri: edit/main/docs/
 docs_dir: docs
 strict: true
@@ -64,8 +64,9 @@ plugins:
             "From a sketch and a table (Case C)": "스케치와 데이터로 그림 만들기 (Case C)"
             "A microscopy figure": "현미경 이미지 그림"
             "After the data change (promotion, storyline revision)": "데이터가 바뀐 뒤 (승격·스토리라인 개편)"
-            "Install fig-atlas": "fig-atlas 설치"
-            "Connect AI agents (fa mcp)": "AI 에이전트 연결 (fa mcp)"
+            "Install Figrism": "Figrism 설치"
+            "Move from fig-atlas": "fig-atlas에서 옮겨 오기"
+            "Connect AI agents (figrism mcp)": "AI 에이전트 연결 (figrism mcp)"
             "Write a domain pack": "새 분야 팩 만들기"
             "Switch to a journal's format": "저널 규격으로 바꾸기"
             "Reference": "레퍼런스"
@@ -140,8 +141,9 @@ nav:
       - A microscopy figure: tutorials/imaging_figure.md
       - After the data change (promotion, storyline revision): tutorials/data_change.md
   - How-to:
-      - Install fig-atlas: howto/install.md
-      - Connect AI agents (fa mcp): howto/ai_agents.md
+      - Install Figrism: howto/install.md
+      - Move from fig-atlas: howto/move_from_fig_atlas.md
+      - Connect AI agents (figrism mcp): howto/ai_agents.md
       - Write a domain pack: howto/new_domain_pack.md
       - Switch to a journal's format: howto/journal_presets.md
       - Compute the numbers a figure prints: howto/analysis_recipes.md
@@ -170,3 +172,4 @@ nav:
           - 0007 Renderers draw results, they do not compute them: decisions/0007-renderers-draw-results-they-do-not-compute.md
           - 0008 A bundle may state where it came from: decisions/0008-bundles-state-where-they-came-from.md
           - 0009 Project renderers stay in the project: decisions/0009-project-renderers-stay-in-the-project.md
+          - 0010 The package is named Figrism: decisions/0010-the-package-is-named-figrism.md

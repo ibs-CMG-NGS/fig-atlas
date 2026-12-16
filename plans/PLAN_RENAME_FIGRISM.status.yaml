@@ -1,0 +1,107 @@
+# Status of the rename plan (plans/PLAN_RENAME_FIGRISM.md) -- the single source of task state.
+# One card per task. Change a card when you claim, hand in or finish a task.
+# status: todo | in_progress | in_review | done | dropped | blocked
+# Keep study details out of this file: this repository is public.
+plan_version: 2
+decided:                        # settled before the gates
+  - "2026-12-17: first version under the new name is 0.5.0"
+  - "2026-12-17: the command is `figrism`; `fa` keeps working until 1.0"
+gates:                          # researcher decisions (plan section 6): pending | passed <date and note>
+  G1: "passed 2026-12-17 (author: go ahead with phase 1)"
+  G2: "passed 2026-12-17 (the old import names keep working until 1.0, like `fa`)"
+  G3: pending                   # rename the GitHub repository and release 0.5.0
+  G4: pending                   # publish on PyPI and mint the DOI
+phase_gates:                    # a phase's cards can start only after these gates have passed
+  1: [G1, G2]
+  2: [G3]
+  3: [G3]
+  4: [G4]
+cards:
+  - id: N-01
+    title: "preparation: merge PR #60, check that the name is still free, design decision 0010 (en + ko)"
+    phase: 1
+    status: done
+    depends_on: []
+    owner: "claude"
+    commits: [422fdb3, 91c96ec]
+    notes: "the name was free on PyPI and GitHub on 2026-12-17; the macOS check of PR #60 had no runner, the PR adds one workflow file"
+  - id: N-02
+    title: "rename the packages and every use in code, tests, examples, scripts and CI, with the listed exceptions"
+    phase: 1
+    status: in_review
+    depends_on: [N-01]
+    owner: "claude"
+    commits: [a3f4cc2]
+    notes: "exceptions: plan section 1 (kept as is) and risks R1, R2, R6"
+  - id: N-03
+    title: "old names keep working: import aliases, python -m, renderer strings, plugin groups, repository marker"
+    phase: 1
+    status: in_review
+    depends_on: [N-02]
+    owner: "claude"
+    commits: [b003888]
+    notes: "the alias finder goes first on sys.meta_path (risk R5)"
+  - id: N-11
+    title: "command `figrism` with `fa` as the old name; MCP tools `figrism_*`; allow-literal mark and environment variables"
+    phase: 1
+    status: in_review
+    depends_on: [N-02]
+    owner: "claude"
+    commits: [b003888]
+    notes: "added in plan v2; the notice of the old command goes to stderr only"
+  - id: N-04
+    title: "documentation in both languages, CITATION, templates, regenerated reference, moving from the old name"
+    phase: 1
+    status: in_review
+    depends_on: [N-02, N-11]
+    owner: "claude"
+    commits: [ed6d334]
+    notes: "the tests that look for commands in the docs must fail when they find none (risk R8)"
+  - id: N-05
+    title: "verification: CI on three systems, examples equal to 0.4.1, wheel install in a clean environment"
+    phase: 1
+    status: in_progress
+    depends_on: [N-03, N-04, N-11]
+    owner: "claude"
+    commits: []
+    notes: "done on Windows: test suite, site, CI checks, clean wheel install, gallery pictures equal to 0.4.1; waiting for CI on three systems"
+  - id: N-06
+    title: "rename the GitHub repository, merge, deploy the site, redirect page, release 0.5.0"
+    phase: 2
+    status: todo
+    depends_on: [N-05]
+    owner: ""
+    commits: []
+    notes: ""
+  - id: N-07
+    title: "study repository: environment, editor tasks, string comparisons; sample figures equal before and after"
+    phase: 3
+    status: todo
+    depends_on: [N-06]
+    owner: ""
+    commits: []
+    notes: "imports and the `fa` command stay on the old names for now"
+  - id: N-08
+    title: "paper repository: pins, figure text, table scripts; rebuild all nine figures; manuscript and storyline records"
+    phase: 3
+    status: todo
+    depends_on: [N-06]
+    owner: ""
+    commits: []
+    notes: "look at every figure whose text changed: preflight missed a label that ran out of its box (risk R9)"
+  - id: N-09
+    title: "PyPI release (trusted publishing) and Zenodo DOI"
+    phase: 4
+    status: todo
+    depends_on: [N-08]
+    owner: ""
+    commits: []
+    notes: "switch the Zenodo integration on before the release that should get the DOI"
+  - id: N-10
+    title: "remove the old names"
+    phase: 4
+    status: todo
+    depends_on: [N-07, N-08]
+    owner: ""
+    commits: []
+    notes: "when G2 says; move the study repository's imports first"

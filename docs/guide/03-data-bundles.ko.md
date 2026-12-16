@@ -72,7 +72,7 @@ plot_params:
 
 💬 **AI에게:** "`examples/dose_response` 번들을 검사해 줘."
 
-⌨ **명령:** `fa bundle check examples/dose_response`
+⌨ **명령:** `figrism bundle check examples/dose_response`
 
 결과는 세 가지 중 하나입니다.
 

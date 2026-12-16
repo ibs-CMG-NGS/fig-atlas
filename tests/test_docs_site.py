@@ -71,7 +71,7 @@ def test_search_is_split_by_language(tmp_path):
     index = {"config": {"lang": ["en", "ko"]}, "docs": [
         {"location": "", "title": "Home", "text": "a tool"},
         {"location": "guide/01-why/", "title": "Why", "text": "why"},
-        {"location": "reference/cli/", "title": "Commands", "text": "fa build"},
+        {"location": "reference/cli/", "title": "Commands", "text": "figrism build"},
         {"location": "ko/", "title": "홈", "text": "도구"},
         {"location": "ko/guide/01-why/", "title": "왜", "text": "이유"},
         {"location": "ko/reference/cli/", "title": "Commands", "text": ""},     # the plugin's stub for an untranslated page
@@ -79,7 +79,7 @@ def test_search_is_split_by_language(tmp_path):
     en, ko = hooks.split_index(index, "ko")
     assert [d["location"] for d in en["docs"]] == ["", "guide/01-why/", "reference/cli/"]
     assert [d["location"] for d in ko["docs"]] == ["", "guide/01-why/", "reference/cli/"]
-    assert [d["title"] for d in ko["docs"]] == ["홈", "왜", "Commands"] and ko["docs"][2]["text"] == "fa build"
+    assert [d["title"] for d in ko["docs"]] == ["홈", "왜", "Commands"] and ko["docs"][2]["text"] == "figrism build"
 
     site = tmp_path / "site"
     page = site / "ko" / "guide" / "01-why"

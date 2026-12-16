@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.preflight import preflight  # noqa: E402
+from figrism.preflight import preflight  # noqa: E402
 
 OKABE_ITO = ["#E69F00", "#56B4E9", "#009E73", "#F0E442", "#0072B2", "#D55E00", "#CC79A7"]
 
@@ -123,7 +123,7 @@ def test_cvd_finding_points_at_the_legend():
     """A colour-vision finding carries the legend's box, so overlays and
     allow-lists can place it (it once had no location)."""
     import matplotlib.pyplot as plt
-    from fig_atlas.preflight import MM_PER_INCH, preflight
+    from figrism.preflight import MM_PER_INCH, preflight
     fig, ax = plt.subplots(figsize=(3, 2))
     ax.plot([0, 1], [0, 1], color="#D62728", label="up")
     ax.plot([0, 1], [1, 0], color="#2CA02C", label="down")
@@ -141,7 +141,7 @@ def test_cvd_finding_points_at_the_legend():
 def test_colormap_finding_points_at_its_axes():
     import matplotlib.pyplot as plt
     import numpy as np
-    from fig_atlas.preflight import preflight
+    from figrism.preflight import preflight
     fig, (a, b) = plt.subplots(1, 2, figsize=(4, 2))
     a.imshow(np.arange(9).reshape(3, 3), cmap="jet")
     b.imshow(np.arange(9).reshape(3, 3), cmap="viridis")

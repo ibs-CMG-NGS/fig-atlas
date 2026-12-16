@@ -10,9 +10,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.bundle_figure import draw_bundle  # noqa: E402
-from fig_atlas.contracts import check_bundle  # noqa: E402
-from fig_atlas.preflight import preflight  # noqa: E402
+from figrism.bundle_figure import draw_bundle  # noqa: E402
+from figrism.contracts import check_bundle  # noqa: E402
+from figrism.preflight import preflight  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = sorted(p for p in (ROOT / "examples" / "gallery").iterdir() if p.is_dir())

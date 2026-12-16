@@ -1,4 +1,4 @@
-# Layout example: stack -- panels in one column (fig_atlas/layouts/stack.py).
+# Layout example: stack -- panels in one column (figrism/layouts/stack.py).
 # Copy the figures: keys into your project config; panels: and rc: only serve this example.
 figures:
   width_mm: 85                # Figure width in mm (one journal column)
@@ -15,7 +15,7 @@ panels:                     # letter -> example bundle in examples/gallery/ (sta
   a: paired_plot
   b: grouped_bar
   c: raincloud
-rc:                         # print typography in pt (the fig-atlas print preset), set once before drawing
+rc:                         # print typography in pt (the Figrism print preset), set once before drawing
   font.size: 7
   axes.titlesize: 8
   axes.labelsize: 7

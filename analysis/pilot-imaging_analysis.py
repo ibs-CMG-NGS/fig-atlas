@@ -7,7 +7,7 @@ Collection). Fetch with `python scripts/fetch_bbbc013.py`.
   a  Representative images, no drug vs 150 nM Wortmannin (render_image_panel:
      same linear display range; adjustments recorded with the source hashes).
   b  Nuclear / cytoplasmic GFP per well, no drug vs 150 nM Wortmannin
-     (render_bar_scatter; Welch test through fig_atlas.stats, table published).
+     (render_bar_scatter; Welch test through figrism.stats, table published).
   c  Dose response, mean +/- SEM of the replicate wells (render_line_band).
 
 Quantification per well: nuclei = DNA channel above an Otsu threshold (opened,
@@ -21,7 +21,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(next(p for p in [Path(__file__).resolve().parent, *Path(__file__).resolve().parents]
-                            if (p / ".fig-atlas").is_file())))
+                            if (p / ".figrism").is_file())))
 
 import matplotlib  # noqa: E402
 
@@ -31,9 +31,9 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from scipy import ndimage as ndi  # noqa: E402
 
-from fig_atlas import claims, get_config, save_page_figure, source_data, stats  # noqa: E402
-from fig_atlas.images import load  # noqa: E402
-from fig_atlas.renderers import (  # noqa: E402
+from figrism import claims, get_config, save_page_figure, source_data, stats  # noqa: E402
+from figrism.images import load  # noqa: E402
+from figrism.renderers import (  # noqa: E402
     place_panel_tags,
     render_bar_scatter,
     render_image_panel,

@@ -1,6 +1,6 @@
-"""Check the layout-catalog plan's status file against the installed fig-atlas.
+"""Check the layout-catalog plan's status file against the installed Figrism.
 
-    python scripts/check_plan_layout_catalog.py          # from the fig-atlas root, fig-atlas environment
+    python scripts/check_plan_layout_catalog.py          # from the Figrism root, figrism environment
 
 Reads plans/PLAN_LAYOUT_CATALOG.status.yaml (the single source of task state;
 plans/PLAN_LAYOUT_CATALOG.md section 8) and reports:
@@ -40,12 +40,12 @@ CARD_ROW = re.compile(r"^\|\s*(L-\d{2}[a-z]?)\s*\|", re.M)
 # to test in code.
 ASSETS = {
     "L-01": [STATUS, ROOT / "scripts" / "check_plan_layout_catalog.py"],
-    "L-02": [ROOT / "fig_atlas" / "layouts" / "_core.py", ROOT / "fig_atlas" / "layouts" / "__init__.py"],
-    "L-03": [ROOT / "fig_atlas" / "layouts" / "wide_bottom.py", ROOT / "tests" / "layouts" / "test_wide_bottom.py"],
-    "L-04": [ROOT / "fig_atlas" / "layouts" / "stack.py", ROOT / "tests" / "layouts" / "test_stack.py"],
-    "L-05": [ROOT / "fig_atlas" / "layouts" / "grid.py"],
-    "L-06": [ROOT / "fig_atlas" / "layouts" / "matrix.py", ROOT / "tests" / "layouts" / "test_matrix.py"],
-    "L-07": [ROOT / "fig_atlas" / "layouts" / "row.py", ROOT / "tests" / "layouts" / "test_row.py"],
+    "L-02": [ROOT / "figrism" / "layouts" / "_core.py", ROOT / "figrism" / "layouts" / "__init__.py"],
+    "L-03": [ROOT / "figrism" / "layouts" / "wide_bottom.py", ROOT / "tests" / "layouts" / "test_wide_bottom.py"],
+    "L-04": [ROOT / "figrism" / "layouts" / "stack.py", ROOT / "tests" / "layouts" / "test_stack.py"],
+    "L-05": [ROOT / "figrism" / "layouts" / "grid.py"],
+    "L-06": [ROOT / "figrism" / "layouts" / "matrix.py", ROOT / "tests" / "layouts" / "test_matrix.py"],
+    "L-07": [ROOT / "figrism" / "layouts" / "row.py", ROOT / "tests" / "layouts" / "test_row.py"],
     "L-08": [ROOT / "scripts" / "make_layout_gallery.py", ROOT / "tests" / "test_layouts_gallery.py"],
     "L-09a": [ROOT / "docs" / "guide" / "08-results.md"],
     "L-09b": [ROOT / "docs" / "guide" / "07-layouts.md", ROOT / "docs" / "guide" / "07-layouts.ko.md"],

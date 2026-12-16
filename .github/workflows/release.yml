@@ -2,7 +2,7 @@ name: Release
 
 # Pushing a version tag publishes a GitHub release with that version's CHANGELOG.md section.
 # It does not wait for CI: push the tag once CI has passed on the release commit.
-#   git tag -a v1.2.3 -m "fig-atlas 1.2.3" && git push origin v1.2.3
+#   git tag -a v1.2.3 -m "Figrism 1.2.3" && git push origin v1.2.3
 
 on:
   push:
@@ -39,4 +39,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" --verify-tag \
-            --title "fig-atlas ${GITHUB_REF_NAME#v}" --notes-file notes.md
+            --title "Figrism ${GITHUB_REF_NAME#v}" --notes-file notes.md

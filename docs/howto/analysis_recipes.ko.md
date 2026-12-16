@@ -1,6 +1,6 @@
 # How-to: 그림이 인쇄하는 숫자를 계산하기
 
-괄호 아래의 P값, 모서리의 Pearson r, 범례의 AUC, 곡선 옆의 EC50 — 이것은 **결과**이고, fig-atlas는 그것을 계산하지 않습니다. 분석 스크립트가 계산합니다. scipy, R, statsmodels, 연구가 이미 쓰는 무엇이든. 그림은 스크립트가 넘긴 값을 그릴 뿐입니다([결정 0007](../decisions/0007-renderers-draw-results-they-do-not-compute.md)).
+괄호 아래의 P값, 모서리의 Pearson r, 범례의 AUC, 곡선 옆의 EC50 — 이것은 **결과**이고, Figrism은 그것을 계산하지 않습니다. 분석 스크립트가 계산합니다. scipy, R, statsmodels, 연구가 이미 쓰는 무엇이든. 그림은 스크립트가 넘긴 값을 그릴 뿐입니다([결정 0007](../decisions/0007-renderers-draw-results-they-do-not-compute.md)).
 
 이유는 결벽이 아닙니다. 검정은 설계에 달려 있습니다. 어떤 값들이 짝이고, 어느 개체가 대조군이며, 어떤 공변량이 있고, 어떤 값이 결측인지. 그 지식은 분석 스크립트에 있지, 잘 정돈된 표를 받는 렌더러에 있지 않습니다. 그래서 렌더러는 그리고, 스크립트가 결정합니다.
 
@@ -26,7 +26,7 @@ plots:
 범례 문장은 같은 임계값으로 만들어지므로 별표와 어긋날 수 없습니다:
 
 ```python
-from fig_atlas import claims
+from figrism import claims
 
 thresholds = cfg["plots"]["before_after"]["sig_thresholds"]
 rule = "paired t-test, two-sided (" + ", ".join(f"{sym}P < {thr:g}" for thr, sym in thresholds) + ")"
@@ -40,7 +40,7 @@ claims.record("star_rule", rule, source=f"{__file__} (paired t-test on before/af
 ```python
 import pandas as pd
 from scipy.stats import ttest_rel, wilcoxon
-from fig_atlas import stats
+from figrism import stats
 
 wide = load_pairs()                                     # subject, before, after
 p = ttest_rel(wide["after"], wide["before"]).pvalue      # Student's paired t-test
@@ -67,7 +67,7 @@ write.csv(data.frame(test = "paired t", n = nrow(d), p = p), "paired_t.csv", row
 ```python
 import pandas as pd
 from scipy.stats import tukey_hsd
-from fig_atlas import stats
+from figrism import stats
 
 groups = [df.loc[df["group"] == g, "value"].to_numpy() for g in order]
 res = tukey_hsd(*groups)                                # family-wise 보정이 Tukey 안에 있다
@@ -87,7 +87,7 @@ r과 P는 인쇄되고, 직선은 그려집니다. 둘 다 여기 같은 적합�
 import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr, spearmanr
-from fig_atlas import stats
+from figrism import stats
 
 df = load_xy()                                           # 항목마다 한 행: x, y, group
 r, p = pearsonr(df["x"], df["y"])                        # 순위라면 spearmanr
@@ -115,7 +115,7 @@ plots:
 ```python
 import numpy as np
 import pandas as pd
-from fig_atlas import stats
+from figrism import stats
 
 def roc(labels, scores):
     order = np.argsort(-np.asarray(scores))
@@ -139,7 +139,7 @@ AUC의 신뢰구간은 bootstrap 또는 DeLong의 일입니다. 스크립트에�
 import numpy as np
 import pandas as pd
 from scipy.optimize import curve_fit
-from fig_atlas import stats
+from figrism import stats
 
 def four_pl(x, bottom, top, log_ec50, hill):             # x = log10(dose)
     return bottom + (top - bottom) / (1.0 + 10.0 ** ((log_ec50 - x) * hill))
@@ -161,7 +161,7 @@ stats.record(params, name="dose_response_fit", title="4PL fit (log10 EC50)")
 import numpy as np
 import pandas as pd
 from scipy.stats import chi2_contingency
-from fig_atlas import stats
+from figrism import stats
 
 table = pd.crosstab(df["group"], df["outcome"])          # 행: 집단, 열: 결과
 chi2, p, dof, expected = chi2_contingency(table)
@@ -189,8 +189,8 @@ low, high = wilson(12, 40)                                # ci_low, ci_high 컬�
 
 계산은 스크립트의 몫이고, 패키지는 표시와 기록을 맡습니다:
 
-- **표시 계층**(`fig_atlas.stats`): `stars()`(P값 → 기호, 임계값은 config에서), `adjust()`(표시용 보정 P 열), `describe()`(패키지가 직접 돌리던 검정의 범례 문장), `record()`/`write()`(그림 옆 검정 표).
+- **표시 계층**(`figrism.stats`): `stars()`(P값 → 기호, 임계값은 config에서), `adjust()`(표시용 보정 P 열), `describe()`(패키지가 직접 돌리던 검정의 범례 문장), `record()`/`write()`(그림 옆 검정 표).
 - **빌드**는 등록된 모든 표를 `figure_NN_statistics/`에 쓰고, 별·괄호를 그리는 그림에 표가 없으면 `verify`가 실패합니다. 그 표가 곧 출처입니다. 어떤 검정, 어떤 n, 어떤 P.
-- **과도기 경로**: 몇몇 오래된 렌더러는 아직 `stat_test` 설정을 받아 `fig_atlas.stats`로 직접 비교를 돌립니다(마지막 하나가 omics의 `tf_expression_bars`). 그것들은 계속 동작하며 확장되지 않습니다. 새 그림은 위처럼 P값을 컬럼으로 넘깁니다.
+- **과도기 경로**: 몇몇 오래된 렌더러는 아직 `stat_test` 설정을 받아 `figrism.stats`로 직접 비교를 돌립니다(마지막 하나가 omics의 `tf_expression_bars`). 그것들은 계속 동작하며 확장되지 않습니다. 새 그림은 위처럼 P값을 컬럼으로 넘깁니다.
 
-아직 분석 스크립트가 없는 연구라면 정직한 길은 짧습니다. 그림을 만드는 스크립트에서 값을 계산하고, 컬럼을 쓰고, 표를 등록하세요. config나 제목에 손으로 적은 숫자는 `fa claims --check`가 잡으려는 바로 그것입니다.
+아직 분석 스크립트가 없는 연구라면 정직한 길은 짧습니다. 그림을 만드는 스크립트에서 값을 계산하고, 컬럼을 쓰고, 표를 등록하세요. config나 제목에 손으로 적은 숫자는 `figrism claims --check`가 잡으려는 바로 그것입니다.

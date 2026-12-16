@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import make_layout_gallery as gallery  # noqa: E402
 
-from fig_atlas.preflight import preflight  # noqa: E402
+from figrism.preflight import preflight  # noqa: E402
 
 NAMES = gallery.layout_names()
 MAX_SCRIPT_LINES = 25                       # plan section 4: an example is short enough to read at a glance

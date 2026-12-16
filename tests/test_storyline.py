@@ -1,7 +1,7 @@
 """Storyline tools (scripts/storyline.py, roadmap S.1): storyline.yaml as the
 single source of the figure assignment, the generated registry table, and the
-consistency check. Runs the package tools (fig_atlas/tools/) on a throwaway
-project repository, named by $FA_ROOT."""
+consistency check. Runs the package tools (figrism/tools/) on a throwaway
+project repository, named by $FIGRISM_ROOT."""
 from __future__ import annotations
 
 import importlib.util
@@ -57,8 +57,8 @@ def _project(root: Path, ns: str, name: str):
 
 @pytest.fixture
 def tool(tmp_path: Path, monkeypatch):
-    (tmp_path / ".fig-atlas").write_text("")                 # marks a project repository
-    monkeypatch.setenv("FA_ROOT", str(tmp_path))
+    (tmp_path / ".figrism").write_text("")                 # marks a project repository
+    monkeypatch.setenv("FIGRISM_ROOT", str(tmp_path))
     _project(tmp_path, "lab/paper", "lab-paper-main-fig1-a")
     _project(tmp_path, "lab/paper", "lab-paper-main-fig2-b")
     _project(tmp_path, "lab/archive", "lab-paper-main-fig9-old")
@@ -68,7 +68,7 @@ def tool(tmp_path: Path, monkeypatch):
     (tmp_path / "docs" / "storylines" / "demo").mkdir(parents=True)
     (tmp_path / "docs" / "storylines" / "figure_plan_demo.md").write_text(MD, encoding="utf-8")
     (tmp_path / "docs" / "storylines" / "demo" / "storyline.yaml").write_text(YAML, encoding="utf-8")
-    spec = importlib.util.spec_from_file_location("storyline_under_test", REPO / "fig_atlas" / "tools" / "storyline.py")
+    spec = importlib.util.spec_from_file_location("storyline_under_test", REPO / "figrism" / "tools" / "storyline.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     mod.DEFAULT_PLAN = tmp_path / "docs" / "storylines" / "figure_plan_demo.md"

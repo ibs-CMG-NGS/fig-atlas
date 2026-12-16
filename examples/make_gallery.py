@@ -4,8 +4,8 @@
 
 One small bundle per basic shape. Each is a starting point: copy the folder
 under raw_data/<project>/, replace inputs/data.csv with your own table (same
-column names, or name yours in plot_params), then `fa ingest bundle`. The
-gallery page (docs/reference/gallery.md, `fa reference`) shows the figure each
+column names, or name yours in plot_params), then `figrism ingest bundle`. The
+gallery page (docs/reference/gallery.md, `figrism reference`) shows the figure each
 one draws, and a test builds every one of them. The data are simulated -- not
 measurements. Re-running writes byte-identical files.
 """
@@ -590,7 +590,7 @@ plot_params:
   labels_ylabel: "Viability (% of control)"
 """,
     "survival": HEAD + """# inputs/data.csv: one row per animal -- group, days (to death or last follow-up), died (1) or censored (0).
-# No test is drawn; compare groups with a log-rank test through fig_atlas.stats.
+# No test is drawn; compare groups with a log-rank test through figrism.stats.
 plot_type: survival
 plot_params:
   time_col: days
@@ -712,7 +712,7 @@ plot_params:
   scale_bar: 10
 """,
     "volcano": HEAD + """# inputs/data.csv: one row per tested gene -- gene_id, symbol, base_mean, log2FC, pvalue, padj
-# (omics pack contract de_go.volcano: fig_atlas_omics/contracts/de_go_bundle_contract.md).
+# (omics pack contract de_go.volcano: figrism_omics/contracts/de_go_bundle_contract.md).
 plot_type: volcano
 plot_params:
   log2fc_threshold: 1.0

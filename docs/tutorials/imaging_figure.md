@@ -2,13 +2,13 @@
 
 > **Which entry point:** this tutorial builds a project already brought in and looks at its structure. In this project the analysis script quantifies the images and places the panels itself — the shape a [Case A](case_a_port_script.md) port takes. The three entry points are in [guide, chapter 5](../guide/05-entry-paths.md).
 
-You follow the whole of fig-atlas with data that are not NGS. From the public microscope image set BBBC013 you make a three-panel figure showing FKHR-GFP in U2OS cells moving from the cytoplasm into the nucleus under Wortmannin.
+You follow the whole of Figrism with data that are not NGS. From the public microscope image set BBBC013 you make a three-panel figure showing FKHR-GFP in U2OS cells moving from the cytoplasm into the nucleus under Wortmannin.
 
 - **a:** two representative images (no drug, 150 nM)
 - **b:** the nuclear/cytoplasmic GFP ratio per well, with a statistical test
 - **c:** a dose-response curve
 
-The finished example is in the repository (project `pilot-imaging`), so this page explains what each file does while you build it yourself. The omics pack is not used: the core (`fig_atlas`) alone goes all the way.
+The finished example is in the repository (project `pilot-imaging`), so this page explains what each file does while you build it yourself. The omics pack is not used: the core (`figrism`) alone goes all the way.
 
 You need: a Python environment where `pip install -e .` was run at the repository root (see the README's installation section). It takes about 10 minutes, including the data download (31 MB).
 
@@ -33,7 +33,7 @@ The data are under the CC BY 3.0 licence (Ilya Ravkin, Broad Bioimage Benchmark 
 The core of the analysis script is short.
 
 - **a, images:** passes the two original files (GFP, DNA) to `render_image_panel`, which applies the crop, display ranges and colours of the config. No brightened copy is made beforehand (AGENTS.md §4.7).
-- **b, quantification:** finds nuclei with an Otsu threshold on the DNA channel, takes a ring around each nucleus as its cytoplasm, and computes the GFP ratio per well. The test is run with `fig_atlas.stats` (Welch), and the test table is registered with `stats.record`. `render_bar_scatter` draws the bars and dots.
+- **b, quantification:** finds nuclei with an Otsu threshold on the DNA channel, takes a ring around each nucleus as its cytoplasm, and computes the GFP ratio per well. The test is run with `figrism.stats` (Welch), and the test table is registered with `stats.record`. `render_bar_scatter` draws the bars and dots.
 - **c, dose response:** `render_line_band` draws the mean ± SEM per dose and the per-well dots on a log axis.
 - **Numbers in the legend:** the numbers of wells and nuclei, the image size and the test description are recorded with `claims.record`.
 - **Source Data:** the tables panels b and c draw are registered with `source_data.add`.
@@ -41,12 +41,12 @@ The core of the analysis script is short.
 ## 3. Build
 
 ```bash
-fa build pilot-imaging --preflight
+figrism build pilot-imaging --preflight
 ```
 
 One command runs analysis → publishing → checks. You should get `[ok] pilot-imaging: 0 error(s), 0 warning(s)` and `PASS: 12/12 checks passed`. The figure comes out like this:
 
-<!-- img/: drawn by `fa reference` from this project where the BBBC013 data is present; do not edit by hand -->
+<!-- img/: drawn by `figrism reference` from this project where the BBBC013 data is present; do not edit by hand -->
 ![The finished figure: a, representative images without drug and with 150 nM Wortmannin (GFP green, DNA magenta); b, bars and dots of the nuclear/cytoplasmic GFP ratio per well; c, the dose-response curve](img/imaging_build.png)
 
 Without the drug, GFP (green) is spread through the whole cytoplasm; with Wortmannin it gathers in the nucleus, and the nuclei look bright cyan. b and c show this in numbers.
@@ -71,8 +71,8 @@ The README's **Images** section lists panel a's original files, crop coordinates
 To see where the figure came from:
 
 ```bash
-fa lineage pilot-imaging        # output <- run <- config <- code <- data
-fa verify pilot-imaging         # what changed since publishing (FAIL if an original image changed)
+figrism lineage pilot-imaging        # output <- run <- config <- code <- data
+figrism verify pilot-imaging         # what changed since publishing (FAIL if an original image changed)
 ```
 
 ## 5. Adjust the figure in the config alone
@@ -87,13 +87,13 @@ Below is panel a built again with only the GFP range changed. On the right the G
 
 ![Panel a compared: on the left the original range, on the right the GFP range narrowed to 0-100, so the green is brighter](img/imaging_display_range.png)
 
-After a change, run `fa build pilot-imaging --preflight` again. To see where a value came from, use `fa param explain pilot-imaging <key>`.
+After a change, run `figrism build pilot-imaging --preflight` again. To see where a value came from, use `figrism param explain pilot-imaging <key>`.
 
 ## 6. Move it to your data
 
 1. **Prepare the data:** put the images in `raw_data/<study>/<project>/<bundle>/` following the [image bundle contract](../contracts/image_bundle_contract.md): one original file per channel, with `pixel_size` and `channels` in `metadata.yaml`. If you know `pixel_size`, `plots.images.scale_bar` draws a scale bar. These public data give no pixel size, so there is no scale bar.
-2. **Check the bundle:** check its contract with `fa bundle check <bundle folder>`.
-3. **Create a project:** create it with `fa new project <name>` and fill it in after this project's analysis script and config.
-4. **Change the quantification:** quantification such as nucleus segmentation is changed in the analysis script to fit your experiment. Drawing is done by the renderers, so leave it. `fa renderers` lists the renderers you can use.
+2. **Check the bundle:** check its contract with `figrism bundle check <bundle folder>`.
+3. **Create a project:** create it with `figrism new project <name>` and fill it in after this project's analysis script and config.
+4. **Change the quantification:** quantification such as nucleus segmentation is changed in the analysis script to fit your experiment. Drawing is done by the renderers, so leave it. `figrism renderers` lists the renderers you can use.
 
 If you need data readers or recipes specific to a field, such as electrophysiology, see [Write a domain pack](../howto/new_domain_pack.md).

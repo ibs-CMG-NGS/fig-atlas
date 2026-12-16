@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from fig_atlas.renderers import render_upset  # noqa: E402
+from figrism.renderers import render_upset  # noqa: E402
 
 
 def _membership() -> pd.DataFrame:

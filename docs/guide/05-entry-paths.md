@@ -39,7 +39,7 @@ This is what you did in chapter 4. Example to follow: [Tutorial: first figure](.
 
 💬 **Ask an AI:** "Attach `raw_data/…/volcano_bundle` to the project `lab-acute-1d-de`."
 
-⌨ **Command:** `fa ingest bundle bundle-folder --project name`
+⌨ **Command:** `figrism ingest bundle bundle-folder --project name`
 
 A component that draws the bundle's kind of figure (`plot_type`) must already exist. If not, the AI tells you, and making that kind of figure goes like Case A or C.
 
@@ -56,7 +56,7 @@ Example to follow: [Tutorial: port a script you wrote](../tutorials/case_a_port_
 
 💬 **Ask an AI:**
 
-> "Bring the figure drawn by `analysis_notebook.py` and `results.csv` into fig-atlas (Case A). Make a new project called `lab-acute-1d-heatmap`."
+> "Bring the figure drawn by `analysis_notebook.py` and `results.csv` into Figrism (Case A). Make a new project called `lab-acute-1d-heatmap`."
 
 The AI goes through these steps, showing what it changes at each one.
 
@@ -88,7 +88,7 @@ When you hand analysis or plotting to an analysis pipeline or another AI (ChatGP
 
 <!-- i18n: prose -->
 ```text
-[Results in fig-atlas bundle format]
+[Results in Figrism bundle format]
 Please save the data for the figure in this folder structure.
 
 <bundle-name>/
@@ -102,7 +102,7 @@ metadata.yaml entries:
   plot_params: the figure's values -- which columns are the x axis, y axis and groups, axis ranges, thresholds, colours, title
 ```
 
-The names you can use for `plot_type`, and the columns each kind of figure needs, are in the [data bundle contracts](../contracts/README.md) (⌨ `fa bundle contracts`).
+The names you can use for `plot_type`, and the columns each kind of figure needs, are in the [data bundle contracts](../contracts/README.md) (⌨ `figrism bundle contracts`).
 
 ## Good to know
 

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from pypdf import PdfReader, PdfWriter
 
-from fig_atlas.tools import compile_storyline_pdf as c
+from figrism.tools import compile_storyline_pdf as c
 
 
 def _fig(role, title, page):

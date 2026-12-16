@@ -9,7 +9,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.renderers import (  # noqa: E402
+from figrism.renderers import (  # noqa: E402
     render_dose_response,
     render_histogram,
     render_stacked_bar,
@@ -17,7 +17,7 @@ from fig_atlas.renderers import (  # noqa: E402
     render_threshold_scatter,
     render_violin,
 )
-from fig_atlas.renderers.survival import kaplan_meier  # noqa: E402
+from figrism.renderers.survival import kaplan_meier  # noqa: E402
 
 
 def test_kaplan_meier_matches_the_product_limit_by_hand():

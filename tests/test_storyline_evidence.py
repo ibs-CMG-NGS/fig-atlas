@@ -1,4 +1,4 @@
-"""Evidence ledger (fig_atlas/tools/storyline_evidence.py, roadmap S.4): drafting
+"""Evidence ledger (figrism/tools/storyline_evidence.py, roadmap S.4): drafting
 request front matter without touching the text, linking figure inputs to the
 requests that delivered them, and the evidence chain."""
 from __future__ import annotations
@@ -42,7 +42,7 @@ PARTLY = "# R\n\n**Status**: **PARTLY DELIVERED 2026-10-01 â€” follow-up open (Â
 
 @pytest.fixture(scope="module")
 def ev():
-    spec = importlib.util.spec_from_file_location("storyline_evidence", REPO / "fig_atlas" / "tools" / "storyline_evidence.py")
+    spec = importlib.util.spec_from_file_location("storyline_evidence", REPO / "figrism" / "tools" / "storyline_evidence.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod

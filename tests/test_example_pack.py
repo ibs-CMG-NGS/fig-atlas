@@ -31,9 +31,9 @@ def pack(tmp_path: Path) -> Path:
     for name, code in blocks.items():
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         (tmp_path / name).write_text(code, encoding="utf-8")
-    dist = tmp_path / "fig_atlas_ephys-0.0.dist-info"
+    dist = tmp_path / "figrism_ephys-0.0.dist-info"
     dist.mkdir()
-    (dist / "METADATA").write_text("Metadata-Version: 2.1\nName: fig-atlas-ephys\nVersion: 0.0\n", encoding="utf-8")
+    (dist / "METADATA").write_text("Metadata-Version: 2.1\nName: figrism-ephys\nVersion: 0.0\n", encoding="utf-8")
     eps = toml["project"]["entry-points"]
     (dist / "entry_points.txt").write_text(
         "".join(f"[{group}]\n" + "".join(f"{k} = {v}\n" for k, v in items.items()) + "\n"
@@ -51,16 +51,16 @@ CHECK = """
 import json, sys
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt, pandas as pd
-import fig_atlas
-from fig_atlas import contracts, renderer_registry
-from fig_atlas.cli import main
+import figrism
+from figrism import contracts, renderer_registry
+from figrism.cli import main
 pack = sys.argv[1]
 out = {}
 out["recipe"] = [r["source"] for r in renderer_registry.available() if r["name"] == "iv_curve"]
 rep = contracts.check_bundle(pack + "/bundle")
 out["contract"], out["renderer"], out["findings"] = rep.contract, rep.renderer, len(rep.findings)
 fig, ax = plt.subplots()
-summary = fig_atlas.render("iv_curve", ax, pd.read_csv(pack + "/bundle/inputs/data.csv"), params={"error": "sem"})
+summary = figrism.render("iv_curve", ax, pd.read_csv(pack + "/bundle/inputs/data.csv"), params={"error": "sem"})
 out["points"] = len(summary)
 print(json.dumps(out))
 sys.exit(main(["--root", sys.argv[2], "ephys", "list"]))
@@ -74,5 +74,5 @@ def test_the_how_to_pack_works(pack: Path):
     first, second = res.stdout.strip().splitlines()[:2]
     got = json.loads(first)
     assert got == {"recipe": ["recipe"], "contract": "ephys.iv",
-                   "renderer": "fig_atlas_ephys.recipes:render_iv_curve", "findings": 0, "points": 14}
+                   "renderer": "figrism_ephys.recipes:render_iv_curve", "findings": 0, "points": 14}
     assert json.loads(second) == {"contracts": ["ephys.iv"], "recipes": ["iv_curve"]}

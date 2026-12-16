@@ -24,7 +24,7 @@ project:
 그리고 검사와 함께 빌드합니다.
 
 ```bash
-fa build <project> --preflight
+figrism build <project> --preflight
 ```
 
 config에 직접 적은 값은 프리셋보다 우선합니다(병합 순서: 번들 < 프리셋 < config). 그래서 config에 글자 크기를 직접 정해 둔 패널은 프리셋을 바꿔도 그대로이고, preflight가 그 저널 기준에 맞지 않는 곳을 알려 줍니다.
@@ -51,7 +51,7 @@ figures:
 | 태그 대소문자·크기 | `preflight.panel_tag_case`, `panel_tag_size_pt` |
 | PDF에 허용되지 않은 글꼴, 설치되지 않은 글꼴 | `preflight.allowed_fonts` |
 
-고칠 때는 지적된 값을 config에서 바꿉니다. 키마다 단위와 조정 방향이 주석으로 적혀 있고, 값이 어디서 왔는지는 `fa param explain <project> <키>`로 봅니다.
+고칠 때는 지적된 값을 config에서 바꿉니다. 키마다 단위와 조정 방향이 주석으로 적혀 있고, 값이 어디서 왔는지는 `figrism param explain <project> <키>`로 봅니다.
 
 ## 5. 알아 둘 것
 

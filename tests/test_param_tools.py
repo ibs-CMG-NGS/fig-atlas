@@ -1,4 +1,4 @@
-"""Parameter tools (fig_atlas.param_tools, roadmap 2.3): scaffold, explain,
+"""Parameter tools (figrism.param_tools, roadmap 2.3): scaffold, explain,
 sync (writing the defaults a build used) and the hard-coded literal lint."""
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from fig_atlas import param_tools as pt
+from figrism import param_tools as pt
 
 
 def test_scaffold_writes_a_commented_block_from_the_schema():
@@ -87,7 +87,7 @@ def test_hardcoded_literals_are_found_unless_allowed(tmp_path):
     f.write_text("def r(ax, params):\n"
                  "    ax.set_title('t', fontsize=13)\n"
                  "    ax.plot([0], linewidth=params.get('lw', 1.0))\n"
-                 "    ax.text(0, 0, 'x', fontsize=6)  # fa: allow-literal tiny watermark by design\n"
+                 "    ax.text(0, 0, 'x', fontsize=6)  # figrism: allow-literal tiny watermark by design\n"
                  "    ax.grid(alpha=1)\n")
     hits = pt.hardcoded([f])
     assert [(h["line"], h["kwarg"], h["value"]) for h in hits] == [(2, "fontsize", 13)]
@@ -106,8 +106,8 @@ def test_sync_takes_comments_only_from_the_schema_of_the_reader():
 
 
 def test_tracker_names_the_renderer_that_asked():
-    from fig_atlas import config_usage as cu
-    from fig_atlas.renderers import two_set_euler
+    from figrism import config_usage as cu
+    from figrism.renderers import two_set_euler
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -127,7 +127,7 @@ def test_layout_schema_is_read_without_running_the_script(tmp_path):
     script = tmp_path / "proj_analysis.py"
     script.write_text(
         "raise SystemExit('the script must not run')\n"
-        "from fig_atlas.schema import Param, Schema\n"
+        "from figrism.schema import Param, Schema\n"
         "LAYOUT_SCHEMA = Schema('proj layout', params=[\n"
         "    Param('figures.flow.*.text_color', 'color', '#1E293B', unit='hex color', role='Box text colour'),\n"
         "    Param('plots.legend.columnspacing', float, 1.0, unit='x font size', role='Gap between legend columns'),\n"

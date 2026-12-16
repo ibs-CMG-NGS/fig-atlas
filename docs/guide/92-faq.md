@@ -9,7 +9,7 @@ reviewed: 2026-11-02
 ## Figures and the config
 
 **Do I have to write the config myself?**
-No. The tool writes it. `fa new project` makes the skeleton (`project:`, `paths:`, `figures:`, an empty `plots:`), and `fa ingest bundle` fills the block for each panel with every value that kind of figure uses, each with its explaining comment. Do not copy another project's config: its paths and analysis file name would not match. What you do is change the generated values and the layout under `figures:` (chapters 4 and 6).
+No. The tool writes it. `figrism new project` makes the skeleton (`project:`, `paths:`, `figures:`, an empty `plots:`), and `figrism ingest bundle` fills the block for each panel with every value that kind of figure uses, each with its explaining comment. Do not copy another project's config: its paths and analysis file name would not match. What you do is change the generated values and the layout under `figures:` (chapters 4 and 6).
 
 **I changed the config but the figure is the same.**
 - Check that you **saved** the config.
@@ -37,7 +37,7 @@ The raw data (`raw_data/`) are not uploaded to the repository (GitHub), so undo 
 A column the figure needs is not in the table; the message says which. Do not edit the table (`data.csv`): check that the note points to the table's real column name, or ask for the data to be exported again (chapter 3).
 
 **Attaching a bundle is refused.**
-There are four cases. ① A contract error: a column the figure needs is missing — do not edit the table; fix the note's column name or get the data again (chapter 3). ② No renderer draws that `plot_type` — check `fa bundle contracts`, and make a new kind of figure as Case A·C in chapter 5. ③ A panel of the same name exists — give another name with `--name`. ④ The bundle is outside the repository — move it under `raw_data/`.
+There are four cases. ① A contract error: a column the figure needs is missing — do not edit the table; fix the note's column name or get the data again (chapter 3). ② No renderer draws that `plot_type` — check `figrism bundle contracts`, and make a new kind of figure as Case A·C in chapter 5. ③ A panel of the same name exists — give another name with `--name`. ④ The bundle is outside the repository — move it under `raw_data/`.
 
 **The data changed and I do not know which figures to redraw.**
 💬 "Check whether any figures are stale." You get the stale figures and the reasons (chapter 11).
@@ -48,15 +48,15 @@ There are four cases. ① A contract error: a column the figure needs is missing
 A project made with a command or by the AI is added to the list automatically. If you still do not see it, reload the VS Code window (`Ctrl+Shift+P` → "Reload Window"). If you do not use VS Code, you do not need this list.
 
 **On Windows the build stops or closes without a message.**
-The drawing program did not find files it needs (in the conda environment's `Library/bin`). The AI and the `fa` commands (and the VS Code build button) handle this for you. It only happens when you run an analysis script directly; if you must, first switch the environment on with `conda activate fig-atlas`.
+The drawing program did not find files it needs (in the conda environment's `Library/bin`). The AI and the `figrism` commands (and the VS Code build button) handle this for you. It only happens when you run an analysis script directly; if you must, first switch the environment on with `conda activate figrism`.
 
 **The build failed and I do not understand why.**
 Show the last part of the build output (where it stopped) to the AI and say "explain why it failed and fix it". If it is a config problem it fixes the config; if it is a data problem it tells you what is needed.
 
 ## AI
 
-**The AI says it does not know the fig-atlas tools.**
-fig-atlas must be connected to the AI assistant (once). See [Connect AI agents](../howto/ai_agents.md). An AI that is not connected can still read the rules file (`AGENTS.md`) and run commands, but once connected, previews and viewing figures are safer and easier.
+**The AI says it does not know the Figrism tools.**
+Figrism must be connected to the AI assistant (once). See [Connect AI agents](../howto/ai_agents.md). An AI that is not connected can still read the rules file (`AGENTS.md`) and run commands, but once connected, previews and viewing figures are safer and easier.
 
 **The AI changed things without a preview.**
 Tools that change files preview first by default. If it happens anyway, add "show me what will change before you change it" to your request. What was changed stays as a change to the config, so it can be undone (💬 "undo what you just changed").

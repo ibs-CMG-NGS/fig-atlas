@@ -8,7 +8,7 @@ reviewed: 2026-10-13
 
 > **Has this ever happened to you?** Figure files, spreadsheets and analysis scripts scattered as "final", "final_revised" and "really_final", so it was hard to match each figure with the data that made it.
 
-**The key idea:** in fig-atlas a figure runs along one line, **data bundle → project → build → results**, and the files of each step have a fixed place.
+**The key idea:** in Figrism a figure runs along one line, **data bundle → project → build → results**, and the files of each step have a fixed place.
 
 ## The whole flow
 
@@ -34,7 +34,7 @@ flowchart LR
 
 ## In lab terms
 
-| fig-atlas | The lab |
+| Figrism | The lab |
 |---|---|
 | Data bundle | A labelled sample. Kept as received; you only take from it. |
 | Config | The protocol. To change a condition, you change the protocol and run the experiment again. |

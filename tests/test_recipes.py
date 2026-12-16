@@ -9,9 +9,9 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas import config_usage, plugins, recipes  # noqa: E402
-from fig_atlas.renderers.threshold_scatter import SCHEMA as GENERIC  # noqa: E402
-from fig_atlas_omics.renderers import render_volcano  # noqa: E402
+from figrism import config_usage, plugins, recipes  # noqa: E402
+from figrism.renderers.threshold_scatter import SCHEMA as GENERIC  # noqa: E402
+from figrism_omics.renderers import render_volcano  # noqa: E402
 
 
 def _df(n=60):
@@ -39,8 +39,8 @@ def test_recipe_names_only_generic_parameters(name):
 def test_recipe_defaults_equal_the_domain_schema_defaults(name):
     """Drawn through the recipe with nothing set, every domain key has the value
     the domain renderer documents -- so recipes.render() alone draws the same plot."""
-    from fig_atlas.schema import CODE_DEFAULT, StyleRef
-    import fig_atlas_omics.renderers as pack
+    from figrism.schema import CODE_DEFAULT, StyleRef
+    import figrism_omics.renderers as pack
     r = recipes.get(name)
     domain = getattr(pack, f"render_{name}").SCHEMA.all()
     core = r.function().SCHEMA.all()
@@ -65,7 +65,7 @@ def test_params_translate_names_and_keep_out_unused_keys():
 
 
 def test_a_recipe_without_surface_passes_everything():
-    r = recipes.recipe("free", "fig_atlas.renderers.threshold_scatter:render_threshold_scatter",
+    r = recipes.recipe("free", "figrism.renderers.threshold_scatter:render_threshold_scatter",
                        defaults={"x_col": "a"}, aliases={"thr": "effect_threshold"})
     p = r.params({"thr": 3, "y_col": "b"})
     assert {k: p[k] for k in ("x_col", "effect_threshold", "y_col")} == {"x_col": "a", "effect_threshold": 3, "y_col": "b"}

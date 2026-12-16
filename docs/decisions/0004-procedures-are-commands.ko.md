@@ -9,7 +9,7 @@
 
 ## 결정
 
-- 기계적인 절차는 `fa` 명령으로 만든다: `fa new project|renderer`, `fa ingest bundle`, `fa promote`, `fa retire`.
+- 기계적인 절차는 `figrism` 명령으로 만든다: `figrism new project|renderer`, `figrism ingest bundle`, `figrism promote`, `figrism retire`.
 - 변경 명령의 공통 규약:
   - `--dry-run`: 바뀔 파일과 diff만 보여 준다.
   - `--json`: 기계가 읽는 결과를 낸다.
@@ -17,7 +17,7 @@
   - 예상하지 못한 파일은 덮어쓰지 않고 충돌로 보고한다.
   - 이동은 `git mv`로 한다.
   - 실행 뒤 빌드로 확인한다.
-- AI는 같은 명령을 **MCP 도구**로 부른다(`fa mcp`).
+- AI는 같은 명령을 **MCP 도구**로 부른다(`figrism mcp`).
   - 도구 정의는 CLI 파서에서 만든다.
   - 변경 도구는 `apply: true` 없이는 dry run이며, 에이전트는 diff를 사용자에게 보여 주고 동의를 받은 뒤 적용한다.
   - 서버는 표준 라이브러리만 쓴다(공식 `mcp` 패키지는 2.x로 API가 빠르게 바뀌는 중).
@@ -29,4 +29,4 @@
 - 스킬 문서는 "어떤 명령을 언제 + 판단 지점"만 남기고 줄인다.
 - 지키는 장치:
   - `tests/test_repo_commands.py`: 멱등, 충돌, 골격의 전체 빌드
-  - `tests/test_mcp_server.py`: 모든 도구 호출이 올바른 `fa` 명령인지
+  - `tests/test_mcp_server.py`: 모든 도구 호출이 올바른 `figrism` 명령인지

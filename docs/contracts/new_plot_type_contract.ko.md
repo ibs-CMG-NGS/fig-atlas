@@ -1,6 +1,6 @@
 # 계약서 0: 신규 Plot Type 요청 — 일반 번들 제출 스펙
 
-**목적**: 아직 fig-atlas에 존재하지 않는 새로운 형태의 시각화를 처음 요청할 때,  
+**목적**: 아직 Figrism에 존재하지 않는 새로운 형태의 시각화를 처음 요청할 때,  
 upstream pipeline이 제출해야 하는 번들의 **일반 구조와 필수 요소**를 정의합니다.
 
 기존 3개 계약서(`de_go`, `integrated`, `cross_condition`)에 해당하는 그림은  
@@ -31,7 +31,7 @@ raw_data/<study>/<project_name>/<bundle_name>/
 | 규칙 | 설명 |
 |---|---|
 | **컬럼명 대소문자 일치** | pandas가 컬럼명으로 매칭하므로 이름은 계약서/metadata.yaml에 적힌 그대로 |
-| **원본값 보존** | 로그변환·반올림·표시용 반올림 금지 — 축약 이름 변환은 fig-atlas config에서 처리 |
+| **원본값 보존** | 로그변환·반올림·표시용 반올림 금지 — 축약 이름 변환은 Figrism config에서 처리 |
 | **전체 행 포함** | 통계 필터(padj < 0.05 등)를 적용하지 않은 전체 결과를 넣는 것이 원칙 — 임계값은 config가 담당 |
 | **Absent = 행 없음** | 어떤 조합이 유의하지 않거나 결과가 없으면 NaN 행을 만들지 말고 그냥 행을 생략 |
 | **컬럼 순서 무관** | 순서는 중요하지 않으나 이름은 정확히 일치 |
@@ -48,7 +48,7 @@ plot_type: <renderer_slug>                # 예: peak_feature_enrichment
 data_source: <upstream_tool_and_version>  # 예: "cmg-seqviewer 3.2 / masigpro 1.4"
 
 # 이 데이터로 처음 그렸을 때의 시각화 파라미터 스냅샷.
-# fig-atlas 쪽에서 configs/config_<project>.yaml이 최종 소스가 되므로,
+# Figrism 쪽에서 configs/config_<project>.yaml이 최종 소스가 되므로,
 # 여기 값은 "한 번 그려봤을 때 잘 나온 값"이면 충분합니다.
 # 어떤 필드가 존재하는지(스키마)는 정확히 기술해 주세요 — 값은 나중에 조정.
 plot_params:
@@ -66,13 +66,13 @@ panel_position:
   row: 3          # 0-indexed, row 0 = summary row
 ```
 
-**신규 렌더러가 필요한 경우**: `plot_type`에 새 이름을 적고, `example/plot.png`와 `example/script.R`을 함께 제출하면 fig-atlas 쪽에서 렌더러를 합성합니다(`SKILL.md` Case C 절차). 기존 렌더러 목록은 `docs/reference/renderer_inventory.md`를 참고하세요(범용 `fig_atlas/renderers/`, 오믹스 `fig_atlas_omics/renderers/`). 새로 합성한 렌더러는 파라미터 스키마(`SCHEMA`)를 함께 갖추며(테스트가 강제), 그 뒤로는 `fa param scaffold <renderer>`가 조정 가능한 전체 파라미터를 설명과 함께 보여 줍니다.
+**신규 렌더러가 필요한 경우**: `plot_type`에 새 이름을 적고, `example/plot.png`와 `example/script.R`을 함께 제출하면 Figrism 쪽에서 렌더러를 합성합니다(`SKILL.md` Case C 절차). 기존 렌더러 목록은 `docs/reference/renderer_inventory.md`를 참고하세요(범용 `figrism/renderers/`, 오믹스 `figrism_omics/renderers/`). 새로 합성한 렌더러는 파라미터 스키마(`SCHEMA`)를 함께 갖추며(테스트가 강제), 그 뒤로는 `figrism param scaffold <renderer>`가 조정 가능한 전체 파라미터를 설명과 함께 보여 줍니다.
 
 ---
 
 ## 3. `example/plot.png` — 권장하는 이유
 
-fig-atlas는 기존 3개 계약서에 속하지 않는 번들을 처음 소비할 때  
+Figrism은 기존 3개 계약서에 속하지 않는 번들을 처음 소비할 때  
 **렌더러 합성 → 렌더 결과 → 제출본과 시각적 비교** 루프를 돌립니다.  
 예시 이미지 없이 컬럼 스펙만 있으면 이 루프를 돌릴 수 없어 레이아웃 확인에  
 추가 왕복이 발생합니다. 가능하면 항상 포함해 주세요.
@@ -112,7 +112,7 @@ bundles:
   # ...
 ```
 
-이 파일이 있으면 fig-atlas 쪽에서 config를 자동 생성할 때 정확도가 높아집니다.
+이 파일이 있으면 Figrism 쪽에서 config를 자동 생성할 때 정확도가 높아집니다.
 
 ---
 
@@ -131,4 +131,4 @@ bundles:
 ---
 
 *이 계약서 자체가 새 번들 타입을 명세하는 것은 아닙니다. 번들별 구체적 컬럼 스펙은  
-해당 번들이 fig-atlas에 처음 소비된 이후 별도 계약서(혹은 기존 계약서 개정)로 문서화됩니다.*
+해당 번들이 Figrism에 처음 소비된 이후 별도 계약서(혹은 기존 계약서 개정)로 문서화됩니다.*

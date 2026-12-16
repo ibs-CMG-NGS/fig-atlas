@@ -70,10 +70,10 @@ Crop position, display range and gamma are not put in the bundle. They can diffe
 ## Checks
 
 ```bash
-fa bundle check raw_data/<study>/<project>/<bundle_name>
+figrism bundle check raw_data/<study>/<project>/<bundle_name>
 ```
 
 - **Errors:** no image files; no `pixel_size` or `channels` key in `metadata.yaml`; a file named in `channels` is not in `inputs/`
-- **When it passes:** `fig_atlas.renderers:render_image_panel` is shown as the renderer that draws it.
+- **When it passes:** `figrism.renderers:render_image_panel` is shown as the renderer that draws it.
 
-The machine-checkable definition is `core.image` in `fig_atlas/contracts.py`.
+The machine-checkable definition is `core.image` in `figrism/contracts.py`.

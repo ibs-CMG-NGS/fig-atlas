@@ -11,8 +11,8 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.renderers import render_line_band  # noqa: E402
-from fig_atlas.renderers.line_band import summarise  # noqa: E402
+from figrism.renderers import render_line_band  # noqa: E402
+from figrism.renderers.line_band import summarise  # noqa: E402
 
 REPS = pd.DataFrame({"t": [0, 0, 0, 1, 1, 1], "v": [1.0, 2.0, 3.0, 4.0, 6.0, 8.0], "g": ["a"] * 6})
 

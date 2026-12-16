@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "fig-atlas: config-driven, verifiable and provenance-tracked publication figures"
+title: "Figrism: config-driven, verifiable and provenance-tracked publication figures"
 abstract: >-
   A framework for generating manuscript figures reproducibly: FigureSpec
   declarations drive publishing, README generation and verification;
@@ -11,11 +11,11 @@ type: software
 authors:
   - family-names: Kim
     given-names: Yong Gyu
-repository-code: "https://github.com/ibs-cmg-ngs/fig-atlas"
+repository-code: "https://github.com/ibs-cmg-ngs/figrism"
 license: MIT
-version: 0.4.1
-date-released: "2026-12-15"
-url: "https://ibs-cmg-ngs.github.io/fig-atlas/"
+version: 0.5.0
+date-released: "2026-12-17"
+url: "https://ibs-cmg-ngs.github.io/figrism/"
 keywords:
   - scientific figures
   - reproducibility

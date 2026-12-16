@@ -1,4 +1,4 @@
-"""Image panels (roadmap 6a.3): fig_atlas.images and render_image_panel."""
+"""Image panels (roadmap 6a.3): figrism.images and render_image_panel."""
 from __future__ import annotations
 
 import matplotlib
@@ -9,9 +9,9 @@ import numpy as np  # noqa: E402
 import pytest  # noqa: E402
 from PIL import Image  # noqa: E402
 
-from fig_atlas import images  # noqa: E402
-from fig_atlas.images import Channel, prepare  # noqa: E402
-from fig_atlas.renderers import render_image_panel  # noqa: E402
+from figrism import images  # noqa: E402
+from figrism.images import Channel, prepare  # noqa: E402
+from figrism.renderers import render_image_panel  # noqa: E402
 
 
 @pytest.fixture

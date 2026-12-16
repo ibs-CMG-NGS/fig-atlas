@@ -1,6 +1,6 @@
 # Gallery example (examples/make_gallery.py): synthetic data, not measurements.
 # inputs/data.csv: one row per tested gene -- gene_id, symbol, base_mean, log2FC, pvalue, padj
-# (omics pack contract de_go.volcano: fig_atlas_omics/contracts/de_go_bundle_contract.md).
+# (omics pack contract de_go.volcano: figrism_omics/contracts/de_go_bundle_contract.md).
 plot_type: volcano
 plot_params:
   log2fc_threshold: 1.0

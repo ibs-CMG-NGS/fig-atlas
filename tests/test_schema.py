@@ -1,9 +1,9 @@
-"""Renderer parameter schemas (fig_atlas.schema, roadmap 2.0)."""
+"""Renderer parameter schemas (figrism.schema, roadmap 2.0)."""
 from __future__ import annotations
 
 import pytest
 
-from fig_atlas.schema import BoundParams, Param, Schema, SchemaWarning, StyleRef, uses_schema
+from figrism.schema import BoundParams, Param, Schema, SchemaWarning, StyleRef, uses_schema
 
 TYPO = Schema("typography", params=[
     Param("title_size", float, StyleRef("figures.title_size", 8.0), unit="pt", role="Panel title size", tune="lower if it wraps"),
@@ -34,7 +34,7 @@ def test_validation_warns_or_raises(monkeypatch):
     msg = str(w[0].message)
     for part in ("outside [0, None]", "is not a colour", "is not one of", "should be a number"):
         assert part in msg
-    monkeypatch.setenv("FA_SCHEMA", "strict")
+    monkeypatch.setenv("FIGRISM_SCHEMA", "strict")
     with pytest.raises(ValueError):
         BoundParams(bad, VOLCANO)
     BoundParams({"fc_threshold": 2, "up_color": "#000000", "legend_loc": "best", "title_size": 7}, VOLCANO)

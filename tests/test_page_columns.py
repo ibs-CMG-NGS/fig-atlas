@@ -11,8 +11,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pytest  # noqa: E402
 import yaml  # noqa: E402
 
-from fig_atlas.page import PageSpec  # noqa: E402
-from fig_atlas.renderers import render_paired_dumbbell  # noqa: E402
+from figrism.page import PageSpec  # noqa: E402
+from figrism.renderers import render_paired_dumbbell  # noqa: E402
 
 
 def _write_preset(root, name, data):

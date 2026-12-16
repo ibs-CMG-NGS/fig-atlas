@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import yaml
 
-from fig_atlas import load_bundle_params
+from figrism import load_bundle_params
 
 
 def test_load_bundle_params_reads_plot_params(tmp_path):

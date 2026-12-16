@@ -13,7 +13,7 @@ reviewed: 2026-10-13
 > - A reviewer asked "Which data and criteria is Figure 3c based on?", and six months later you could not remember.
 > - A co-author asked for "bigger text, please"; once you changed it, that figure no longer matched the others.
 
-**The key idea:** fig-atlas treats a figure **not as something you touch up by hand but as a result rebuilt from settings**. Each of the scenes above then ends with "build again".
+**The key idea:** Figrism treats a figure **not as something you touch up by hand but as a result rebuilt from settings**. Each of the scenes above then ends with "build again".
 
 ## What the tool promises
 

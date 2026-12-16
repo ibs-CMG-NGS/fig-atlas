@@ -1,6 +1,6 @@
-# Create the environment once, from this folder (the fig-atlas repository):
+# Create the environment once, from this folder (the Figrism repository):
 #   conda env create -f environment.yml
-#   conda activate fig-atlas          # from any folder
+#   conda activate figrism          # from any folder
 # It is a named environment (outside the repository), so its path never depends on
 # where you are. A project repository uses the same environment.
 #
@@ -11,7 +11,7 @@
 # Python is pinned to 3.12 and the scientific stack to stable majors so every
 # pip dependency (snakemake -> immutables, ...) has a prebuilt wheel (no MSVC
 # Build Tools needed) and the binaries are mutually compatible.
-name: fig-atlas
+name: figrism
 channels:
   - conda-forge
 dependencies:
@@ -31,5 +31,5 @@ dependencies:
       - matplotlib-venn>=1.1.1
       - squarify>=0.4.3
       - pypdf>=4.0
-      # This repo's fig_atlas package, editable: provides the `fa` command.
+      # This repo's figrism package, editable: provides the `figrism` command.
       - -e .

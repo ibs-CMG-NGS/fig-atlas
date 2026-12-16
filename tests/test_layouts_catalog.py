@@ -1,5 +1,5 @@
-"""`fa layouts` and the `fa_layouts` MCP tool describe the layouts from their
-docstrings (fig_atlas.layouts._catalog; plans/PLAN_LAYOUT_CATALOG.md card L-12).
+"""`figrism layouts` and the `figrism_layouts` MCP tool describe the layouts from their
+docstrings (figrism.layouts._catalog; plans/PLAN_LAYOUT_CATALOG.md card L-12).
 The keys a docstring lists must be the keys its example configures, so the
 command, the reference page and the examples cannot drift apart."""
 from __future__ import annotations
@@ -12,10 +12,10 @@ from pathlib import Path
 import pytest
 import yaml
 
-from fig_atlas import layouts
-from fig_atlas.cli import main as fa_main
-from fig_atlas.layouts._catalog import catalog
-from fig_atlas.mcp_server import SPECS
+from figrism import layouts
+from figrism.cli import main as fa_main
+from figrism.layouts._catalog import catalog
+from figrism.mcp_server import SPECS
 
 ROOT = Path(__file__).resolve().parents[1]
 INFO = catalog()
@@ -71,10 +71,10 @@ def test_command_lists_one_and_composition(capsys):
 
 
 def test_the_mcp_tool_comes_from_the_command():
-    assert any(s.name == "fa_layouts" and s.command == "layouts" for s in SPECS)
+    assert any(s.name == "figrism_layouts" and s.command == "layouts" for s in SPECS)
 
 
 def test_no_matplotlib_to_describe_layouts():
-    code = "import sys; from fig_atlas.layouts._catalog import catalog; catalog(); print('matplotlib' in sys.modules)"
+    code = "import sys; from figrism.layouts._catalog import catalog; catalog(); print('matplotlib' in sys.modules)"
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
     assert out.strip() == "False"

@@ -11,7 +11,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.renderers import render_correlation_matrix  # noqa: E402
+from figrism.renderers import render_correlation_matrix  # noqa: E402
 
 PAIRS = pd.DataFrame({"var1": ["a", "a", "b"], "var2": ["b", "c", "c"],
                       "r": [0.8, -0.3, 0.05], "p": [0.0005, 0.04, 0.7]})

@@ -1,5 +1,5 @@
-"""Plugin points and bundle contracts (roadmap 6a.2): fig_atlas.plugins,
-fig_atlas.contracts, `fa bundle`, and the omics pack's registrations."""
+"""Plugin points and bundle contracts (roadmap 6a.2): figrism.plugins,
+figrism.contracts, `figrism bundle`, and the omics pack's registrations."""
 from __future__ import annotations
 
 import importlib
@@ -8,9 +8,9 @@ from pathlib import Path
 
 import pytest
 
-from fig_atlas import contracts as C
-from fig_atlas import plugins
-from fig_atlas.cli import main
+from figrism import contracts as C
+from figrism import plugins
+from figrism.cli import main
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -19,16 +19,16 @@ ROOT = Path(__file__).resolve().parents[1]
 @pytest.mark.parametrize("group", ["renderers", "contracts", "ingest", "commands"])
 def test_the_omics_pack_registers_each_group(group):
     names = {p.name for p in plugins.entry_points(group)}
-    assert "omics" in names, f"fig_atlas.{group}: omics entry point missing -- re-run `pip install -e .`"
+    assert "omics" in names, f"figrism.{group}: omics entry point missing -- re-run `pip install -e .`"
 
 
 def test_recipes_group_is_known_and_may_be_empty():
-    assert plugins.GROUPS["recipes"] == "fig_atlas.recipes"
+    assert plugins.GROUPS["recipes"] == "figrism.recipes"
     assert isinstance(plugins.entry_points("recipes"), list)
 
 
 def test_a_broken_plugin_is_skipped_with_a_warning(monkeypatch):
-    good = plugins.Plugin("contracts", "good", "fig_atlas.contracts:CORE_CONTRACTS", "x")
+    good = plugins.Plugin("contracts", "good", "figrism.contracts:CORE_CONTRACTS", "x")
     bad = plugins.Plugin("contracts", "bad", "no_such_module_xyz:THING", "x")
     monkeypatch.setattr(plugins, "entry_points", lambda group: [bad, good])
     with pytest.warns(RuntimeWarning, match="contracts:bad .* failed to load"):
@@ -78,7 +78,7 @@ def _levels(rep):
 
 def test_a_matching_bundle_has_no_findings(tmp_path):
     rep = C.check_bundle(_bundle(tmp_path, "venn", "dataset,item\nA,g1\nB,g1\n"))
-    assert rep.contract == "core.venn" and rep.renderer == "fig_atlas.renderers:render_venn"
+    assert rep.contract == "core.venn" and rep.renderer == "figrism.renderers:render_venn"
     assert rep.findings == [] and rep.rows == 2
 
 
@@ -153,7 +153,7 @@ def _image_bundle(tmp_path, meta: str, files=("dna.png",)):
 def test_image_bundle_contract(tmp_path):
     ok = _image_bundle(tmp_path, "plot_type: image_panel\npixel_size: 0.3\nchannels:\n  - file: dna.png\n")
     rep = C.check_bundle(ok)
-    assert rep.contract == "core.image" and rep.renderer == "fig_atlas.renderers:render_image_panel"
+    assert rep.contract == "core.image" and rep.renderer == "figrism.renderers:render_image_panel"
     assert rep.findings == [] and rep.rows == 1
 
 
@@ -207,7 +207,7 @@ def test_a_table_bundle_names_its_columns_in_a_list(tmp_path):
 
 def test_role_defaults_match_the_renderer_schema():
     """A contract's default column name is the renderer's own default."""
-    from fig_atlas.bundle_figure import resolve
+    from figrism.bundle_figure import resolve
     ingest = C.ingest_map()
     for c in C.CORE_CONTRACTS:
         if not c.role_columns:

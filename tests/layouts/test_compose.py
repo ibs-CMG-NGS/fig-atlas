@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import pytest
 
-from fig_atlas import layouts
-from fig_atlas.renderers.panels import PANEL_TAG_GID
+from figrism import layouts
+from figrism.renderers.panels import PANEL_TAG_GID
 
 FCFG = {"wspace": 0.1, "hspace": 0.12}
 

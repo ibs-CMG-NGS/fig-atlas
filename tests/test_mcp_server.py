@@ -1,4 +1,4 @@
-"""fa mcp: the fa commands as MCP tools (roadmap 7.6)."""
+"""figrism mcp: the figrism commands as MCP tools (roadmap 7.6)."""
 from __future__ import annotations
 
 import io
@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from fig_atlas.cli import build_parser
-from fig_atlas.mcp_server import SPECS, Server, argv_for, serve, tool_definitions
+from figrism.cli import build_parser
+from figrism.mcp_server import SPECS, Server, argv_for, serve, tool_definitions
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ('{\n  "inputs": [\n    {\n      "id": "projectSelector",\n      "type": "pickString",\n'
@@ -26,9 +26,9 @@ def _sample(prop: dict):
 
 
 @pytest.mark.parametrize("spec", SPECS, ids=[s.name for s in SPECS])
-def test_every_tool_call_is_a_valid_fa_command(spec):
+def test_every_tool_call_is_a_valid_command(spec):
     """Each tool's arguments, all filled in, give a command line the CLI
-    parser accepts: the tools and `fa --help` cannot drift apart."""
+    parser accepts: the tools and `figrism --help` cannot drift apart."""
     tool = next(t for t in tool_definitions() if t["name"] == spec.name)
     args = {k: _sample(p) for k, p in tool["inputSchema"]["properties"].items() if k != "apply"}
     argv = argv_for(spec, args)
@@ -40,13 +40,13 @@ def test_every_tool_call_is_a_valid_fa_command(spec):
 
 
 def test_change_tools_dry_run_unless_applied():
-    spec = next(s for s in SPECS if s.name == "fa_retire")
+    spec = next(s for s in SPECS if s.name == "figrism_retire")
     assert argv_for(spec, {"project": "p"})[-1] == "--dry-run"
     assert "--dry-run" not in argv_for(spec, {"project": "p", "apply": True})
     tools = {t["name"]: t for t in tool_definitions()}
-    assert tools["fa_retire"]["annotations"]["destructiveHint"] is True
-    assert tools["fa_list"]["annotations"]["readOnlyHint"] is True
-    assert "apply" not in tools["fa_build"]["inputSchema"]["properties"]
+    assert tools["figrism_retire"]["annotations"]["destructiveHint"] is True
+    assert tools["figrism_list"]["annotations"]["readOnlyHint"] is True
+    assert "apply" not in tools["figrism_build"]["inputSchema"]["properties"]
     with pytest.raises(ValueError, match="unknown"):
         argv_for(spec, {"project": "p", "bogus": 1})
     with pytest.raises(ValueError, match="needs: project"):
@@ -65,7 +65,7 @@ def test_protocol_messages():
     assert s.handle({"jsonrpc": "2.0", "id": 4, "method": "bogus"})["error"]["code"] == -32601
     assert s.handle({"jsonrpc": "2.0", "id": 5, "method": "tools/call",
                      "params": {"name": "no_such_tool"}})["error"]["code"] == -32602
-    bad = s.handle({"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "fa_promote", "arguments": {}}})
+    bad = s.handle({"jsonrpc": "2.0", "id": 6, "method": "tools/call", "params": {"name": "figrism_promote", "arguments": {}}})
     assert bad["result"]["isError"] and "needs" in bad["result"]["content"][0]["text"]
     out = io.BytesIO()
     serve(ROOT, io.BytesIO(b'not json\n\n{"jsonrpc":"2.0","id":7,"method":"ping"}\n'), out)
@@ -76,7 +76,7 @@ def test_protocol_messages():
 def test_session_dry_run_then_apply(tmp_path):
     """A client over stdio: new project as a dry run (a diff, nothing written),
     then applied; the tool result is the command's JSON."""
-    for d in ("configs", "fig_atlas", "scripts", ".vscode"):
+    for d in ("configs", "figrism", "scripts", ".vscode"):
         (tmp_path / d).mkdir()
     (tmp_path / "scripts" / "build_atlas.py").write_text("")
     (tmp_path / ".vscode" / "tasks.json").write_text(TASKS, encoding="utf-8")
@@ -85,11 +85,11 @@ def test_session_dry_run_then_apply(tmp_path):
         return {"jsonrpc": "2.0", "id": i, "method": "tools/call", "params": {"name": name, "arguments": args}}
     msgs = [{"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {"protocolVersion": "2025-06-18"}},
             {"jsonrpc": "2.0", "method": "notifications/initialized"},
-            call(2, "fa_new_project", {"name": "demo-mcp"}),
-            call(3, "fa_new_project", {"name": "demo-mcp", "apply": True}),
-            call(4, "fa_list", {})]
+            call(2, "figrism_new_project", {"name": "demo-mcp"}),
+            call(3, "figrism_new_project", {"name": "demo-mcp", "apply": True}),
+            call(4, "figrism_list", {})]
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONPATH=str(ROOT))
-    res = subprocess.run([sys.executable, "-m", "fig_atlas", "--root", str(tmp_path), "mcp"],
+    res = subprocess.run([sys.executable, "-m", "figrism", "--root", str(tmp_path), "mcp"],
                          input="\n".join(json.dumps(m) for m in msgs) + "\n", capture_output=True, text=True,
                          encoding="utf-8", cwd=tmp_path, env=env, timeout=300)
     assert res.returncode == 0, res.stderr

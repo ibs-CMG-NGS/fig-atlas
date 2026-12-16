@@ -8,7 +8,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import yaml
 
-from fig_atlas import layouts
+from figrism import layouts
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))

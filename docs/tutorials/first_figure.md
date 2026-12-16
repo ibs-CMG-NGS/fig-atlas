@@ -8,7 +8,7 @@ You make one two-panel figure from start to finish with the example data in the 
 
 ## Before you start
 
-This tutorial uses the example data in a copy of the fig-atlas repository: set it up as in [Install fig-atlas](../howto/install.md), section "Develop fig-atlas itself" (`conda activate fig-atlas`), and start at the repository root. When `fa --help` lists the commands, you are ready.
+This tutorial uses the example data in a copy of the Figrism repository: set it up as in [Install Figrism](../howto/install.md), section "Develop Figrism itself" (`conda activate figrism`), and start at the repository root. When `figrism --help` lists the commands, you are ready.
 
 The example data are in [`examples/`](../../examples/README.md): two bundles made by simulation (not measurements).
 
@@ -23,14 +23,14 @@ First see what would be created (`--dry-run` writes nothing).
 
 <!-- run -->
 ```bash
-fa new project first-figure --dry-run
+figrism new project first-figure --dry-run
 ```
 
 It says three files will be created: the config, the analysis script and the figure spec (plus a line of the VS Code build list, in a repository that has `.vscode/tasks.json`). Now create them.
 
 <!-- run -->
 ```bash
-fa new project first-figure
+figrism new project first-figure
 ```
 
 Give a research unit, as in `--domain lab --category exploratory`, and the project goes under `configs/lab/exploratory/`. This tutorial is practice, so it stays at the root.
@@ -41,16 +41,16 @@ A bundle is a folder of `inputs/data.csv` (the table) and `metadata/metadata.yam
 
 <!-- run -->
 ```bash
-fa bundle check examples/dose_response examples/screen_hits
+figrism bundle check examples/dose_response examples/screen_hits
 ```
 
 For each bundle you get the result, which figure it is (`plot_type`), the contract it matches, the renderer that draws it and its number of rows.
 
 ```text
 ok           examples/dose_response
-    plot_type line_band -> contract core.line_band, renderer fig_atlas.renderers:render_line_band, 84 rows
+    plot_type line_band -> contract core.line_band, renderer figrism.renderers:render_line_band, 84 rows
 ok           examples/screen_hits
-    plot_type threshold_scatter -> contract core.threshold_scatter, renderer fig_atlas.renderers:render_threshold_scatter, 400 rows
+    plot_type threshold_scatter -> contract core.threshold_scatter, renderer figrism.renderers:render_threshold_scatter, 400 rows
 ```
 
 Both bundles are `ok` and match the contracts `core.line_band` and `core.threshold_scatter`. If something is wrong, the numbers of errors or warnings replace `ok`, with what is missing below. Generic figures name their columns in `plot_params` (e.g. `x_col: dose_uM`), and the checker sees whether the named columns exist ([table bundle contract](../contracts/table_bundle_contract.md)).
@@ -59,8 +59,8 @@ Both bundles are `ok` and match the contracts `core.line_band` and `core.thresho
 
 <!-- run -->
 ```bash
-fa ingest bundle examples/dose_response --project first-figure
-fa ingest bundle examples/screen_hits --project first-figure
+figrism ingest bundle examples/dose_response --project first-figure
+figrism ingest bundle examples/screen_hits --project first-figure
 ```
 
 Each command writes one block under `plots:` in `configs/config_first-figure.yaml` and builds. The block holds **every** parameter the renderer reads, each with an explaining comment; values from the bundle are marked "(from the bundle)". From now on this file is where you adjust the figure. You do not need to open any Python code.
@@ -69,12 +69,12 @@ Each command writes one block under `plots:` in `configs/config_first-figure.yam
 
 <!-- run -->
 ```bash
-fa build first-figure --preflight
+figrism build first-figure --preflight
 ```
 
 The figure is at `outputs/first-figure/figures/figure_01_main/figure_01.png` (and PDF and SVG). It is drawn **at its printed size**, on the A4 text width (184.6 mm), and the tags of panels a and b sit on each panel's outer edge (tick labels and axis titles included).
 
-<!-- img/: drawn by `fa reference` from this page's own steps; do not edit by hand -->
+<!-- img/: drawn by `figrism reference` from this page's own steps; do not edit by hand -->
 ![The first build: panel a shows the dose-response curves of three treatments (blue, orange, green), panel b the screen's effect size against significance](img/first_figure_build.png)
 
 `--preflight` is the print check. The output reads:
@@ -129,14 +129,14 @@ Build again.
 
 <!-- run -->
 ```bash
-fa build first-figure --preflight
+figrism build first-figure --preflight
 ```
 
 This time it passes without warnings (`0 error(s), 0 warning(s)`). The three colours of panel a are now blue, orange and grey, which colour-blind readers can tell apart. No Python code was touched; one block of the config changed.
 
 ![After the config change: panel a in the Okabe-Ito palette (blue, orange, grey)](img/first_figure_fixed.png)
 
-Other values — text sizes, axis ranges, thresholds, the number of labels — change the same way. Each key's comment gives its unit and which way to adjust it. To see where a value came from, use `fa param explain first-figure plots.dose_response.band_alpha` and the like.
+Other values — text sizes, axis ranges, thresholds, the number of labels — change the same way. Each key's comment gives its unit and which way to adjust it. To see where a value came from, use `figrism param explain first-figure plots.dose_response.band_alpha` and the like.
 
 ## 6. Write the figure's description
 
@@ -149,7 +149,7 @@ The figure spec (`figure_specs/figure_01_first-figure.py`) holds the figure's ti
 
 <!-- run -->
 ```bash
-fa build first-figure --preflight
+figrism build first-figure --preflight
 ```
 
 The title in the figure folder's `README.md` changes, and the check stays at `0 error(s), 0 warning(s)`. Build without `--preflight` and you get a warning that the last check is older than the figure (`preflight results are older than the published figures`): once the figure changes, check it again.
@@ -158,8 +158,8 @@ The title in the figure folder's `README.md` changes, and the check stays at `0 
 
 ## Next
 
-- **With your data**: put bundles of the same shape under `raw_data/<study>/<project>/` and use the same commands. The supported figures and their column rules are in `fa bundle contracts` and [the contracts](../contracts/README.md).
-- **Into the paper**: promote an exploratory project to a paper Figure with `fa promote <project> --figure 1 --slug <slug>`.
+- **With your data**: put bundles of the same shape under `raw_data/<study>/<project>/` and use the same commands. The supported figures and their column rules are in `figrism bundle contracts` and [the contracts](../contracts/README.md).
+- **Into the paper**: promote an exploratory project to a paper Figure with `figrism promote <project> --figure 1 --slug <slug>`.
 - **Image figures**: [the microscopy tutorial](imaging_figure.md)
 - **With an AI agent**: an agent can do the same with MCP tools ([how to connect](../howto/ai_agents.md)). At each step that changes files, it shows the diff first.
 - **Cleaning up**: to remove the practice project, delete the three files it created (`configs/config_first-figure.yaml`, `analysis/first-figure_analysis.py`, `figure_specs/figure_01_first-figure.py`) and `outputs/first-figure/`. In a repository with a VS Code build list, also remove its name from `.vscode/tasks.json`.

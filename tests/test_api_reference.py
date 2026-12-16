@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-import fig_atlas
+import figrism
 
 ROOT = Path(__file__).resolve().parents[1]
 _spec = importlib.util.spec_from_file_location("make_reference", ROOT / "scripts" / "make_reference.py")
@@ -31,18 +31,18 @@ def test_every_listed_name_is_documented(ref, members):
 
 
 def test_public_names_are_listed():
-    missing = [n for n in fig_atlas.__all__ if f"fig_atlas:{n}" not in LISTED]
-    assert not missing, f"in fig_atlas.__all__ but not in the Python reference: {missing}"
+    missing = [n for n in figrism.__all__ if f"figrism:{n}" not in LISTED]
+    assert not missing, f"in figrism.__all__ but not in the Python reference: {missing}"
 
 
 def test_template_imports_are_listed():
     """What a new project's script imports is on the page that explains it."""
-    text = (ROOT / "fig_atlas" / "templates" / "project_analysis.py.tmpl").read_text(encoding="utf-8")
+    text = (ROOT / "figrism" / "templates" / "project_analysis.py.tmpl").read_text(encoding="utf-8")
     used = set()
-    for module, names in re.findall(r"^from (fig_atlas[\w.]*) import ([^#\n]+)", text, re.M):
+    for module, names in re.findall(r"^from (figrism[\w.]*) import ([^#\n]+)", text, re.M):
         for n in (x.strip() for x in names.split(",")):
             obj = getattr(importlib.import_module(module), n)
-            if isinstance(obj, type(fig_atlas)):                 # a module: its functions are listed
+            if isinstance(obj, type(figrism)):                 # a module: its functions are listed
                 assert any(r.startswith(f"{obj.__name__}:") for r in LISTED), f"nothing from {obj.__name__}"
             else:
                 used.add(f"{module}:{n}")

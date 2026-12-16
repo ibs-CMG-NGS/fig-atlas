@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from fig_atlas import FigureSpec, publish
+from figrism import FigureSpec, publish
 from conftest import make_sources
 
 
@@ -69,7 +69,7 @@ def _bundle(root, rel: str, table_exists: bool) -> str:
 
 def test_publish_adds_bundle_statistics_tables_and_upstream(make_config):
     import json
-    from fig_atlas import verify_atlas
+    from figrism import verify_atlas
     config = make_config()
     root = config.project_root
     make_sources(config, "figures/fig1")

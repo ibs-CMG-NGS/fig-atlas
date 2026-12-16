@@ -4,7 +4,7 @@ Replace this with your real analysis. The only contract with the rest of the
 framework is that this script writes:
   {OUTPUT_ROOT}/figures/figure1_example.{png,pdf,svg}
 
-All path resolution goes through fig_atlas.get_config() so that RAW_ROOT
+All path resolution goes through figrism.get_config() so that RAW_ROOT
 and OUTPUT_ROOT can be set via environment variables without editing this file.
 """
 
@@ -13,14 +13,14 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(next(p for p in [Path(__file__).resolve().parent, *Path(__file__).resolve().parents] if (p / ".fig-atlas").is_file())))
+sys.path.insert(0, str(next(p for p in [Path(__file__).resolve().parent, *Path(__file__).resolve().parents] if (p / ".figrism").is_file())))
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from fig_atlas import get_config
+from figrism import get_config
 
 CONFIG = get_config()
 OUT = CONFIG.output_root / "figures"

@@ -24,7 +24,7 @@ project:
 Then build with the checks.
 
 ```bash
-fa build <project> --preflight
+figrism build <project> --preflight
 ```
 
 Values written in the config itself come before the preset (merge order: bundle < preset < config). So a panel whose text sizes are set in the config keeps them when the preset changes, and preflight points out where they do not meet that journal's limits.
@@ -51,7 +51,7 @@ The span stays when the journal changes, so a single-column figure is drawn at N
 | Tag case and size | `preflight.panel_tag_case`, `panel_tag_size_pt` |
 | Fonts the PDF may not use, fonts not installed | `preflight.allowed_fonts` |
 
-To fix them, change the values pointed out in the config. Each key's comment gives its unit and which way to adjust it, and `fa param explain <project> <key>` shows where a value came from.
+To fix them, change the values pointed out in the config. Each key's comment gives its unit and which way to adjust it, and `figrism param explain <project> <key>` shows where a value came from.
 
 ## 5. Good to know
 

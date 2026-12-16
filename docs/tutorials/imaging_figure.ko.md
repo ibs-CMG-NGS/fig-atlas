@@ -2,13 +2,13 @@
 
 > **어느 길인가:** 이미 들여온 프로젝트를 빌드하며 구조를 보는 튜토리얼입니다. 이 프로젝트는 분석 스크립트가 정량하고 패널을 직접 배치하는 형태로, [Case A](case_a_port_script.md)로 옮긴 결과가 이런 모양이 됩니다. 들여오는 세 길은 [가이드 5장](../guide/05-entry-paths.md)에 있습니다.
 
-NGS가 아닌 데이터로 fig-atlas의 전 과정을 따라 합니다. 공개 현미경 이미지 세트 BBBC013에서, U2OS 세포의 FKHR-GFP가 Wortmannin 처리에 따라 세포질에서 핵으로 옮겨 가는 것을 보여 주는 3패널 그림을 만듭니다.
+NGS가 아닌 데이터로 Figrism의 전 과정을 따라 합니다. 공개 현미경 이미지 세트 BBBC013에서, U2OS 세포의 FKHR-GFP가 Wortmannin 처리에 따라 세포질에서 핵으로 옮겨 가는 것을 보여 주는 3패널 그림을 만듭니다.
 
 - **a:** 대표 이미지 두 장(약물 없음, 150 nM)
 - **b:** 웰별 핵/세포질 GFP 비율과 통계 검정
 - **c:** 농도 반응 곡선
 
-완성된 예제가 저장소에 있으므로(프로젝트 `pilot-imaging`), 이 문서는 각 파일이 무슨 일을 하는지 설명하며 직접 빌드해 봅니다. 오믹스 팩은 쓰지 않습니다. 코어(`fig_atlas`)만으로 끝까지 갑니다.
+완성된 예제가 저장소에 있으므로(프로젝트 `pilot-imaging`), 이 문서는 각 파일이 무슨 일을 하는지 설명하며 직접 빌드해 봅니다. 오믹스 팩은 쓰지 않습니다. 코어(`figrism`)만으로 끝까지 갑니다.
 
 준비물: 저장소 루트에서 `pip install -e .`를 한 Python 환경(README의 설치 절 참고). 시간은 데이터 내려받기(31 MB)를 포함해 10분 안팎입니다.
 
@@ -33,7 +33,7 @@ python scripts/fetch_bbbc013.py
 분석 스크립트의 핵심은 짧습니다.
 
 - **a 이미지:** `render_image_panel`에 원본 파일 두 개(GFP, DNA)를 넘기고, config의 크롭·표시 범위·색을 적용합니다. 미리 밝기를 올린 사본을 만들지 않습니다(AGENTS.md §4.7).
-- **b 정량:** DNA 채널에 Otsu 임계값을 적용해 핵을 찾고, 핵 둘레 고리를 세포질로 삼아 웰마다 GFP 비율을 계산합니다. 검정은 `fig_atlas.stats`(Welch)로 하고, 검정표를 `stats.record`로 등록합니다. 막대와 점은 `render_bar_scatter`가 그립니다.
+- **b 정량:** DNA 채널에 Otsu 임계값을 적용해 핵을 찾고, 핵 둘레 고리를 세포질로 삼아 웰마다 GFP 비율을 계산합니다. 검정은 `figrism.stats`(Welch)로 하고, 검정표를 `stats.record`로 등록합니다. 막대와 점은 `render_bar_scatter`가 그립니다.
 - **c 농도 반응:** `render_line_band`가 농도별 평균 ± SEM과 웰별 점을 로그 축에 그립니다.
 - **범례 숫자:** 웰 수, 핵 수, 이미지 크기, 검정 방법 문구를 `claims.record`로 기록합니다.
 - **Source Data:** 패널 b·c가 그린 표를 `source_data.add`로 등록합니다.
@@ -41,12 +41,12 @@ python scripts/fetch_bbbc013.py
 ## 3. 빌드
 
 ```bash
-fa build pilot-imaging --preflight
+figrism build pilot-imaging --preflight
 ```
 
 한 번의 명령으로 분석 → 출판 → 검사가 이어집니다. 결과가 `[ok] pilot-imaging: 0 error(s), 0 warning(s)`와 `PASS: 12/12 checks passed`이면 됩니다. 그림은 이렇게 나옵니다.
 
-<!-- img/: drawn by `fa reference` from this project where the BBBC013 data is present; do not edit by hand -->
+<!-- img/: drawn by `figrism reference` from this project where the BBBC013 data is present; do not edit by hand -->
 ![완성된 그림: a는 약물 없음과 Wortmannin 150 nM의 대표 이미지(GFP 초록, DNA 자홍), b는 웰별 핵/세포질 GFP 비율 막대와 점, c는 농도 반응 곡선](img/imaging_build.png)
 
 약물이 없으면 GFP(초록)가 세포질 전체에 퍼져 있고, Wortmannin을 넣으면 핵으로 모여 핵이 밝은 청록색으로 보입니다. b와 c는 이를 숫자로 보여 줍니다.
@@ -71,8 +71,8 @@ README의 **Images** 절에는 패널 a의 원본 파일, 크롭 좌표, 채널�
 그림이 어디서 왔는지는 이렇게 봅니다.
 
 ```bash
-fa lineage pilot-imaging        # 출력 <- 실행 <- config <- 코드 <- 데이터
-fa verify pilot-imaging         # 출판 후 무엇이 바뀌었는지 (원본 이미지가 바뀌면 FAIL)
+figrism lineage pilot-imaging        # 출력 <- 실행 <- config <- 코드 <- 데이터
+figrism verify pilot-imaging         # 출판 후 무엇이 바뀌었는지 (원본 이미지가 바뀌면 FAIL)
 ```
 
 ## 5. config만 바꿔 그림 조정하기
@@ -87,13 +87,13 @@ fa verify pilot-imaging         # 출판 후 무엇이 바뀌었는지 (원본 �
 
 ![패널 a 비교: 왼쪽은 원래 범위, 오른쪽은 GFP 범위를 0-100으로 좁혀 초록이 더 밝음](img/imaging_display_range.png)
 
-바꾼 뒤 `fa build pilot-imaging --preflight`를 다시 실행합니다. 어떤 값이 어디서 왔는지 궁금하면 `fa param explain pilot-imaging <키>`로 봅니다.
+바꾼 뒤 `figrism build pilot-imaging --preflight`를 다시 실행합니다. 어떤 값이 어디서 왔는지 궁금하면 `figrism param explain pilot-imaging <키>`로 봅니다.
 
 ## 6. 내 데이터로 옮기기
 
 1. **데이터 준비:** 이미지를 [이미지 번들 계약](../contracts/image_bundle_contract.md)에 맞춰 `raw_data/<study>/<project>/<bundle>/`에 둡니다. 채널마다 원본 파일 하나, `metadata.yaml`에 `pixel_size`와 `channels`를 적습니다. `pixel_size`를 알면 `plots.images.scale_bar`로 스케일바가 그려집니다. 이 공개 데이터는 픽셀 크기가 없어 스케일바가 없습니다.
-2. **번들 검사:** `fa bundle check <번들 폴더>`로 계약을 검사합니다.
-3. **프로젝트 만들기:** `fa new project <이름>`으로 프로젝트를 만들고, 이 프로젝트의 분석 스크립트와 설정을 참고해 채웁니다.
-4. **정량 바꾸기:** 핵 분할 같은 정량은 실험에 맞게 분석 스크립트에서 바꿉니다. 그리기는 렌더러가 하므로 그대로 둡니다. 쓸 수 있는 렌더러는 `fa renderers`로 봅니다.
+2. **번들 검사:** `figrism bundle check <번들 폴더>`로 계약을 검사합니다.
+3. **프로젝트 만들기:** `figrism new project <이름>`으로 프로젝트를 만들고, 이 프로젝트의 분석 스크립트와 설정을 참고해 채웁니다.
+4. **정량 바꾸기:** 핵 분할 같은 정량은 실험에 맞게 분석 스크립트에서 바꿉니다. 그리기는 렌더러가 하므로 그대로 둡니다. 쓸 수 있는 렌더러는 `figrism renderers`로 봅니다.
 
 전기생리처럼 분야 전용 데이터 읽기나 레시피가 필요해지면 [새 분야 팩 만들기](../howto/new_domain_pack.md)를 보세요.

@@ -70,10 +70,10 @@ source:
 ## 검사
 
 ```bash
-fa bundle check raw_data/<study>/<project>/<bundle_name>
+figrism bundle check raw_data/<study>/<project>/<bundle_name>
 ```
 
 - **오류:** 이미지 파일이 없음, `metadata.yaml`에 `pixel_size`나 `channels` 키가 없음, `channels`가 가리키는 파일이 `inputs/`에 없음
-- **통과하면:** 그릴 렌더러로 `fig_atlas.renderers:render_image_panel`이 표시됩니다.
+- **통과하면:** 그릴 렌더러로 `figrism.renderers:render_image_panel`이 표시됩니다.
 
-기계 검사 정의는 `fig_atlas/contracts.py`의 `core.image`입니다.
+기계 검사 정의는 `figrism/contracts.py`의 `core.image`입니다.

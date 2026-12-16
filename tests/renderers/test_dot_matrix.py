@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from fig_atlas.renderers import render_dot_matrix  # noqa: E402
+from figrism.renderers import render_dot_matrix  # noqa: E402
 
 DATA = pd.DataFrame({"gene": ["A", "A", "B", "C"], "feature": ["CDS", "CDS", "UTR", "CDS"],
                      "n": [2, 1, 1, 4], "origin": ["x", "y", "y", "x"], "line": ["L1", "L1", "L1", "L2"]})

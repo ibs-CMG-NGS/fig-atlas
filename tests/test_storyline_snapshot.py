@@ -1,4 +1,4 @@
-"""Storyline snapshots and revision diffs (fig_atlas/tools/storyline_snapshot.py,
+"""Storyline snapshots and revision diffs (figrism/tools/storyline_snapshot.py,
 roadmap S.3): what a compile snapshot keeps, and that the diff between two
 snapshots reports exactly the slot moves, data, config and output changes."""
 from __future__ import annotations
@@ -15,7 +15,7 @@ REPO = Path(__file__).resolve().parents[1]
 
 @pytest.fixture(scope="module")
 def sn():
-    spec = importlib.util.spec_from_file_location("storyline_snapshot", REPO / "fig_atlas" / "tools" / "storyline_snapshot.py")
+    spec = importlib.util.spec_from_file_location("storyline_snapshot", REPO / "figrism" / "tools" / "storyline_snapshot.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -26,7 +26,7 @@ def _sha(p: Path) -> str:
 
 
 def _publish(root: Path, project: str, pdf_bytes: bytes, data: Path, size: int) -> Path:
-    """A published figure_01.pdf with its provenance record (as fa build leaves them)."""
+    """A published figure_01.pdf with its provenance record (as figrism build leaves them)."""
     base = root / "outputs" / "lab" / project
     fig = base / "figures" / "figure_01_main" / "figure_01.pdf"
     fig.parent.mkdir(parents=True, exist_ok=True)

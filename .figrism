@@ -1,0 +1,2 @@
+# Marks this folder as a Figrism project repository (configs/, analysis/, figure_specs/, ...).
+# `figrism` finds the repository by this file; `figrism init` writes it in a new one.

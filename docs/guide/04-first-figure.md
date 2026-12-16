@@ -32,7 +32,7 @@ The AI goes through these steps.
 2. **For each bundle it shows what will be added to the config.** `dose_response:` and `screen_hits:` blocks appear under `plots:`, each line with an explaining comment. Check and go ahead.
 3. **It builds and tells you the result.** You hear where the figure is and what the checks found (numbers of errors and warnings). Ask the AI "show me the figure" and it will look at the figure and describe it.
 
-⌨ **Commands:** `fa new project first-figure` → `fa ingest bundle examples/dose_response --project first-figure` (the second bundle the same way) → to draw again later, `fa build first-figure`. Add `--dry-run` to a command that changes files and it only shows what would change.
+⌨ **Commands:** `figrism new project first-figure` → `figrism ingest bundle examples/dose_response --project first-figure` (the second bundle the same way) → to draw again later, `figrism build first-figure`. Add `--dry-run` to a command that changes files and it only shows what would change.
 
 💡 **Tip (if you use VS Code):** this repository has a build list for VS Code: `Ctrl+Shift+B` → **Build Figure Atlas (Select Project)** → choose the project to build it again. New projects are added to the list automatically.
 

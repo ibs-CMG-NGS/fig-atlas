@@ -1,4 +1,4 @@
-"""Repository procedures as commands (roadmap Phase 7): fa new project."""
+"""Repository procedures as commands (roadmap Phase 7): figrism new project."""
 from __future__ import annotations
 
 import json
@@ -11,11 +11,11 @@ from pathlib import Path
 
 import pytest
 
-from fig_atlas.changeset import ChangeConflict, tasks_with
-from fig_atlas.cli import main
-from fig_atlas.param_tools import hardcoded
-from fig_atlas.projects import ProjectError
-from fig_atlas.repo_commands import plan_new_project
+from figrism.changeset import ChangeConflict, tasks_with
+from figrism.cli import main
+from figrism.param_tools import hardcoded
+from figrism.projects import ProjectError
+from figrism.repo_commands import plan_new_project
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ('{\n  "inputs": [\n    {\n      "id": "projectSelector",\n      "type": "pickString",\n'
@@ -25,7 +25,7 @@ TASKS = ('{\n  "inputs": [\n    {\n      "id": "projectSelector",\n      "type":
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
     (tmp_path / "configs").mkdir()
-    (tmp_path / "fig_atlas").mkdir()                       # find_root() looks for these
+    (tmp_path / "figrism").mkdir()                       # find_root() looks for these
     (tmp_path / "scripts").mkdir()
     (tmp_path / "scripts" / "build_atlas.py").write_text("")  # marks a project repository
     (tmp_path / ".vscode").mkdir()
@@ -100,8 +100,8 @@ def _venn_bundle(repo, title="Shared genes"):
 
 
 def test_new_project_plus_ingested_bundle_draws(repo):
-    """fa new project, then fa ingest bundle: the skeleton draws the bundle with no code written."""
-    from fig_atlas.repo_commands import plan_ingest_bundle
+    """figrism new project, then figrism ingest bundle: the skeleton draws the bundle with no code written."""
+    from figrism.repo_commands import plan_ingest_bundle
     import yaml
     plan_new_project(repo, "demo-run").apply()
     assert _run_script(repo, "demo-run").returncode != 0           # no plots yet: a clear error
@@ -109,7 +109,7 @@ def test_new_project_plus_ingested_bundle_draws(repo):
     plan_ingest_bundle(repo, b, "demo-run").apply()
     cfg_text = (repo / "configs/config_demo-run.yaml").read_text()
     block = yaml.safe_load(cfg_text)["plots"]["venn_diagram"]
-    assert block["renderer"] == "fig_atlas.renderers:render_venn"
+    assert block["renderer"] == "figrism.renderers:render_venn"
     assert block["bundle"] == "raw_data/demo/venn_diagram_bundle" and block["filter_name"] == "Shared genes"
     assert block["set_labels"] == ["A", "B"]                         # Python-literal string from metadata, parsed
     assert "bogus_key" not in block and "# bogus_key: 3" in cfg_text  # not a renderer parameter: kept as a comment
@@ -122,11 +122,11 @@ def test_new_project_plus_ingested_bundle_draws(repo):
 
 def test_a_table_bundle_ingests_and_draws_with_no_code(repo):
     """The code-free path for a table (plans/PLAN_TABLE_RENDERING.md, T-04): swap in
-    the CSV, `fa ingest bundle`, and the skeleton draws the table. A table names no
+    the CSV, `figrism ingest bundle`, and the skeleton draws the table. A table names no
     column roles -- `columns` lists the columns it prints, and the per-column
     settings are dicts keyed by column name -- so the whole shape has to survive
     the trip from metadata.yaml into the config."""
-    from fig_atlas.repo_commands import plan_ingest_bundle
+    from figrism.repo_commands import plan_ingest_bundle
     import yaml
     plan_new_project(repo, "demo-table").apply()
     b = repo / "raw_data" / "demo" / "summary_table_bundle"
@@ -140,7 +140,7 @@ def test_a_table_bundle_ingests_and_draws_with_no_code(repo):
     plan_ingest_bundle(repo, b, "demo-table").apply()
     cfg_text = (repo / "configs/config_demo-table.yaml").read_text(encoding="utf-8")   # truncation_mark is a glyph
     block = yaml.safe_load(cfg_text)["plots"]["summary_table"]
-    assert block["renderer"] == "fig_atlas.renderers:render_table"
+    assert block["renderer"] == "figrism.renderers:render_table"
     assert block["columns"] == ["group", "n", "mean_latency_s"]
     assert block["column_format"] == {"mean_latency_s": ".1f"} and block["title"] == "Latency by group"
     res = _run_script(repo, "demo-table")
@@ -149,11 +149,11 @@ def test_a_table_bundle_ingests_and_draws_with_no_code(repo):
 
 
 def test_new_project_plus_bundle_passes_the_full_build(repo, monkeypatch):
-    """Analysis -> publish -> verify, as `fa build` runs it: the skeleton's
+    """Analysis -> publish -> verify, as `figrism build` runs it: the skeleton's
     figure spec must not trip verify (its guide text once held a {placeholder})."""
-    from fig_atlas.projects import build_project, find_project
-    from fig_atlas.repo_commands import plan_ingest_bundle
-    monkeypatch.setenv("PYTHONPATH", str(ROOT))           # the fixture's empty fig_atlas/ must not shadow it
+    from figrism.projects import build_project, find_project
+    from figrism.repo_commands import plan_ingest_bundle
+    monkeypatch.setenv("PYTHONPATH", str(ROOT))           # the fixture's empty figrism/ must not shadow it
     plan_new_project(repo, "demo-full", "lab", "exploratory").apply()
     plan_ingest_bundle(repo, _venn_bundle(repo), "demo-full").apply()
     result = build_project(repo, find_project(repo, "demo-full"), capture=True)
@@ -161,7 +161,7 @@ def test_new_project_plus_bundle_passes_the_full_build(repo, monkeypatch):
 
 
 def test_ingest_refuses_a_bad_bundle_and_a_taken_name(repo):
-    from fig_atlas.repo_commands import plan_ingest_bundle
+    from figrism.repo_commands import plan_ingest_bundle
     plan_new_project(repo, "demo-run").apply()
     b = _venn_bundle(repo)
     (b / "inputs" / "data.csv").write_text("dataset\nA\n")                       # no item column
@@ -179,7 +179,7 @@ def test_image_bundle_ingest_carries_pixel_size_and_channels(repo):
     import numpy as np
     import yaml
     from PIL import Image
-    from fig_atlas.repo_commands import plan_ingest_bundle
+    from figrism.repo_commands import plan_ingest_bundle
     plan_new_project(repo, "demo-img").apply()
     b = repo / "raw_data" / "demo" / "cells_bundle"
     (b / "inputs").mkdir(parents=True)
@@ -210,8 +210,8 @@ def test_a_block_without_bundle_uses_load(repo):
 
 
 def test_bundle_values_take_the_schema_type():
-    from fig_atlas.repo_commands import _value_from_bundle
-    from fig_atlas.schema import Param
+    from figrism.repo_commands import _value_from_bundle
+    from figrism.schema import Param
     assert _value_from_bundle(Param("top_n", int, 10), 30.0) == 30
     assert isinstance(_value_from_bundle(Param("top_n", int, 10), 30.0), int)
     assert _value_from_bundle(Param("size", float, 1.0), 2.5) == 2.5
@@ -220,9 +220,9 @@ def test_bundle_values_take_the_schema_type():
 
 # ------------------------------------------------------------- new renderer --
 def _renderer_package(repo):
-    (repo / "fig_atlas" / "renderers").mkdir(parents=True)
-    shutil.copy(ROOT / "fig_atlas" / "renderers" / "__init__.py", repo / "fig_atlas" / "renderers" / "__init__.py")
-    shutil.copy(ROOT / "fig_atlas" / "contracts.py", repo / "fig_atlas" / "contracts.py")
+    (repo / "figrism" / "renderers").mkdir(parents=True)
+    shutil.copy(ROOT / "figrism" / "renderers" / "__init__.py", repo / "figrism" / "renderers" / "__init__.py")
+    shutil.copy(ROOT / "figrism" / "contracts.py", repo / "figrism" / "contracts.py")
 
 
 def test_new_renderer_skeleton_passes_the_renderer_checks(repo):
@@ -231,20 +231,20 @@ def test_new_renderer_skeleton_passes_the_renderer_checks(repo):
     import importlib.util
     import matplotlib.pyplot as plt
     import pandas as pd
-    from fig_atlas.repo_commands import plan_new_renderer
-    from fig_atlas.schema import CODE_DEFAULT
-    from fig_atlas.schema_tools import by_key, extract_defaults
+    from figrism.repo_commands import plan_new_renderer
+    from figrism.schema import CODE_DEFAULT
+    from figrism.schema_tools import by_key, extract_defaults
     _renderer_package(repo)
     cs = plan_new_renderer(repo, "dose_curve", plot_type="dose_curve", today="2026-10-08")
-    assert {c.path for c in cs.changes} == {"fig_atlas/renderers/dose_curve.py", "tests/renderers/test_dose_curve.py",
-                                            "fig_atlas/renderers/__init__.py", "fig_atlas/contracts.py"}
+    assert {c.path for c in cs.changes} == {"figrism/renderers/dose_curve.py", "tests/renderers/test_dose_curve.py",
+                                            "figrism/renderers/__init__.py", "figrism/contracts.py"}
     cs.apply()
-    src = repo / "fig_atlas" / "renderers" / "dose_curve.py"
-    init = (repo / "fig_atlas" / "renderers" / "__init__.py").read_text()
+    src = repo / "figrism" / "renderers" / "dose_curve.py"
+    init = (repo / "figrism" / "renderers" / "__init__.py").read_text()
     assert "from .dose_curve import render_dose_curve\nfrom .dose_response import" in init
     assert '    "render_dose_curve",\n    "render_dose_response",' in init
-    assert '"dose_curve": "fig_atlas.renderers:render_dose_curve",\n}' in (repo / "fig_atlas" / "contracts.py").read_text()
-    for f in (src, repo / "tests" / "renderers" / "test_dose_curve.py", repo / "fig_atlas" / "contracts.py"):
+    assert '"dose_curve": "figrism.renderers:render_dose_curve",\n}' in (repo / "figrism" / "contracts.py").read_text()
+    for f in (src, repo / "tests" / "renderers" / "test_dose_curve.py", repo / "figrism" / "contracts.py"):
         py_compile.compile(str(f), doraise=True)
 
     spec = importlib.util.spec_from_file_location("dose_curve_skeleton", src)
@@ -269,7 +269,7 @@ def test_new_renderer_skeleton_passes_the_renderer_checks(repo):
 
 
 def test_new_renderer_refuses_taken_and_bad_names(repo):
-    from fig_atlas.repo_commands import plan_new_renderer
+    from figrism.repo_commands import plan_new_renderer
     _renderer_package(repo)
     with pytest.raises(ChangeConflict, match="already exists"):
         plan_new_renderer(repo, "volcano")                         # a pack renderer and a recipe
@@ -283,12 +283,12 @@ def test_new_renderer_refuses_taken_and_bad_names(repo):
 
 
 def test_new_renderer_in_a_project_repository(tmp_path, monkeypatch):
-    """Outside the fig-atlas source, the renderer goes in the repository's own
-    renderers/ folder, which fig-atlas then finds without installing anything."""
-    from fig_atlas import plugins
-    from fig_atlas.contracts import ingest_map
-    from fig_atlas.repo_commands import plan_new_renderer
-    (tmp_path / ".fig-atlas").write_text("# marker", encoding="utf-8")
+    """Outside the Figrism source, the renderer goes in the repository's own
+    renderers/ folder, which Figrism then finds without installing anything."""
+    from figrism import plugins
+    from figrism.contracts import ingest_map
+    from figrism.repo_commands import plan_new_renderer
+    (tmp_path / ".figrism").write_text("# marker", encoding="utf-8")
     cs = plan_new_renderer(tmp_path, "dot_strip", plot_type="dot_strip", today="2026-10-13")
     assert {c.path for c in cs.changes} == {"renderers/dot_strip.py", "renderers/__init__.py",
                                             "tests/renderers/test_dot_strip.py"}
@@ -313,15 +313,15 @@ def test_new_renderer_from_an_existing_one(tmp_path):
     import importlib.util
     import matplotlib.pyplot as plt
     import pandas as pd
-    from fig_atlas.repo_commands import plan_new_renderer
-    (tmp_path / ".fig-atlas").write_text("# marker", encoding="utf-8")
+    from figrism.repo_commands import plan_new_renderer
+    (tmp_path / ".figrism").write_text("# marker", encoding="utf-8")
     cs = plan_new_renderer(tmp_path, "my_violin", start_from="violin", today="2026-10-13")
     beyond = [n for n in cs.notes if "outside the renderer contract" in n]   # decision 0009
-    assert len(beyond) == 1 and "fig_atlas.renderers._basic." in beyond[0]
+    assert len(beyond) == 1 and "figrism.renderers._basic." in beyond[0]
     cs.apply()
     src = (tmp_path / "renderers" / "my_violin.py").read_text(encoding="utf-8")
     assert src.startswith('"""my_violin: started from render_violin')
-    assert "from fig_atlas.renderers._basic import" in src and "from .." not in src
+    assert "from figrism.renderers._basic import" in src and "from .." not in src
     body = src.split('"""', 2)[2]                    # the code, after the docstring that names the original
     assert 'Schema("my_violin"' in body and "def render_my_violin(" in body and "render_violin(" not in body
     spec = importlib.util.spec_from_file_location("my_violin_copy", tmp_path / "renderers" / "my_violin.py")
@@ -339,7 +339,7 @@ def _exploratory(repo, name="lab-trial"):
 
 
 def test_promote_moves_renames_and_updates(repo):
-    from fig_atlas.repo_commands import plan_promote
+    from figrism.repo_commands import plan_promote
     old = _exploratory(repo)
     (repo / "configs" / "lab" / "exploratory" / "config_lab-other.yaml").write_text(
         f"project:\n  name: lab-other\n# reads outputs of {old}\n")
@@ -363,7 +363,7 @@ def test_promote_moves_renames_and_updates(repo):
 
 
 def test_retire_moves_to_archive(repo):
-    from fig_atlas.repo_commands import plan_retire
+    from figrism.repo_commands import plan_retire
     name = _exploratory(repo)
     plan_retire(repo, name).apply()
     import yaml
@@ -391,7 +391,7 @@ def _fallback_and_baselines(repo, name, ns):
 def test_promote_moves_the_config_fallback_folder_and_the_baselines(repo):
     """The script's CONFIG_PATH fallback names the config's new folder, not only its new file name, and
     the two quality baselines follow the renamed project and its moved files (CRLF kept)."""
-    from fig_atlas.repo_commands import plan_promote
+    from figrism.repo_commands import plan_promote
     old = _exploratory(repo)
     _fallback_and_baselines(repo, old, "lab/exploratory")
     plan_promote(repo, old, 4, "atlas").apply()
@@ -406,7 +406,7 @@ def test_promote_moves_the_config_fallback_folder_and_the_baselines(repo):
 
 
 def test_retire_moves_the_config_fallback_folder_and_the_file_baseline(repo):
-    from fig_atlas.repo_commands import plan_retire
+    from figrism.repo_commands import plan_retire
     name = _exploratory(repo)
     _fallback_and_baselines(repo, name, "lab/exploratory")
     plan_retire(repo, name).apply()
@@ -417,7 +417,7 @@ def test_retire_moves_the_config_fallback_folder_and_the_file_baseline(repo):
 
 
 def test_promote_refuses_non_exploratory_and_sandbox(repo):
-    from fig_atlas.repo_commands import plan_promote, plan_retire
+    from figrism.repo_commands import plan_promote, plan_retire
     plan_new_project(repo, "sandbox-y").apply()
     with pytest.raises(ProjectError, match="sandbox"):
         plan_retire(repo, "sandbox-y")
@@ -430,7 +430,7 @@ def test_promote_refuses_non_exploratory_and_sandbox(repo):
 def test_promote_renumbers_a_paper_figure(repo):
     """A figure merged or dropped moves the ones after it: a paper project is
     renamed to its new number and stays in <domain>/paper/."""
-    from fig_atlas.repo_commands import plan_promote
+    from figrism.repo_commands import plan_promote
     old = _exploratory(repo)
     plan_promote(repo, old, 4, "atlas").apply()
     plan_promote(repo, "lab-paper-main-fig4-atlas", 3, "atlas").apply()
@@ -446,7 +446,7 @@ def test_promote_renumbers_a_paper_figure(repo):
 
 
 def test_references_match_whole_names_only(tmp_path):
-    from fig_atlas.repo_commands import _references
+    from figrism.repo_commands import _references
     (tmp_path / "configs").mkdir()
     (tmp_path / "configs" / "a.yaml").write_text("name: lab-dose-qc\n", encoding="utf-8")
     (tmp_path / "configs" / "b.yaml").write_text("uses: lab-dose\n", encoding="utf-8")

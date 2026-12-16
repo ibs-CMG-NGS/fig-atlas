@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.preflight import capture_font_issues, check_pdf, check_png, preflight  # noqa: E402
+from figrism.preflight import capture_font_issues, check_pdf, check_png, preflight  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
@@ -110,8 +110,8 @@ def test_vector_only_figure_ignores_save_dpi():
 
 
 # ---------------------------------------------------------------- print size --
-from fig_atlas.page import PageSpec  # noqa: E402
-from fig_atlas.preflight import check_print_size  # noqa: E402
+from figrism.page import PageSpec  # noqa: E402
+from figrism.preflight import check_print_size  # noqa: E402
 
 A4 = PageSpec("a4_test", 184.6, 271.6)
 

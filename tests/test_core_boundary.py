@@ -1,10 +1,10 @@
 """Domain-neutral core boundary (docs/ROADMAP_ECOSYSTEM_STRATEGY.md §11, steps 6a.0-6a.1).
 
-fig_atlas is meant to manage figures for any kind of project, not only NGS.
-The omics helpers live in their own domain pack, ``fig_atlas_omics``, which
-may use the core; the core (``fig_atlas``, renderers included) must never
+figrism is meant to manage figures for any kind of project, not only NGS.
+The omics helpers live in their own domain pack, ``figrism_omics``, which
+may use the core; the core (``figrism``, renderers included) must never
 import the pack. The only exceptions are the deprecation aliases left at the
-old paths (``fig_atlas/<module>.py`` for each moved module), which must stay
+old paths (``figrism/<module>.py`` for each moved module), which must stay
 bare aliases. No package code may hardcode one study's paths (configs/<domain>/...).
 """
 
@@ -15,13 +15,13 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "fig_atlas"
-PACK = ROOT / "fig_atlas_omics"
+PKG = ROOT / "figrism"
+PACK = ROOT / "figrism_omics"
 
 MOVED = {"da_ingest", "go_term_clustering"}   # the study-specific ones went to the study's own repository
 
-# Omics renderers moved to fig_atlas_omics/renderers (6a.1b); the core keeps
-# name/path aliases for them in fig_atlas/renderers/__init__.py.
+# Omics renderers moved to figrism_omics/renderers (6a.1b); the core keeps
+# name/path aliases for them in figrism/renderers/__init__.py.
 MOVED_RENDERERS = {
     "binary_motif_heatmap", "cis_linkage", "clustered_go_heatmap", "count_summary",
     "cross_condition_dotplot", "cross_condition_heatmap", "go_bar", "go_cluster_dot", "go_dot",
@@ -73,8 +73,8 @@ def test_moved_modules_live_in_the_pack():
 
 def test_renderer_aliases_match_the_pack():
     """The core's alias lists name exactly what the pack provides."""
-    import fig_atlas.renderers as core
-    import fig_atlas_omics.renderers as pack
+    import figrism.renderers as core
+    import figrism_omics.renderers as pack
     assert core._MOVED_MODULES == MOVED_RENDERERS
     # Every name moved out of the core is aliased; names born in the pack
     # (a renderer module the core never had) need no alias.
@@ -86,16 +86,16 @@ def test_renderer_aliases_match_the_pack():
 def test_core_never_imports_the_pack():
     violations = [
         str(p.relative_to(ROOT)) for p in sorted(PKG.rglob("*.py"))
-        if p not in _aliases() and "fig_atlas_omics" in _imports(p)
+        if p not in _aliases() and "figrism_omics" in _imports(p)
     ]
-    assert not violations, "core modules importing fig_atlas_omics:\n" + "\n".join(violations)
+    assert not violations, "core modules importing figrism_omics:\n" + "\n".join(violations)
 
 
 def test_old_paths_are_bare_aliases():
     """Each alias only re-points the old module name at the pack, with a warning."""
     for p in sorted(_aliases()):
         text = p.read_text(encoding="utf-8")
-        assert f"from fig_atlas_omics import {p.stem} as _moved" in text, p
+        assert f"from figrism_omics import {p.stem} as _moved" in text, p
         assert "DeprecationWarning" in text and "sys.modules[__name__] = _moved" in text, p
         defs = [n for n in ast.parse(text).body if isinstance(n, (ast.FunctionDef, ast.ClassDef))]
         assert not defs, f"{p.name}: an alias must not define code"
@@ -103,15 +103,15 @@ def test_old_paths_are_bare_aliases():
 
 def test_repository_code_uses_the_new_paths():
     """Analysis scripts, scripts and specs import from the pack, not through the aliases."""
-    old = re.compile(r"\bfig_atlas\.(" + "|".join(sorted(MOVED)) + r")\b|from fig_atlas import [^\n]*prep_da_"
-                     r"|\bfig_atlas\.renderers\.(" + "|".join(sorted(MOVED_RENDERERS)) + r")\b")
+    old = re.compile(r"\bfigrism\.(" + "|".join(sorted(MOVED)) + r")\b|from figrism import [^\n]*prep_da_"
+                     r"|\bfigrism\.renderers\.(" + "|".join(sorted(MOVED_RENDERERS)) + r")\b")
     hits = [
         f"{p.relative_to(ROOT)}"
         for d in ("analysis", "scripts", "figure_specs")
         for p in sorted((ROOT / d).rglob("*.py"))
         if "__pycache__" not in p.parts and old.search(p.read_text(encoding="utf-8"))
     ]
-    assert not hits, "old import paths (use fig_atlas_omics):\n" + "\n".join(hits)
+    assert not hits, "old import paths (use figrism_omics):\n" + "\n".join(hits)
 
 
 def test_old_renderer_paths_still_work_and_warn():
@@ -120,31 +120,31 @@ def test_old_renderer_paths_still_work_and_warn():
 
     import pytest
 
-    import fig_atlas_omics.renderers as pack
-    with pytest.warns(DeprecationWarning, match="fig_atlas_omics.renderers"):
-        from fig_atlas.renderers import render_volcano
+    import figrism_omics.renderers as pack
+    with pytest.warns(DeprecationWarning, match="figrism_omics.renderers"):
+        from figrism.renderers import render_volcano
     # the pack's exported name (a build may have wrapped it to track config reads)
     assert render_volcano is pack.render_volcano
-    sys.modules.pop("fig_atlas.renderers.ma_plot", None)
-    with pytest.warns(DeprecationWarning, match="fig_atlas_omics.renderers.ma_plot"):
-        old = importlib.import_module("fig_atlas.renderers.ma_plot")
-    assert old is importlib.import_module("fig_atlas_omics.renderers.ma_plot")
+    sys.modules.pop("figrism.renderers.ma_plot", None)
+    with pytest.warns(DeprecationWarning, match="figrism_omics.renderers.ma_plot"):
+        old = importlib.import_module("figrism.renderers.ma_plot")
+    assert old is importlib.import_module("figrism_omics.renderers.ma_plot")
 
 
 def test_repository_code_imports_moved_renderers_from_the_pack():
-    """No `from fig_atlas.renderers import render_volcano` (a moved name) in repo code."""
-    import fig_atlas.renderers as core
+    """No `from figrism.renderers import render_volcano` (a moved name) in repo code."""
+    import figrism.renderers as core
     hits = []
     for d in ("analysis", "scripts", "figure_specs", "tests"):
         for p in sorted((ROOT / d).rglob("*.py")):
             if "__pycache__" in p.parts or p == Path(__file__).resolve():   # this file tests the aliases
                 continue
             for node in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
-                if isinstance(node, ast.ImportFrom) and node.module == "fig_atlas.renderers":
+                if isinstance(node, ast.ImportFrom) and node.module == "figrism.renderers":
                     moved = [a.name for a in node.names if a.name in core._MOVED_NAMES | core._MOVED_MODULES]
                     if moved:
                         hits.append(f"{p.relative_to(ROOT)}:{node.lineno} {moved}")
-    assert not hits, "import these from fig_atlas_omics.renderers:\n" + "\n".join(hits)
+    assert not hits, "import these from figrism_omics.renderers:\n" + "\n".join(hits)
 
 
 def test_no_study_specific_paths_in_package_code():
@@ -155,4 +155,4 @@ def test_no_study_specific_paths_in_package_code():
         for s in _code_strings(p)
         if STUDY_PATH.search(s)
     ]
-    assert not hits, "hardcoded study paths (use fig_atlas.config.find_config_file):\n" + "\n".join(hits)
+    assert not hits, "hardcoded study paths (use figrism.config.find_config_file):\n" + "\n".join(hits)

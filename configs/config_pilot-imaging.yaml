@@ -7,7 +7,7 @@ project:
   analysis_script: "analysis/pilot-imaging_analysis.py"
 
 # Roadmap 6a.4 non-NGS pilot: an imaging figure built with the domain-neutral
-# core only (no fig_atlas_omics). Data: BBBC013v1, public (CC BY 3.0, Ilya Ravkin,
+# core only (no figrism_omics). Data: BBBC013v1, public (CC BY 3.0, Ilya Ravkin,
 # Broad Bioimage Benchmark Collection); fetch with `python scripts/fetch_bbbc013.py`.
 data:                                 # Source of the images, quoted in the figure legend (live claims)
   license: "CC BY 3.0"                # Licence of BBBC013v1 (Creative Commons Attribution 3.0 Unported)
@@ -66,7 +66,7 @@ plots:
 
   # [Panel b] Nuclear / cytoplasmic GFP per well, controls vs 150 nM Wortmannin.
   ratio_bars:
-    stat_test: "welch"                # Test of treated vs no-drug wells (fig_atlas.stats): welch, student or mannwhitney
+    stat_test: "welch"                # Test of treated vs no-drug wells (figrism.stats): welch, student or mannwhitney
     star_thresholds: [[0.001, "***"], [0.01, "**"], [0.05, "*"]]   # [P threshold, symbol], ascending
     colors: ["#9ca3af", "#16a34a"]    # Bar colour: no drug, Wortmannin
     bar_width: 0.7                    # Total bar width per category (x units)

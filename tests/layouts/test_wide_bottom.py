@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from fig_atlas import layouts
+from figrism import layouts
 
 
 def test_cells_and_tag_groups(fig):

@@ -11,7 +11,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.renderers import render_column_scatter  # noqa: E402
+from figrism.renderers import render_column_scatter  # noqa: E402
 
 RNG = np.random.default_rng(3)
 DATA = pd.DataFrame({"group": ["ctrl"] * 12 + ["A"] * 12 + ["B"] * 12,
