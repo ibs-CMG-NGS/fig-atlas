@@ -1,7 +1,7 @@
 name: Documentation site
 
 # Builds the MkDocs site (strict: a broken link fails) and publishes it to GitHub Pages
-# at https://ibs-cmg-ngs.github.io/fig-atlas/ on every push to main.
+# at https://ibs-cmg-ngs.github.io/figrism/ on every push to main.
 on:
   push:
     branches: [main]

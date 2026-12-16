@@ -1,6 +1,6 @@
 """The tutorials work as written: their commands and config edits run in a
 fresh copy of the repository (roadmap 8.2, "documents are tests"). How steps
-are marked and run: fig_atlas.tools.tutorial.
+are marked and run: figrism.tools.tutorial.
 """
 from __future__ import annotations
 
@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from fig_atlas.tools.tutorial import new_project_repo as _copy_repo
-from fig_atlas.tools.tutorial import run as _run_tutorial
-from fig_atlas.tools.tutorial import steps
+from figrism.tools.tutorial import new_project_repo as _copy_repo
+from figrism.tools.tutorial import run as _run_tutorial
+from figrism.tools.tutorial import steps
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -118,8 +118,8 @@ def test_case_a_tutorial(tmp_path, monkeypatch):
     import matplotlib.pyplot as plt
     import pandas as pd
 
-    import fig_atlas
-    from fig_atlas import ProjectConfig
+    import figrism
+    from figrism import ProjectConfig
 
     _copy_repo(tmp_path)
     out = "\n".join(_run_tutorial(ROOT / "docs" / "tutorials" / "case_a_port_script.md", tmp_path))
@@ -140,7 +140,7 @@ def test_case_a_tutorial(tmp_path, monkeypatch):
     block = dict(ProjectConfig(tmp_path / "configs" / "config_qpcr-antioxidant.yaml").settings["plots"]["qpcr"])
     block.pop("renderer"), block.pop("bundle")
     fig, ax = plt.subplots()
-    fig_atlas.render("bar_scatter", ax, pd.read_csv(bundle / "inputs" / "data.csv"), block)
+    figrism.render("bar_scatter", ax, pd.read_csv(bundle / "inputs" / "data.csv"), block)
     after = _content(ax)
     plt.close(fig)
     assert after == before
@@ -158,8 +158,8 @@ def test_case_c_tutorial(tmp_path):
     from matplotlib.collections import PathCollection
     from matplotlib.colors import to_hex
 
-    import fig_atlas
-    from fig_atlas import ProjectConfig
+    import figrism
+    from figrism import ProjectConfig
 
     _copy_repo(tmp_path)
     out = "\n".join(_run_tutorial(ROOT / "docs" / "tutorials" / "case_c_from_sketch.md", tmp_path))
@@ -175,7 +175,7 @@ def test_case_c_tutorial(tmp_path):
     block.pop("renderer"), block.pop("bundle")
     data = pd.read_csv(bundle / "inputs" / "data.csv")
     fig, ax = plt.subplots()
-    fig_atlas.render("effect_dots", ax, data, block)
+    figrism.render("effect_dots", ax, data, block)
     rows = [t.get_text() for t in ax.get_yticklabels()]
     assert rows == list(data.sort_values("log2fc", ascending=False)["gene"])
     colour = {}

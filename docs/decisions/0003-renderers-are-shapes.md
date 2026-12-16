@@ -5,19 +5,19 @@
 
 ## Context
 
-fig-atlas started with an NGS paper, but it must also manage figures in other fields (imaging, electrophysiology, clinical). The first idea was to split renderers into "generic / NGS". But bars, lines, scatter plots and heatmaps are the same shape in every field; what changes from field to field are column names, vocabulary, defaults and how data are read. Leaving this split to users would duplicate the same shape in every field.
+Figrism started with an NGS paper, but it must also manage figures in other fields (imaging, electrophysiology, clinical). The first idea was to split renderers into "generic / NGS". But bars, lines, scatter plots and heatmaps are the same shape in every field; what changes from field to field are column names, vocabulary, defaults and how data are read. Leaving this split to users would duplicate the same shape in every field.
 
 ## Decision
 
-- **A renderer is a shape.** Bars, lines, scatter plots, heatmaps and dot matrices go in the core (`fig_atlas/renderers/`) even if the first data they drew were omics.
-- **A domain pack** (e.g. `fig_atlas_omics`) holds only what is specific to its field:
+- **A renderer is a shape.** Bars, lines, scatter plots, heatmaps and dot matrices go in the core (`figrism/renderers/`) even if the first data they drew were omics.
+- **A domain pack** (e.g. `figrism_omics`) holds only what is specific to its field:
   - data readers and ingest adapters
   - bundle contracts
   - recipes: a core shape + the field's column roles, vocabulary and defaults
   - analysis helpers
 - Only shapes that mean nothing outside their field (a sequence logo, genome tracks) are pack renderers.
 - The core never imports a pack. A pack registers its renderers, recipes, contracts, ingest mappings and CLI commands through entry points.
-- Scripts draw with `fig_atlas.render("<name>", ...)`. They need not know which package a renderer is in, so moving a renderer does not break them.
+- Scripts draw with `figrism.render("<name>", ...)`. They need not know which package a renderer is in, so moving a renderer does not break them.
 
 ## Consequences
 

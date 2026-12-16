@@ -1,11 +1,11 @@
-"""Comment-preserving YAML edits (fig_atlas.yamledit, roadmap 2.0)."""
+"""Comment-preserving YAML edits (figrism.yamledit, roadmap 2.0)."""
 from __future__ import annotations
 
 from pathlib import Path
 
 import pytest
 
-from fig_atlas import yamledit
+from figrism import yamledit
 
 REPO = Path(__file__).resolve().parents[1]
 

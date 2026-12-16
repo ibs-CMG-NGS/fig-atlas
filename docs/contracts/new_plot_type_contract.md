@@ -1,6 +1,6 @@
 # Contract 0: requesting a new plot type — the general bundle specification
 
-**Purpose**: defines the **general structure and required parts** of the bundle an upstream pipeline submits when it first asks for a kind of visualisation that does not yet exist in fig-atlas.
+**Purpose**: defines the **general structure and required parts** of the bundle an upstream pipeline submits when it first asks for a kind of visualisation that does not yet exist in Figrism.
 
 Figures covered by the three existing contracts (`de_go`, `integrated`, `cross_condition`) follow those contracts. This document applies to **a new plot type covered by none of them**.
 
@@ -29,7 +29,7 @@ One panel = one bundle.
 | Rule | Description |
 |---|---|
 | **Column names match, case included** | pandas matches columns by name, so names are exactly as written in the contract or metadata.yaml |
-| **Original values kept** | No log transforms, no rounding, no rounding for display — shortened names are handled in the fig-atlas config |
+| **Original values kept** | No log transforms, no rounding, no rounding for display — shortened names are handled in the Figrism config |
 | **All rows included** | As a rule, include the full results with no statistical filter (padj < 0.05 or the like) — thresholds are the config's job |
 | **Absent = no row** | If a combination is not significant or has no result, do not make a NaN row; just leave the row out |
 | **Column order does not matter** | The order is free, but names must match exactly |
@@ -46,7 +46,7 @@ plot_type: <renderer_slug>                # e.g. peak_feature_enrichment
 data_source: <upstream_tool_and_version>  # e.g. "cmg-seqviewer 3.2 / masigpro 1.4"
 
 # A snapshot of the visualisation parameters used when this data was first drawn.
-# On the fig-atlas side configs/config_<project>.yaml becomes the final source,
+# On the Figrism side configs/config_<project>.yaml becomes the final source,
 # so these values only need to be "values that came out well when drawn once".
 # Describe exactly which fields exist (the schema) — the values are adjusted later.
 plot_params:
@@ -64,13 +64,13 @@ panel_position:
   row: 3          # 0-indexed, row 0 = summary row
 ```
 
-**When a new renderer is needed**: write a new name in `plot_type` and submit `example/plot.png` and `example/script.R` with it; fig-atlas then synthesises the renderer (the Case C procedure of `SKILL.md`). The existing renderers are listed in `docs/reference/renderer_inventory.md` (generic ones in `fig_atlas/renderers/`, omics ones in `fig_atlas_omics/renderers/`). A newly synthesised renderer comes with its parameter schema (`SCHEMA`, enforced by the tests), and from then on `fa param scaffold <renderer>` shows every adjustable parameter with its explanation.
+**When a new renderer is needed**: write a new name in `plot_type` and submit `example/plot.png` and `example/script.R` with it; Figrism then synthesises the renderer (the Case C procedure of `SKILL.md`). The existing renderers are listed in `docs/reference/renderer_inventory.md` (generic ones in `figrism/renderers/`, omics ones in `figrism_omics/renderers/`). A newly synthesised renderer comes with its parameter schema (`SCHEMA`, enforced by the tests), and from then on `fa param scaffold <renderer>` shows every adjustable parameter with its explanation.
 
 ---
 
 ## 3. `example/plot.png` — why it is recommended
 
-When fig-atlas first takes in a bundle outside the three existing contracts, it runs a loop of **synthesising a renderer → rendering → visually comparing with the submitted figure**. With only a column specification and no example image, this loop cannot run, and checking the layout takes extra rounds. Please include one whenever possible.
+When Figrism first takes in a bundle outside the three existing contracts, it runs a loop of **synthesising a renderer → rendering → visually comparing with the submitted figure**. With only a column specification and no example image, this loop cannot run, and checking the layout takes extra rounds. Please include one whenever possible.
 
 ---
 
@@ -106,7 +106,7 @@ bundles:
   # ...
 ```
 
-With this file, the config fig-atlas generates automatically is more accurate.
+With this file, the config Figrism generates automatically is more accurate.
 
 ---
 
@@ -124,4 +124,4 @@ With this file, the config fig-atlas generates automatically is more accurate.
 
 ---
 
-*This contract does not itself specify a new bundle type. The concrete column specification of each bundle is documented in a separate contract (or a revision of an existing one) after fig-atlas first takes that bundle in.*
+*This contract does not itself specify a new bundle type. The concrete column specification of each bundle is documented in a separate contract (or a revision of an existing one) after Figrism first takes that bundle in.*

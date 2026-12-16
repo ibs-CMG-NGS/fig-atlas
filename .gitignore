@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 venv/
 # In-repo virtual environment used as the pinned build interpreter
-# (the fig_atlas/ package, with an underscore, is source and stays tracked)
+# (named after the package's old name; figrism/ is the package, source, and stays tracked)
 /fig-atlas/
 # Candidate env for dependency upgrades (built and compared side by side), and
 # the previous env kept as a rollback after an upgrade

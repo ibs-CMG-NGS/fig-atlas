@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from fig_atlas.cli import build_parser
-from fig_atlas.mcp_server import SPECS, Server, argv_for, serve, tool_definitions
+from figrism.cli import build_parser
+from figrism.mcp_server import SPECS, Server, argv_for, serve, tool_definitions
 
 ROOT = Path(__file__).resolve().parents[1]
 TASKS = ('{\n  "inputs": [\n    {\n      "id": "projectSelector",\n      "type": "pickString",\n'
@@ -76,7 +76,7 @@ def test_protocol_messages():
 def test_session_dry_run_then_apply(tmp_path):
     """A client over stdio: new project as a dry run (a diff, nothing written),
     then applied; the tool result is the command's JSON."""
-    for d in ("configs", "fig_atlas", "scripts", ".vscode"):
+    for d in ("configs", "figrism", "scripts", ".vscode"):
         (tmp_path / d).mkdir()
     (tmp_path / "scripts" / "build_atlas.py").write_text("")
     (tmp_path / ".vscode" / "tasks.json").write_text(TASKS, encoding="utf-8")
@@ -89,7 +89,7 @@ def test_session_dry_run_then_apply(tmp_path):
             call(3, "fa_new_project", {"name": "demo-mcp", "apply": True}),
             call(4, "fa_list", {})]
     env = dict(os.environ, PYTHONIOENCODING="utf-8", PYTHONPATH=str(ROOT))
-    res = subprocess.run([sys.executable, "-m", "fig_atlas", "--root", str(tmp_path), "mcp"],
+    res = subprocess.run([sys.executable, "-m", "figrism", "--root", str(tmp_path), "mcp"],
                          input="\n".join(json.dumps(m) for m in msgs) + "\n", capture_output=True, text=True,
                          encoding="utf-8", cwd=tmp_path, env=env, timeout=300)
     assert res.returncode == 0, res.stderr

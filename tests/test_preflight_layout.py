@@ -8,8 +8,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.preflight import MM_PER_INCH, preflight  # noqa: E402
-from fig_atlas.renderers import place_panel_tags  # noqa: E402
+from figrism.preflight import MM_PER_INCH, preflight  # noqa: E402
+from figrism.renderers import place_panel_tags  # noqa: E402
 
 
 @pytest.fixture(autouse=True)
@@ -113,7 +113,7 @@ def test_profile_is_returned():
 
 def test_crowded_texts_and_uneven_titles_are_reported_as_info():
     import matplotlib.pyplot as plt
-    from fig_atlas.preflight import preflight
+    from figrism.preflight import preflight
     fig = plt.figure(figsize=(4.0, 2.0))
     a = fig.add_axes([0.1, 0.2, 0.35, 0.55])
     b = fig.add_axes([0.6, 0.2, 0.35, 0.45])            # lower top edge: its title sits lower
@@ -165,7 +165,7 @@ def test_label_on_the_frame_is_reported():
 
 def test_title_starts_at_the_tick_labels():
     import matplotlib.pyplot as plt
-    from fig_atlas.renderers import align_title_to_labels
+    from figrism.renderers import align_title_to_labels
     fig, ax = plt.subplots(figsize=(3, 2))
     ax.barh([0, 1], [3, 5])
     ax.set_yticks([0, 1], ["a long category name", "short"])
@@ -182,7 +182,7 @@ def test_panel_reaching_into_its_neighbour_is_reported():
     """A title moved left over the neighbour's whitespace: no text lies on the
     neighbour's plot area, yet the two panels' regions interleave."""
     import matplotlib.pyplot as plt
-    from fig_atlas.preflight import preflight
+    from figrism.preflight import preflight
     fig = plt.figure(figsize=(6.0, 2.5))
     a = fig.add_axes([0.08, 0.15, 0.4, 0.6])
     b = fig.add_axes([0.62, 0.15, 0.3, 0.6])
@@ -202,7 +202,7 @@ def test_panel_reaching_into_its_neighbour_is_reported():
 
 def test_journal_text_cap_and_column_widths():
     import matplotlib.pyplot as plt
-    from fig_atlas.preflight import preflight
+    from figrism.preflight import preflight
     fig = plt.figure(figsize=(150 / 25.4, 60 / 25.4))
     ax = fig.add_axes([0.15, 0.2, 0.7, 0.6])
     ax.set_title("Eight-point title", fontsize=8)

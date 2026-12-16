@@ -1,4 +1,4 @@
-# Layout example: matrix -- a wall of small panels (fig_atlas/layouts/matrix.py).
+# Layout example: matrix -- a wall of small panels (figrism/layouts/matrix.py).
 # Copy the figures: keys into your project config; panels: and rc: only serve this example.
 figures:
   width_mm: 180               # Figure width in mm (two journal columns)
@@ -25,7 +25,7 @@ panels:                     # letter -> example bundle in examples/gallery/ (sta
   h: {bundle: layouts/matrix/bundle, where: {gene: Fos}, params: {labels_title: Fos}}
   i: {bundle: layouts/matrix/bundle, where: {gene: Jun}, params: {labels_title: Jun}}
   j: {bundle: layouts/matrix/bundle, where: {gene: Ddit3}, params: {labels_title: Ddit3}}
-rc:                         # print typography in pt (the fig-atlas print preset), set once before drawing
+rc:                         # print typography in pt (the Figrism print preset), set once before drawing
   font.size: 7
   axes.titlesize: 8
   axes.labelsize: 7

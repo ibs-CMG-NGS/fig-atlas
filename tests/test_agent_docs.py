@@ -13,11 +13,11 @@ from pathlib import Path
 
 import pytest
 
-from fig_atlas.cli import build_parser
+from figrism.cli import build_parser
 
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = [ROOT / "AGENTS.md", *sorted((ROOT / ".agents" / "skills").glob("*/SKILL.md"))]
-TOP = ("configs", "analysis", "figure_specs", "fig_atlas", "fig_atlas_omics", "scripts", "docs", "styles", "tests",
+TOP = ("configs", "analysis", "figure_specs", "figrism", "figrism_omics", "scripts", "docs", "styles", "tests",
        ".agents", ".vscode", ".gemini")
 PATH = re.compile(r"`((?:%s)/[^`\s]*)`" % "|".join(re.escape(t) for t in TOP))
 FA = re.compile(r"`fa ([a-z][a-z-]*)(?: ([a-z][a-z-]*))?")

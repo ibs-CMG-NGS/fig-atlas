@@ -1,4 +1,4 @@
-# Layout example: compose -- a layout inside a cell of another (fig_atlas/layouts/_core.py, "Composition").
+# Layout example: compose -- a layout inside a cell of another (figrism/layouts/_core.py, "Composition").
 # A stack of three rows whose middle row is split into three panels: the figure reads a, b | c | d, e.
 # Copy the figures: keys into your project config; panels: and rc: only serve this example.
 figures:
@@ -23,7 +23,7 @@ panels:                     # letter -> example bundle in examples/gallery/ (sta
   c: histogram
   d: column_scatter
   e: correlation_scatter
-rc:                         # print typography in pt (the fig-atlas print preset), set once before drawing
+rc:                         # print typography in pt (the Figrism print preset), set once before drawing
   font.size: 7
   axes.titlesize: 8
   axes.labelsize: 7

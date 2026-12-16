@@ -1,9 +1,9 @@
-"""Renderer parameter schemas (fig_atlas.schema, roadmap 2.0)."""
+"""Renderer parameter schemas (figrism.schema, roadmap 2.0)."""
 from __future__ import annotations
 
 import pytest
 
-from fig_atlas.schema import BoundParams, Param, Schema, SchemaWarning, StyleRef, uses_schema
+from figrism.schema import BoundParams, Param, Schema, SchemaWarning, StyleRef, uses_schema
 
 TYPO = Schema("typography", params=[
     Param("title_size", float, StyleRef("figures.title_size", 8.0), unit="pt", role="Panel title size", tune="lower if it wraps"),

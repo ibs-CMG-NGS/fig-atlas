@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from fig_atlas_omics.renderers import render_interval_track  # noqa: E402
+from figrism_omics.renderers import render_interval_track  # noqa: E402
 
 IV = pd.DataFrame({"start": [100, 150, 5000], "end": [900, 400, 5000],
                    "kind": ["del", "sv", "junction"], "label": ["Δ800 bp", "", "J1"]})

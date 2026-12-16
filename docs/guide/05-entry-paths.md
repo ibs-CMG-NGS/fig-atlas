@@ -56,7 +56,7 @@ Example to follow: [Tutorial: port a script you wrote](../tutorials/case_a_port_
 
 💬 **Ask an AI:**
 
-> "Bring the figure drawn by `analysis_notebook.py` and `results.csv` into fig-atlas (Case A). Make a new project called `lab-acute-1d-heatmap`."
+> "Bring the figure drawn by `analysis_notebook.py` and `results.csv` into Figrism (Case A). Make a new project called `lab-acute-1d-heatmap`."
 
 The AI goes through these steps, showing what it changes at each one.
 
@@ -88,7 +88,7 @@ When you hand analysis or plotting to an analysis pipeline or another AI (ChatGP
 
 <!-- i18n: prose -->
 ```text
-[Results in fig-atlas bundle format]
+[Results in Figrism bundle format]
 Please save the data for the figure in this folder structure.
 
 <bundle-name>/

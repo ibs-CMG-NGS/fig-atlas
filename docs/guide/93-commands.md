@@ -6,7 +6,7 @@ reviewed: 2026-10-14
 
 # Appendix C. Commands on one page
 
-Everything you can ask an AI to do can also be done with the commands below. Use them in a terminal (Command Prompt or PowerShell on Windows, Terminal on macOS and Linux, or the terminal inside an editor) while in the repository folder. First switch the environment on (`conda activate fig-atlas`, from any folder).
+Everything you can ask an AI to do can also be done with the commands below. Use them in a terminal (Command Prompt or PowerShell on Windows, Terminal on macOS and Linux, or the terminal inside an editor) while in the repository folder. First switch the environment on (`conda activate figrism`, from any folder).
 
 - Every command explains itself with `fa --help` and `fa <command> --help`.
 - Add `--dry-run` to a command that changes files and it **only shows what would change, writing nothing.**
@@ -70,7 +70,7 @@ Everything you can ask an AI to do can also be done with the commands below. Use
 | Check for numbers typed into code | `fa lint --hardcoded` |
 | Offer the tools to an AI assistant | `fa mcp` ([how to connect](../howto/ai_agents.md)) |
 
-Run `fa new renderer` in a research repository and the renderer is made in that repository's `renderers/` folder. Without installing or changing the package, `fa renderers`, `fa ingest bundle` and `fa build` find that renderer, and the provenance record keeps its file too. If the shape would serve other research as well (bars, lines, scatter, heatmaps), consider moving it into the fig-atlas core later.
+Run `fa new renderer` in a research repository and the renderer is made in that repository's `renderers/` folder. Without installing or changing the package, `fa renderers`, `fa ingest bundle` and `fa build` find that renderer, and the provenance record keeps its file too. If the shape would serve other research as well (bars, lines, scatter, heatmaps), consider moving it into the Figrism core later.
 
 ---
 Previous: [Appendix B. Questions and troubleshooting](92-faq.md) · Next: [Appendix D. Further reading](94-reading.md)

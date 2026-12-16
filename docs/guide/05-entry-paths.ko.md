@@ -56,7 +56,7 @@ Case B로 끝나는 범위는 이렇습니다.
 
 💬 **AI에게:**
 
-> "`analysis_notebook.py`와 `results.csv`로 그린 그림을 fig-atlas로 들여와 줘(Case A). 프로젝트는 `lab-acute-1d-heatmap`으로 새로 만들어 줘."
+> "`analysis_notebook.py`와 `results.csv`로 그린 그림을 Figrism으로 들여와 줘(Case A). 프로젝트는 `lab-acute-1d-heatmap`으로 새로 만들어 줘."
 
 AI는 다음 순서로 진행합니다. 단계마다 무엇을 바꾸는지 보여 줍니다.
 
@@ -88,7 +88,7 @@ AI는 다음 순서로 진행합니다. 단계마다 무엇을 바꾸는지 보�
 
 <!-- i18n: prose -->
 ```text
-[fig-atlas 번들 형식으로 결과 내기]
+[Figrism 번들 형식으로 결과 내기]
 그림에 쓸 데이터를 아래 폴더 구조로 저장해 주세요.
 
 <번들이름>/

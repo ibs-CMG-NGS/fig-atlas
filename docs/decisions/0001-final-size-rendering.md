@@ -18,4 +18,4 @@ The same config text size looked different from figure to figure, because each f
 
 - A pt value in the config is the printed size, so a researcher can predict the result from the number alone.
 - All six compendium figures fit on one A4 page at scale 1.00. A figure that does not fit is split, reduced, or moved to a supplementary table.
-- What keeps it: `fig_atlas/page.py` (`PageSpec`, `save_page_figure`), `fig_atlas/print_check.py`, `fa audit-print`, `fa build --preflight` (minimum text and line sizes, taller than one page). The skeleton `fa new project` writes also draws at page size.
+- What keeps it: `figrism/page.py` (`PageSpec`, `save_page_figure`), `figrism/print_check.py`, `fa audit-print`, `fa build --preflight` (minimum text and line sizes, taller than one page). The skeleton `fa new project` writes also draws at page size.

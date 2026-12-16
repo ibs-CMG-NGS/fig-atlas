@@ -7,7 +7,7 @@ on:
 
 jobs:
   test:
-    # Tests and the example build on every OS fig-atlas supports; the repository-wide
+    # Tests and the example build on every OS Figrism supports; the repository-wide
     # checks (docs site, reference pages, baselines) run once, on Linux.
     strategy:
       fail-fast: false
@@ -69,5 +69,5 @@ jobs:
           CONFIG_PATH: configs/config.yaml
         run: |
           python analysis/example_analysis.py
-          python -m fig_atlas.tools.build_atlas
-          python -m fig_atlas.tools.verify_atlas
+          python -m figrism.tools.build_atlas
+          python -m figrism.tools.verify_atlas

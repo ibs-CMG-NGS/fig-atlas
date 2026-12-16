@@ -1,4 +1,4 @@
-"""Preflight checks (fig_atlas/preflight.py) on seeded-defect fixtures.
+"""Preflight checks (figrism/preflight.py) on seeded-defect fixtures.
 
 Each case is a pair: the same figure with one deliberate defect, and a clean
 twin. The defect must be reported with the expected check at severity
@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.preflight import preflight  # noqa: E402
+from figrism.preflight import preflight  # noqa: E402
 
 LONG = [f"condition label {i}" for i in range(8)]
 
@@ -200,7 +200,7 @@ def test_overlay_box_is_drawn_where_the_finding_is(tmp_path):
     figure's dpi (300 here) once landed at twice the distance from the corner."""
     from PIL import Image
 
-    from fig_atlas.preflight import Finding, draw_overlay
+    from figrism.preflight import Finding, draw_overlay
     fig = plt.figure(figsize=(4.0, 3.0), dpi=300)
     box = [40.0, 30.0, 60.0, 45.0]                       # mm from the bottom-left corner
     draw_overlay(fig, [Finding("text_overlap", "error", "x", box)], tmp_path / "o.png", dpi=150)
@@ -235,8 +235,8 @@ def test_defect_shown_on_purpose_is_allowed_only_with_a_reason():
 
 
 def test_small_text_shown_on_purpose_is_allowed_in_the_print_size_check():
-    from fig_atlas.page import PageSpec
-    from fig_atlas.preflight import check_print_size
+    from figrism.page import PageSpec
+    from figrism.preflight import check_print_size
     page = PageSpec("test", 180.0, 240.0)
 
     def make():
@@ -313,8 +313,8 @@ def test_legend_check_tolerates_a_line_broken_by_nan():
 def test_colorbar_divider_lines_that_draw_nothing_are_not_measured():
     """A colorbar keeps an empty divider LineCollection half as wide as the
     axes lines; it prints nothing, so it must not fail a line minimum."""
-    from fig_atlas.page import PageSpec
-    from fig_atlas.preflight import check_print_size
+    from figrism.page import PageSpec
+    from figrism.preflight import check_print_size
     with plt.rc_context({"axes.linewidth": 0.6}):
         fig, ax = plt.subplots(figsize=(3, 2))
         fig.colorbar(ax.imshow(np.arange(9.0).reshape(3, 3)))

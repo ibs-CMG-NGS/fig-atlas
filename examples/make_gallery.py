@@ -590,7 +590,7 @@ plot_params:
   labels_ylabel: "Viability (% of control)"
 """,
     "survival": HEAD + """# inputs/data.csv: one row per animal -- group, days (to death or last follow-up), died (1) or censored (0).
-# No test is drawn; compare groups with a log-rank test through fig_atlas.stats.
+# No test is drawn; compare groups with a log-rank test through figrism.stats.
 plot_type: survival
 plot_params:
   time_col: days
@@ -712,7 +712,7 @@ plot_params:
   scale_bar: 10
 """,
     "volcano": HEAD + """# inputs/data.csv: one row per tested gene -- gene_id, symbol, base_mean, log2FC, pvalue, padj
-# (omics pack contract de_go.volcano: fig_atlas_omics/contracts/de_go_bundle_contract.md).
+# (omics pack contract de_go.volcano: figrism_omics/contracts/de_go_bundle_contract.md).
 plot_type: volcano
 plot_params:
   log2fc_threshold: 1.0

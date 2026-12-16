@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "fig-atlas"
+name = "figrism"
 version = "0.4.1"
 description = "Config-driven, verifiable and provenance-tracked publication figures"
 readme = "README.md"
@@ -33,30 +33,30 @@ test = ["pytest>=7.0"]
 docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5,<10", "mkdocs-static-i18n>=1.2,<2"]
 
 [project.scripts]
-fa = "fig_atlas.cli:main"
+fa = "figrism.cli:main"
 
-# Plugin points (fig_atlas.plugins): what the omics pack adds to the core.
-[project.entry-points."fig_atlas.renderers"]
-omics = "fig_atlas_omics.renderers"
+# Plugin points (figrism.plugins): what the omics pack adds to the core.
+[project.entry-points."figrism.renderers"]
+omics = "figrism_omics.renderers"
 
-[project.entry-points."fig_atlas.contracts"]
-omics = "fig_atlas_omics.contracts:CONTRACTS"
+[project.entry-points."figrism.contracts"]
+omics = "figrism_omics.contracts:CONTRACTS"
 
-[project.entry-points."fig_atlas.ingest"]
-omics = "fig_atlas_omics.contracts:INGEST"
+[project.entry-points."figrism.ingest"]
+omics = "figrism_omics.contracts:INGEST"
 
-[project.entry-points."fig_atlas.recipes"]
-omics = "fig_atlas_omics.recipes:RECIPES"
+[project.entry-points."figrism.recipes"]
+omics = "figrism_omics.recipes:RECIPES"
 
-[project.entry-points."fig_atlas.commands"]
-omics = "fig_atlas_omics.cli:register"
+[project.entry-points."figrism.commands"]
+omics = "figrism_omics.cli:register"
 
 [project.urls]
-Repository = "https://github.com/ibs-cmg-ngs/fig-atlas"
+Repository = "https://github.com/ibs-cmg-ngs/figrism"
 
 [tool.setuptools.packages.find]
-include = ["fig_atlas", "fig_atlas.*", "fig_atlas_omics", "fig_atlas_omics.*"]
+include = ["figrism", "figrism.*", "figrism_omics", "figrism_omics.*"]
 
 [tool.setuptools.package-data]
-fig_atlas = ["templates/*.md", "templates/*.tmpl", "styles/*.yaml", "matplotlibrc"]
-fig_atlas_omics = ["contracts/*.md"]
+figrism = ["templates/*.md", "templates/*.tmpl", "styles/*.yaml", "matplotlibrc"]
+figrism_omics = ["contracts/*.md"]

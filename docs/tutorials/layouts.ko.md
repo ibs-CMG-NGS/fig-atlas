@@ -6,7 +6,7 @@
 
 ## 시작하기 전에
 
-[fig-atlas 설치](../howto/install.md)의 "fig-atlas 자체를 고칠 때" 절대로 fig-atlas 저장소 사본을 준비하고, 저장소 루트에서 시작합니다. 이 튜토리얼은 자기 프로젝트를 따로 만들므로 [첫 그림 튜토리얼](first_figure.md) 없이도 되지만, 먼저 해 두면 도움이 됩니다.
+[Figrism 설치](../howto/install.md)의 "Figrism 자체를 고칠 때" 절대로 Figrism 저장소 사본을 준비하고, 저장소 루트에서 시작합니다. 이 튜토리얼은 자기 프로젝트를 따로 만들므로 [첫 그림 튜토리얼](first_figure.md) 없이도 되지만, 먼저 해 두면 도움이 됩니다.
 
 ## 1. 패널 세 개짜리 프로젝트
 
@@ -51,10 +51,10 @@ fa layouts wide_bottom
 
 분석 스크립트(`analysis/panel-layout_analysis.py`)는 `draw_plots`로 `plots:` 블록을 모두 그리고, 이 함수가 등분 그리드를 만듭니다. 바꿀 곳은 네 군데입니다. 먼저 불러오기입니다. 레이아웃과, `plots:` 블록 하나를 칸 하나에 그리는 `draw_plot`을 불러옵니다.
 
-<!-- replace: analysis/panel-layout_analysis.py | from fig_atlas.bundle_figure import draw_plots -->
+<!-- replace: analysis/panel-layout_analysis.py | from figrism.bundle_figure import draw_plots -->
 ```python
-from fig_atlas import layouts  # noqa: E402
-from fig_atlas.bundle_figure import draw_plot  # noqa: E402
+from figrism import layouts  # noqa: E402
+from figrism.bundle_figure import draw_plot  # noqa: E402
 ```
 
 다음은 그리기 위의 주석입니다. 이제 맞지 않으니 바꿉니다.

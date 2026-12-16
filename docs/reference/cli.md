@@ -17,7 +17,7 @@ Every command of the `fa` tool. `fa <command> --help` shows the same. Commands t
 | [`fa ingest`](#fa-ingest) | add a data bundle to a project: check it, write its full plots block, build |
 | [`fa init`](#fa-init) | make a project repository here (or in PATH): folders, marker, rules, .gitignore, CI and its baselines |
 | [`fa inventory`](#fa-inventory) | regenerate (or --check) docs/reference/renderer_inventory.md |
-| [`fa layouts`](#fa-layouts) | panel arrangements a script can use (fig_atlas.layouts): shape, call, config |
+| [`fa layouts`](#fa-layouts) | panel arrangements a script can use (figrism.layouts): shape, call, config |
 | [`fa lineage`](#fa-lineage) | a published figure's upstream: outputs <- run <- config <- code <- data |
 | [`fa lint`](#fa-lint) | config keys the build never read, likely typos, and defaults used |
 | [`fa list`](#fa-list) | list projects |
@@ -29,7 +29,7 @@ Every command of the `fa` tool. `fa <command> --help` shows the same. Commands t
 | [`fa preflight`](#fa-preflight) | overlap, clipping and panel-intrusion checks (--projects ...) |
 | [`fa promote`](#fa-promote) | promote an exploratory project to a paper figure, or renumber a paper figure (AGENTS.md 5.2) |
 | [`fa reference`](#fa-reference) | regenerate (or --check) docs/reference/{cli,api,config,gallery}.md |
-| [`fa renderers`](#fa-renderers) | plot names fig_atlas.render() can draw: core, packs and recipes |
+| [`fa renderers`](#fa-renderers) | plot names figrism.render() can draw: core, packs and recipes |
 | [`fa retire`](#fa-retire) | move a project to <domain>/archive/ (AGENTS.md 5.3) and build it once |
 | [`fa status`](#fa-status) | which published figures are stale (inputs/code/config changed) |
 | [`fa storyline`](#fa-storyline) | storyline tools: new \| compile [--plan\|--all] \| init \| registry \| check \| revisions \| snapshots \| diff \| requests \| evidence |
@@ -39,13 +39,13 @@ Every command of the `fa` tool. `fa <command> --help` shows the same. Commands t
 
 printed font/line sizes of figures on a page preset
 
-Runs `fig_atlas.tools.audit_print_size`; its own options: `fa audit-print --help`.
+Runs `figrism.tools.audit_print_size`; its own options: `fa audit-print --help`.
 
 ## fa baseline
 
 record/check compendium output hashes (check|record [--build])
 
-Runs `fig_atlas.tools.figure_baseline`; its own options: `fa baseline --help`.
+Runs `figrism.tools.figure_baseline`; its own options: `fa baseline --help`.
 
 ## fa build
 
@@ -178,11 +178,11 @@ fa init [-h] [--dry-run] [--json] [path]
 
 regenerate (or --check) docs/reference/renderer_inventory.md
 
-Runs `fig_atlas.tools.renderer_inventory`; its own options: `fa inventory --help`.
+Runs `figrism.tools.renderer_inventory`; its own options: `fa inventory --help`.
 
 ## fa layouts
 
-panel arrangements a script can use (fig_atlas.layouts): shape, call, config
+panel arrangements a script can use (figrism.layouts): shape, call, config
 
 ```
 fa layouts [-h] [--json] [name]
@@ -243,7 +243,7 @@ fa list [-h] [--archived] [--json]
 
 consolidate outputs/clean_atlas_manifest.csv
 
-Runs `fig_atlas.tools.consolidate_manifest`; its own options: `fa manifest --help`.
+Runs `figrism.tools.consolidate_manifest`; its own options: `fa manifest --help`.
 
 ## fa mcp
 
@@ -266,10 +266,10 @@ fa new [-h] [--package PACKAGE] [--plot-type PLOT_TYPE] [--doc DOC] [--family {c
 |---|---|
 | `kind` |  One of: project, renderer. |
 | `name` | project name (lower-case letters, digits, -) or renderer name (a Python name: letters, digits, _) |
-| `--package` | renderer: the package it goes in (default the core; a pack only for a field-specific shape) Default: `fig_atlas.renderers`. |
+| `--package` | renderer: the package it goes in (default the core; a pack only for a field-specific shape) Default: `figrism.renderers`. |
 | `--plot-type` | renderer: bundles with this plot_type are drawn by it (fa ingest bundle) |
 | `--doc` | renderer: one line on what the plot shows (module docstring) |
-| `--family` | renderer: the gallery family it belongs to (default: column; fig_atlas/family.py) One of: column, xy, grouped, survival, parts_of_whole, multivariate, diagnostic, image, table, schematic, field. Default: `column`. |
+| `--family` | renderer: the gallery family it belongs to (default: column; figrism/family.py) One of: column, xy, grouped, survival, parts_of_whole, multivariate, diagnostic, image, table, schematic, field. Default: `column`. |
 | `--from` | renderer: start from a copy of this existing renderer (`fa renderers`; the gallery shows each) instead of the placeholder scatter plot |
 | `--domain` | namespace domain, e.g. lab (omit with --category for a flat sandbox project) |
 | `--category` | namespace category One of: exploratory, paper. |
@@ -312,7 +312,7 @@ fa param [-h] [--apply] [--max-keys MAX_KEYS] [--include-computed] {scaffold,exp
 
 overlap, clipping and panel-intrusion checks (--projects ...)
 
-Runs `fig_atlas.tools.preflight`; its own options: `fa preflight --help`.
+Runs `figrism.tools.preflight`; its own options: `fa preflight --help`.
 
 ## fa promote
 
@@ -340,7 +340,7 @@ Runs `scripts/make_reference.py`; its own options: `fa reference --help`.
 
 ## fa renderers
 
-plot names fig_atlas.render() can draw: core, packs and recipes
+plot names figrism.render() can draw: core, packs and recipes
 
 ```
 fa renderers [-h] [--json]
@@ -384,7 +384,7 @@ fa status [-h] [--all] [--check] [--json] [PROJECT ...]
 
 storyline tools: new | compile [--plan|--all] | init | registry | check | revisions | snapshots | diff | requests | evidence
 
-Runs `fig_atlas.tools.storyline`; its own options: `fa storyline --help`.
+Runs `figrism.tools.storyline`; its own options: `fa storyline --help`.
 
 ## fa verify
 

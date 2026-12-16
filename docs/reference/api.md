@@ -10,7 +10,7 @@ A new project's script (`fa new project`) already uses the common ones:
 """my-project: analysis and figure 1.
 
 Created by `fa new project` on <date>. Load the input bundles (read only),
-compute what the panels show, and draw them with fig_atlas renderers; every
+compute what the panels show, and draw them with figrism renderers; every
 visual setting comes from the project config (configs/config_my-project.yaml). Run the statistics here,
 not in the renderer: the values a panel prints arrive as columns
 (docs/howto/analysis_recipes.md, docs/decisions/0007). Record any number a
@@ -24,9 +24,9 @@ import matplotlib  # noqa: E402
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-from fig_atlas import claims, get_config, save_page_figure, source_data, stats  # noqa: E402
-from fig_atlas.bundle_figure import draw_plots  # noqa: E402
-from fig_atlas.renderers import place_panel_tags  # noqa: E402
+from figrism import claims, get_config, save_page_figure, source_data, stats  # noqa: E402
+from figrism.bundle_figure import draw_plots  # noqa: E402
+from figrism.renderers import place_panel_tags  # noqa: E402
 
 CONFIG = get_config()
 CFG = CONFIG.settings
@@ -59,7 +59,7 @@ def main() -> None:
         height_mm=float(fcfg.get("height_mm", 80)),
         width_frac=float(width_mm) / CONFIG.page.content_width_mm if width_mm else 1.0)
     fig = plt.figure(figsize=(fig_w, fig_h), dpi=CONFIG.dpi)
-    # Every plots.<name> block in the config is one panel (fig_atlas.bundle_figure).
+    # Every plots.<name> block in the config is one panel (figrism.bundle_figure).
     columns = draw_plots(fig, CFG.get("plots", {}), CONFIG.project_root, fcfg, load=load)
     # claims.record("n_samples", n, source="...")               # numbers quoted in the legend
     # claims.record("star_rule", "Welch's t-test (P < 0.05 = *, ...)")   # the legend sentence for marks
@@ -95,7 +95,7 @@ Every script starts here: `get_config()` finds the project's config (the build p
 
 ### `get_config`
 
-`from fig_atlas import get_config`
+`from figrism import get_config`
 
 ```python
 get_config(config_path=None)
@@ -105,7 +105,7 @@ Find and load config.yaml (or CONFIG_PATH), walking up from CWD if not given.
 
 ### `ProjectConfig`
 
-`from fig_atlas import ProjectConfig`
+`from figrism import ProjectConfig`
 
 ```python
 ProjectConfig(config_path)
@@ -122,7 +122,7 @@ A config may reference reusable named style presets via ``project.style``
 the config always wins and shared styling accumulates as a named asset.
 
 - **`ProjectConfig.settings`** -- The whole config as a dict, merged with its style presets: the ``figures``, ``plots``, ``paths`` and any other blocks a script reads (``CONFIG.settings["plots"]["volcano"]``).
-- **`ProjectConfig.page`** -- Final-print page geometry (``fig_atlas.page.PageSpec``) from a ``page:`` block (usually supplied by a ``styles/page_*.yaml`` preset), or None for configs not yet migrated to final-size rendering. With ``figures.page_columns`` (1, 1.5, 2, ...) the page is narrowed to that many of its named columns (``page.columns_mm``), so the figure is drawn at the journal's column width.
+- **`ProjectConfig.page`** -- Final-print page geometry (``figrism.page.PageSpec``) from a ``page:`` block (usually supplied by a ``styles/page_*.yaml`` preset), or None for configs not yet migrated to final-size rendering. With ``figures.page_columns`` (1, 1.5, 2, ...) the page is narrowed to that many of its named columns (``page.columns_mm``), so the figure is drawn at the journal's column width.
 - **`ProjectConfig.raw_root`** -- Absolute path to the raw-data root. Order: RAW_ROOT env var > paths.raw_root in config. Relative values are anchored at the project root, so callers can use this directly without a further ``project_root /`` join.
 - **`ProjectConfig.figures_root`** -- Where the script saves its figures: ``paths.figures_root``, else ``outputs/<domain>/<category>/<project>/figures``.
 - **`ProjectConfig.formats`** -- ``figures.formats`` (default png, pdf, svg): the files to save.
@@ -134,15 +134,15 @@ the config always wins and shared styling accumulates as a named asset.
 
 ### `repo_root`
 
-`from fig_atlas import repo_root`
+`from figrism import repo_root`
 
 ```python
 repo_root(start=None)
 ```
 
 Locate the project repository by walking up from ``start`` (default: this
-file) to the first ancestor with a ``.fig-atlas`` marker (`fa init`) -- or,
-in the fig-atlas source tree and older repositories, a ``fig_atlas/`` directory.
+file) to the first ancestor with a ``.figrism`` marker (`fa init`) -- or,
+in the Figrism source tree and older repositories, a ``figrism/`` directory.
 
 Depth-independent alternative to hardcoding ``Path(__file__).resolve().parents[N]``,
 which silently breaks if a script's own directory nesting ever changes (e.g. a
@@ -150,7 +150,7 @@ project moving into a domain/category namespace subfolder under analysis/).
 
 ### `load_bundle_params`
 
-`from fig_atlas import load_bundle_params`
+`from figrism import load_bundle_params`
 
 ```python
 load_bundle_params(bundle_path)
@@ -163,7 +163,7 @@ merge it unconditionally into their parameter chain.
 
 ### `text_param`
 
-`from fig_atlas import text_param`
+`from figrism import text_param`
 
 ```python
 text_param(params, key, default=None)
@@ -183,7 +183,7 @@ Figures are drawn at the size they print, so point sizes in the config are the p
 
 ### `PageSpec`
 
-`from fig_atlas import PageSpec`
+`from figrism import PageSpec`
 
 ```python
 PageSpec(name, content_width_mm, content_height_mm, columns_mm=())
@@ -199,7 +199,7 @@ figure size in inches for ``plt.figure(figsize=...)``.
 
 ### `save_page_figure`
 
-`from fig_atlas import save_page_figure`
+`from figrism import save_page_figure`
 
 ```python
 save_page_figure(fig, path, pad_mm=0.5, **kwargs)
@@ -219,7 +219,7 @@ is reported as a warning (the print audit flags it too).
 
 ### `audit_figure`
 
-`from fig_atlas import audit_figure`
+`from figrism import audit_figure`
 
 ```python
 audit_figure(fig, page, min_font_pt=5.0, min_line_pt=0.25, max_offenders=8)
@@ -238,20 +238,20 @@ Draw by plot name (`fa renderers` lists them; the gallery shows each), or let `d
 
 ### `render`
 
-`from fig_atlas import render`
+`from figrism import render`
 
 ```python
 render(name, *args, **kwargs)
 ```
 
-Draw a plot by name -- ``fig_atlas.render("volcano", ax, df, params)`` --
+Draw a plot by name -- ``figrism.render("volcano", ax, df, params)`` --
 wherever its renderer lives: the core, an installed domain pack, or a
-recipe (fig_atlas.renderer_registry.find). Scripts need not know which;
+recipe (figrism.renderer_registry.find). Scripts need not know which;
 `fa renderers` lists the names.
 
 ### `draw_plots`
 
-`from fig_atlas.bundle_figure import draw_plots`
+`from figrism.bundle_figure import draw_plots`
 
 ```python
 draw_plots(fig, plots, root, layout=None, load=None)
@@ -267,7 +267,7 @@ table; for one without, ``load(name, block)`` returns the data.
 
 ### `draw_bundle`
 
-`from fig_atlas.bundle_figure import draw_bundle`
+`from figrism.bundle_figure import draw_bundle`
 
 ```python
 draw_bundle(bundle, width_mm=85.0, height_mm=62.0, root=None)
@@ -280,7 +280,7 @@ Used by the example gallery (docs/reference/gallery.md) and its test.
 
 ### `render_image_panel`
 
-`from fig_atlas.renderers import render_image_panel`
+`from figrism.renderers import render_image_panel`
 
 ```python
 render_image_panel(ax, source, params)
@@ -299,7 +299,7 @@ changes (AGENTS.md 4.7). Returns the recorded entry.
 
 ### `place_panel_tags`
 
-`from fig_atlas.renderers import place_panel_tags`
+`from figrism.renderers import place_panel_tags`
 
 ```python
 place_panel_tags(fig, columns, label_size, pad_pt=2.0, fontweight='bold', align_rows=None, indent_mm=0.0)
@@ -331,7 +331,7 @@ measured with a draw pass.
 
 ### `panel_label`
 
-`from fig_atlas.renderers import panel_label`
+`from figrism.renderers import panel_label`
 
 ```python
 panel_label(subfig, letter, label_size)
@@ -341,7 +341,7 @@ Stamp a bold panel letter (a, b, c, …) in the top-left of a SubFigure.
 
 ### `align_title_to_labels`
 
-`from fig_atlas.renderers import align_title_to_labels`
+`from figrism.renderers import align_title_to_labels`
 
 ```python
 align_title_to_labels(ax, title=None)
@@ -361,7 +361,7 @@ axes are fully drawn; returns the title.
 
 ### `readable_text_color`
 
-`from fig_atlas.renderers.text_color import readable_text_color`
+`from figrism.renderers.text_color import readable_text_color`
 
 ```python
 readable_text_color(background, light='white', dark='#111827')
@@ -375,7 +375,7 @@ A number a legend quotes is recorded by the script and written as `{name}` in th
 
 ### `claims.record`
 
-`from fig_atlas import claims`
+`from figrism import claims`
 
 ```python
 claims.record(name, value, source='')
@@ -391,7 +391,7 @@ what was counted.
 
 ### `claims.use_from`
 
-`from fig_atlas import claims`
+`from figrism import claims`
 
 ```python
 claims.use_from(project, figure=1, names=None, root=None)
@@ -405,7 +405,7 @@ Raises if that figure has not been built with a record.
 
 ### `claims.scan`
 
-`from fig_atlas import claims`
+`from figrism import claims`
 
 ```python
 claims.scan(text)
@@ -419,7 +419,7 @@ Stars and brackets come from these tests; the table is published with the figure
 
 ### `stats.compare_to_control`
 
-`from fig_atlas import stats`
+`from figrism import stats`
 
 ```python
 stats.compare_to_control(groups, control, test='welch', min_control_n=2)
@@ -433,7 +433,7 @@ fewer than ``min_control_n`` control values every p is NaN.
 
 ### `stats.two_group`
 
-`from fig_atlas import stats`
+`from figrism import stats`
 
 ```python
 stats.two_group(a, b, test='welch')
@@ -448,7 +448,7 @@ When both groups are constant there is nothing to test: p = 1 with note
 
 ### `stats.anova`
 
-`from fig_atlas import stats`
+`from figrism import stats`
 
 ```python
 stats.anova(groups)
@@ -459,7 +459,7 @@ be computed (fewer than two groups, or every group constant).
 
 ### `stats.adjust`
 
-`from fig_atlas import stats`
+`from figrism import stats`
 
 ```python
 stats.adjust(p, method='none')
@@ -471,7 +471,7 @@ bh (Benjamini-Hochberg false discovery rate).
 
 ### `stats.stars`
 
-`from fig_atlas import stats`
+`from figrism import stats`
 
 ```python
 stats.stars(p, thresholds=None, ns='')
@@ -482,7 +482,7 @@ thresholds) with p < threshold; ``ns`` otherwise or when p is NaN.
 
 ### `stats.describe`
 
-`from fig_atlas import stats`
+`from figrism import stats`
 
 ```python
 stats.describe(test, correction='none', thresholds=None, against='control', family='')
@@ -494,7 +494,7 @@ with a correction, "..., Benjamini-Hochberg-adjusted <family> (*adjusted P < 0.0
 
 ### `stats.record`
 
-`from fig_atlas import stats`
+`from figrism import stats`
 
 ```python
 stats.record(df, name, title='', note='')
@@ -509,7 +509,7 @@ The values each panel plots, published as CSV next to the figure.
 
 ### `source_data.add`
 
-`from fig_atlas import source_data`
+`from figrism import source_data`
 
 ```python
 source_data.add(df, panel, title='', name='', note='')
@@ -528,7 +528,7 @@ A figure spec describes one figure; `fa build` runs the script, then `publish` a
 
 ### `FigureSpec`
 
-`from fig_atlas import FigureSpec`
+`from figrism import FigureSpec`
 
 ```python
 FigureSpec(number, slug, title, source_stem, primary_code, panel_notes=<factory>, statistics_tables=<factory>, claim_boundary='')
@@ -557,7 +557,7 @@ writes the figure's README from it.
 
 ### `publish`
 
-`from fig_atlas import publish`
+`from figrism import publish`
 
 ```python
 publish(spec, config)
@@ -571,7 +571,7 @@ Raises FileNotFoundError if any expected format file is missing.
 
 ### `verify_atlas`
 
-`from fig_atlas import verify_atlas`
+`from figrism import verify_atlas`
 
 ```python
 verify_atlas(config)
@@ -581,7 +581,7 @@ Check that all figure folders, format files, and README files exist and are non-
 
 ### `write_report`
 
-`from fig_atlas import write_report`
+`from figrism import write_report`
 
 ```python
 write_report(rows, out_path)
@@ -595,7 +595,7 @@ A renderer declares its parameters in a `SCHEMA`, a script the keys it reads its
 
 ### `Param`
 
-`from fig_atlas.schema import Param`
+`from figrism.schema import Param`
 
 ```python
 Param(name, type, default=None, unit='', role='', tune='', range=None, aliases=(), open_keys=False)
@@ -614,7 +614,7 @@ maps, per-group colours).
 
 ### `Schema`
 
-`from fig_atlas.schema import Schema`
+`from figrism.schema import Schema`
 
 ```python
 Schema(name, params=<factory>, extends=<factory>)
@@ -627,7 +627,7 @@ analysis script reads itself): a list of ``Param`` plus shared groups in
 
 ### `uses_schema`
 
-`from fig_atlas.schema import uses_schema`
+`from figrism.schema import uses_schema`
 
 ```python
 uses_schema(schema)
@@ -639,7 +639,7 @@ figures/plots/typography config) feeds StyleRef defaults.
 
 ### `typography`
 
-`from fig_atlas.schema import typography`
+`from figrism.schema import typography`
 
 ```python
 typography(**fallbacks)
@@ -654,7 +654,7 @@ block draw exactly as before.
 
 ### `StyleRef`
 
-`from fig_atlas.schema import StyleRef`
+`from figrism.schema import StyleRef`
 
 ```python
 StyleRef(path, fallback=None)
@@ -665,7 +665,7 @@ with ``fallback`` when no preset sets it.
 
 ### `CODE_DEFAULT`
 
-`from fig_atlas.schema import CODE_DEFAULT`
+`from figrism.schema import CODE_DEFAULT`
 
 ```python
 CODE_DEFAULT
@@ -681,7 +681,7 @@ What a published figure was built from; `fa status`, `fa impact` and `fa lineage
 
 ### `published_records`
 
-`from fig_atlas.provenance import published_records`
+`from figrism.provenance import published_records`
 
 ```python
 published_records(root, figures_root=None)
@@ -692,7 +692,7 @@ published_records(root, figures_root=None)
 
 ### `check_freshness`
 
-`from fig_atlas.provenance import check_freshness`
+`from figrism.provenance import check_freshness`
 
 ```python
 check_freshness(root, record, cache=None)
@@ -704,7 +704,7 @@ timestamps: touching a file without changing it keeps the figure fresh.
 
 ### `impacted_by`
 
-`from fig_atlas.provenance import impacted_by`
+`from figrism.provenance import impacted_by`
 
 ```python
 impacted_by(root, target)
@@ -715,7 +715,7 @@ under a folder) as an input, config or code.
 
 ### `lineage`
 
-`from fig_atlas.provenance import lineage`
+`from figrism.provenance import lineage`
 
 ```python
 lineage(record)

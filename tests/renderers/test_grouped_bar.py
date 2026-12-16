@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.renderers import render_grouped_bar  # noqa: E402
+from figrism.renderers import render_grouped_bar  # noqa: E402
 
 REPS = pd.DataFrame({
     "category": ["WT"] * 6 + ["KO"] * 6,

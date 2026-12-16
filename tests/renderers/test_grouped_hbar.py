@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from fig_atlas.renderers import render_grouped_hbar  # noqa: E402
+from figrism.renderers import render_grouped_hbar  # noqa: E402
 
 
 def test_axis_starts_at_zero_for_positive_bars():

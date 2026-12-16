@@ -14,10 +14,10 @@
                              case of the snapshot tests (tests/renderers/cases.py); images in
                              docs/reference/gallery/
 - docs/reference/layouts.md  the layout catalog: one section and picture per layout in
-                             fig_atlas.layouts, drawn by its example in examples/layouts/
+                             figrism.layouts, drawn by its example in examples/layouts/
                              (scripts/make_layout_gallery.py); images in docs/reference/gallery/layouts/
 - docs/tutorials/img/        the pictures a tutorial shows, made by running the tutorial as
-                             written in a temporary project (fig_atlas.tools.tutorial) and
+                             written in a temporary project (figrism.tools.tutorial) and
                              keeping the files TUTORIAL_PICTURES names
 
 The pictures are not compared byte for byte by --check (fonts differ between
@@ -95,7 +95,7 @@ def _cell(text) -> str:
 
 # ------------------------------------------------------------------- cli.md --
 def cli_page() -> str:
-    from fig_atlas.cli import PASSTHROUGH, build_parser
+    from figrism.cli import PASSTHROUGH, build_parser
     parser = build_parser()
     sub = next(a for a in parser._actions if isinstance(a, argparse._SubParsersAction))
     helps = {a.dest: a.help for a in sub._choices_actions}
@@ -132,56 +132,56 @@ def cli_page() -> str:
 # ------------------------------------------------------------------- api.md --
 # The Python names an analysis script or figure spec uses, by task, in the
 # order a script needs them. tests/test_api_reference.py checks that each
-# resolves and has a docstring, and that fig_atlas.__all__ and the names the
+# resolves and has a docstring, and that figrism.__all__ and the names the
 # `fa new project` template imports are all here.
 API = [
     ("Config and paths",
      "Every script starts here: `get_config()` finds the project's config (the build passes it as "
      "CONFIG_PATH) and merges its style presets.",
-     ["fig_atlas:get_config",
-      ("fig_atlas:ProjectConfig", ["settings", "page", "raw_root", "figures_root", "formats", "dpi",
+     ["figrism:get_config",
+      ("figrism:ProjectConfig", ["settings", "page", "raw_root", "figures_root", "formats", "dpi",
                                    "project_root", "output_root", "project_name", "require_path"]),
-      "fig_atlas:repo_root", "fig_atlas:load_bundle_params", "fig_atlas:text_param"]),
+      "figrism:repo_root", "figrism:load_bundle_params", "figrism:text_param"]),
     ("Final size",
      "Figures are drawn at the size they print, so point sizes in the config are the printed sizes "
      "(design decision 0001).",
-     [("fig_atlas:PageSpec", ["figure_size_in", "content_width_in", "content_height_in"]),
-      "fig_atlas:save_page_figure", "fig_atlas:audit_figure"]),
+     [("figrism:PageSpec", ["figure_size_in", "content_width_in", "content_height_in"]),
+      "figrism:save_page_figure", "figrism:audit_figure"]),
     ("Drawing panels",
      "Draw by plot name (`fa renderers` lists them; the gallery shows each), or let `draw_plots` draw "
      "every `plots:` block of the config.",
-     ["fig_atlas:render", "fig_atlas.bundle_figure:draw_plots", "fig_atlas.bundle_figure:draw_bundle",
-      "fig_atlas.renderers:render_image_panel", "fig_atlas.renderers:place_panel_tags",
-      "fig_atlas.renderers:panel_label", "fig_atlas.renderers:align_title_to_labels",
-      "fig_atlas.renderers.text_color:readable_text_color"]),
+     ["figrism:render", "figrism.bundle_figure:draw_plots", "figrism.bundle_figure:draw_bundle",
+      "figrism.renderers:render_image_panel", "figrism.renderers:place_panel_tags",
+      "figrism.renderers:panel_label", "figrism.renderers:align_title_to_labels",
+      "figrism.renderers.text_color:readable_text_color"]),
     ("Numbers in legends",
      "A number a legend quotes is recorded by the script and written as `{name}` in the figure spec "
      "(AGENTS.md 4.5).",
-     ["fig_atlas.claims:record", "fig_atlas.claims:use_from", "fig_atlas.claims:scan"]),
+     ["figrism.claims:record", "figrism.claims:use_from", "figrism.claims:scan"]),
     ("Statistics",
      "Stars and brackets come from these tests; the table is published with the figure (AGENTS.md 4.6).",
-     ["fig_atlas.stats:compare_to_control", "fig_atlas.stats:two_group", "fig_atlas.stats:anova",
-      "fig_atlas.stats:adjust", "fig_atlas.stats:stars", "fig_atlas.stats:describe", "fig_atlas.stats:record"]),
+     ["figrism.stats:compare_to_control", "figrism.stats:two_group", "figrism.stats:anova",
+      "figrism.stats:adjust", "figrism.stats:stars", "figrism.stats:describe", "figrism.stats:record"]),
     ("Source data",
      "The values each panel plots, published as CSV next to the figure.",
-     ["fig_atlas.source_data:add"]),
+     ["figrism.source_data:add"]),
     ("Publishing",
      "A figure spec describes one figure; `fa build` runs the script, then `publish` and `verify_atlas`.",
-     ["fig_atlas:FigureSpec", "fig_atlas:publish", "fig_atlas:verify_atlas", "fig_atlas:write_report"]),
+     ["figrism:FigureSpec", "figrism:publish", "figrism:verify_atlas", "figrism:write_report"]),
     ("Parameters of your own code",
      "A renderer declares its parameters in a `SCHEMA`, a script the keys it reads itself in a "
      "`LAYOUT_SCHEMA`; `fa param` and `fa lint` read them.",
-     ["fig_atlas.schema:Param", "fig_atlas.schema:Schema", "fig_atlas.schema:uses_schema",
-      "fig_atlas.schema:typography", "fig_atlas.schema:StyleRef", "fig_atlas.schema:CODE_DEFAULT"]),
+     ["figrism.schema:Param", "figrism.schema:Schema", "figrism.schema:uses_schema",
+      "figrism.schema:typography", "figrism.schema:StyleRef", "figrism.schema:CODE_DEFAULT"]),
     ("Reading provenance",
      "What a published figure was built from; `fa status`, `fa impact` and `fa lineage` print the same.",
-     ["fig_atlas.provenance:published_records", "fig_atlas.provenance:check_freshness",
-      "fig_atlas.provenance:impacted_by", "fig_atlas.provenance:lineage"]),
+     ["figrism.provenance:published_records", "figrism.provenance:check_freshness",
+      "figrism.provenance:impacted_by", "figrism.provenance:lineage"]),
 ]
 
 
 # modules a script imports whole and calls through (``claims.record``)
-MODULE_STYLE = {"fig_atlas.claims", "fig_atlas.stats", "fig_atlas.source_data"}
+MODULE_STYLE = {"figrism.claims", "figrism.stats", "figrism.source_data"}
 
 
 def api_object(ref: str):
@@ -207,7 +207,7 @@ def api_doc(obj) -> str:
 
 def api_page() -> str:
     from string import Template
-    skeleton = Template((ROOT / "fig_atlas" / "templates" / "project_analysis.py.tmpl").read_text(encoding="utf-8"))
+    skeleton = Template((ROOT / "figrism" / "templates" / "project_analysis.py.tmpl").read_text(encoding="utf-8"))
     skeleton = skeleton.safe_substitute(name="my-project", date="<date>", slug="main",
                                         config="configs/config_my-project.yaml")
     out = [HEADER, "# Python reference\n\n",
@@ -248,7 +248,7 @@ def _type(t) -> str:
 
 
 def _default(d) -> str:
-    from fig_atlas.schema import CODE_DEFAULT, StyleRef
+    from figrism.schema import CODE_DEFAULT, StyleRef
     if d is CODE_DEFAULT:
         return "computed"
     if isinstance(d, StyleRef):
@@ -259,8 +259,8 @@ def _default(d) -> str:
 
 
 def config_page() -> str:
-    from fig_atlas import recipes
-    from fig_atlas.renderer_registry import available
+    from figrism import recipes
+    from figrism.renderer_registry import available
     rows = [r for r in available() if not r["source"].startswith("recipe")]
     out = [HEADER, "# Config reference: renderer parameters\n\n",
            "The keys a `plots.<panel>` block of a project config can hold, per renderer, from each renderer's "
@@ -289,7 +289,7 @@ def config_page() -> str:
     found = recipes.all_recipes()
     if found:
         out.append("\n## Recipes\n\nA recipe is a core shape with a field's defaults and parameter names; "
-                   "`fig_atlas.render(\"<name>\", ...)` draws it.\n\n| Recipe | Renderer | Defaults |\n|---|---|---|\n")
+                   "`figrism.render(\"<name>\", ...)` draws it.\n\n| Recipe | Renderer | Defaults |\n|---|---|---|\n")
         for name, rec in sorted(found.items()):
             defaults = ", ".join(f"`{k}: {v}`" for k, v in sorted(rec.defaults.items()))
             out.append(f"| `{name}` | `{rec.renderer}` | {_cell(defaults)} |\n")
@@ -331,7 +331,7 @@ def _data_preview(csv: Path) -> str:
 
 
 def _example_section(bundle: Path) -> str:
-    from fig_atlas.contracts import contract_for
+    from figrism.contracts import contract_for
     import yaml
     meta_text = (bundle / "metadata" / "metadata.yaml").read_text(encoding="utf-8")
     meta = yaml.safe_load(meta_text) or {}
@@ -343,9 +343,9 @@ def _example_section(bundle: Path) -> str:
             + (_data_preview(data) if data.is_file() else "")
             + f"Inputs: {', '.join(f'`{f}`' for f in inputs)}. `metadata/metadata.yaml`:\n\n"
             f"```yaml\n{meta_text.rstrip()}\n```\n\n"
-            "Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):\n\n"
+            "Use it (in your project repository; `<figrism>` is where Figrism is cloned):\n\n"
             "```bash\n"
-            f"cp -r <fig-atlas>/examples/gallery/{name} raw_data/<project>/\n"
+            f"cp -r <figrism>/examples/gallery/{name} raw_data/<project>/\n"
             f"fa bundle check raw_data/<project>/{name}\n"
             f"fa ingest bundle raw_data/<project>/{name} --project <project>\n"
             "fa build <project> --preflight\n"
@@ -355,20 +355,20 @@ def _example_section(bundle: Path) -> str:
 def _anchor(key: str) -> str:
     """The page anchor of a family heading (MkDocs: the heading text, lower case,
     spaces to hyphens)."""
-    from fig_atlas import family
+    from figrism import family
     return "#" + family.title(key).lower().replace(" ", "-")
 
 
 def _family_nav(keys) -> str:
     """A jump list, so a family is two clicks away on a long page."""
-    from fig_atlas import family
+    from figrism import family
     links = " | ".join(f"[{family.title(k)}]({_anchor(k)})" for k in keys)
     return f"Jump to: {links}.\n\n"
 
 
 def gallery_page(cases, extra=None) -> str:
     import yaml
-    from fig_atlas import family
+    from figrism import family
     extra = extra or {}
     bundles = {b.name: (yaml.safe_load((b / "metadata" / "metadata.yaml").read_text(encoding="utf-8")) or {})
                for b in examples()}
@@ -387,7 +387,7 @@ def gallery_page(cases, extra=None) -> str:
            "`fa ingest bundle` writes lists every setting with its unit and what it changes "
            "([config reference](config.md)). A test builds every example and checks it with preflight. "
            "Pictures are grouped by what the plot *does*, not by the field or the package it came from "
-           "(`fig_atlas/family.py`).\n\n",
+           "(`figrism/family.py`).\n\n",
            _family_nav(present)]
     for key, names in example_groups:
         out.append(f"### {family.title(key)}\n\n{family.describe(key)}\n\n")
@@ -408,7 +408,7 @@ def draw_examples() -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from fig_atlas.bundle_figure import draw_bundle
+    from figrism.bundle_figure import draw_bundle
     out = GALLERY / "examples"
     out.mkdir(parents=True, exist_ok=True)
     names = set()
@@ -455,7 +455,7 @@ def draw_tutorial_pictures() -> None:
     import subprocess
     import tempfile
 
-    from fig_atlas.tools import tutorial
+    from figrism.tools import tutorial
     out = TUTORIALS / "img"
     out.mkdir(parents=True, exist_ok=True)
     for name, src in TUTORIAL_COPIES.items():
@@ -510,7 +510,7 @@ def draw_imaging_pictures() -> None:
     import matplotlib.pyplot as plt
     from PIL import Image
 
-    from fig_atlas.tools import tutorial
+    from figrism.tools import tutorial
     data = ROOT / IMAGING["data"]
     if not (data / "images").is_dir():
         print(f"imaging tutorial pictures kept: no {IMAGING['data']} (python scripts/fetch_bbbc013.py)")
@@ -521,7 +521,7 @@ def draw_imaging_pictures() -> None:
     env = dict(os.environ, RAW_ROOT=str(data), PYTHONIOENCODING="utf-8")
 
     def build() -> Image.Image:
-        res = subprocess.run([sys.executable, "-m", "fig_atlas", "build", IMAGING["project"], "--preflight"],
+        res = subprocess.run([sys.executable, "-m", "figrism", "build", IMAGING["project"], "--preflight"],
                              cwd=tmp, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace")
         if res.returncode != 0:
             raise SystemExit(f"pilot-imaging build failed:\n{res.stdout[-2000:]}\n{res.stderr[-2000:]}")

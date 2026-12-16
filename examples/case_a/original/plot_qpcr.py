@@ -1,6 +1,6 @@
 # plot_qpcr.py -- qPCR of four antioxidant genes after H2O2 (a student's script)
 #
-# Case A example of fig-atlas (docs/tutorials/case_a_port_script.md): the kind
+# Case A example of Figrism (docs/tutorials/case_a_port_script.md): the kind
 # of script a figure starts from -- every size, colour and limit typed into the
 # code. The data in qpcr_results.csv are synthetic, not measurements.
 #

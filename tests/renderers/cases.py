@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from fig_atlas.renderers import (
+from figrism.renderers import (
     place_panel_tags,
     render_grouped_hbar,
     render_image_panel,
@@ -25,7 +25,7 @@ from fig_atlas.renderers import (
     render_treatment_schematic,
     render_two_set_euler,
 )
-from fig_atlas_omics.renderers import (
+from figrism_omics.renderers import (
     count_cluster_row_groups,
     render_binary_motif_heatmap,
     render_clustered_go_heatmap,
@@ -312,7 +312,7 @@ def paired_dumbbell_4x1():
 
 def flow_diagram():
     """Boxes, a dashed group and labelled arrows, laid out in mm."""
-    from fig_atlas.renderers import render_flow_diagram
+    from figrism.renderers import render_flow_diagram
     nodes = pd.DataFrame([
         {"id": "inputs", "x": 2, "y": 2, "w": 22, "h": 14, "title": "Inputs", "body": "data, config"},
         {"id": "build", "x": 30, "y": 0, "w": 34, "h": 34, "title": "fa build", "kind": "group"},
@@ -333,7 +333,7 @@ def flow_diagram():
 
 def dot_matrix():
     """Genes x features: dot area from a count, colour from where the variants come from."""
-    from fig_atlas.renderers import render_dot_matrix
+    from figrism.renderers import render_dot_matrix
     rng = _rng()
     genes, feats = [f"Gene{i}" for i in range(6)], ["5'UTR", "CDS", "intron", "3'UTR"]
     rows = [{"gene": g, "feature": f, "n": int(rng.integers(1, 8)), "origin": str(rng.choice(["germline", "somatic"])),
@@ -348,7 +348,7 @@ def dot_matrix():
 
 def funnel():
     """A filtering cascade, largest step first."""
-    from fig_atlas.renderers import render_funnel
+    from figrism.renderers import render_funnel
     fig, ax = plt.subplots(figsize=(2.8, 2.0))
     render_funnel(ax, [("All peaks", 48210), ("DA (FDR < 0.05)", 9120), ("Near a TSS", 3104), ("Linked gene", 812)],
                   {**TYPO, "bar_color": "#2563eb", "value_fontsize": 6.0, "labels_title": "Peaks kept per step"})
@@ -357,7 +357,7 @@ def funnel():
 
 def jaccard_heatmap():
     """Overlap between two classifications: Jaccard index (shared count) per cell."""
-    from fig_atlas.renderers import render_jaccard_heatmap
+    from figrism.renderers import render_jaccard_heatmap
     rng = _rng()
     rows, cols = ["sustained", "transient", "late"], ["concordant", "RNA only", "ATAC only"]
     df = pd.DataFrame([{"pattern_class": r, "concordance_class": c, "jaccard": float(rng.uniform(0, 0.6)),
@@ -371,7 +371,7 @@ def jaccard_heatmap():
 
 def sample_metric_bars():
     """One bar per sample, grouped, with a reference line."""
-    from fig_atlas.renderers import render_sample_metric_bars
+    from figrism.renderers import render_sample_metric_bars
     rng = _rng()
     df = pd.DataFrame({"sample": [f"{g}{i}" for g in ("C", "T") for i in (1, 2, 3)],
                        "group": ["control"] * 3 + ["treated"] * 3, "value": rng.uniform(0.18, 0.42, 6)})
@@ -386,7 +386,7 @@ def sample_metric_bars():
 
 def ts_profile():
     """Per-gene z-score trajectories over samples, with the mean and group dividers."""
-    from fig_atlas.renderers import render_ts_profile
+    from figrism.renderers import render_ts_profile
     rng = _rng()
     samples = [f"{g}_{i}" for g in ("0h", "6h", "24h") for i in (1, 2)]
     base = np.array([0, 0, 1.2, 1.0, 0.4, 0.3])
@@ -402,7 +402,7 @@ def ts_profile():
 
 def chromosome_ideogram():
     """One chromosome from its cytobands, with a marked insertion site."""
-    from fig_atlas_omics.renderers import render_chromosome_ideogram
+    from figrism_omics.renderers import render_chromosome_ideogram
     stains = ["gneg", "gpos50", "gneg", "gpos100", "acen", "acen", "gneg", "gpos75", "gneg", "gpos25"]
     bands = pd.DataFrame({"start": [i * 10_000_000 + 1 for i in range(10)], "end": [(i + 1) * 10_000_000 for i in range(10)],
                           "band": [f"{'p' if i < 5 else 'q'}{i % 5 + 1}" for i in range(10)], "gie_stain": stains})
@@ -414,7 +414,7 @@ def chromosome_ideogram():
 
 def cis_linkage_panel():
     """RNA-ATAC correlation against distance to the TSS, and linked pairs per distance bin."""
-    from fig_atlas_omics.renderers import render_cis_linkage_panel
+    from figrism_omics.renderers import render_cis_linkage_panel
     rng = _rng()
     n = 300
     dist = rng.uniform(0, 100_000, n)
@@ -431,7 +431,7 @@ def cis_linkage_panel():
 
 def count_summary():
     """UP above zero, DOWN below it, one bar per comparison."""
-    from fig_atlas_omics.renderers import render_count_summary
+    from figrism_omics.renderers import render_count_summary
     rng = _rng()
     rows = []
     for ds in ("Acute D1", "Acute D3", "Chronic 24h"):
@@ -457,7 +457,7 @@ def _go_table(n=8, clusters=False):
 
 
 def go_bar():
-    from fig_atlas_omics.renderers import render_go_bar
+    from figrism_omics.renderers import render_go_bar
     fig, ax = plt.subplots(figsize=(3.0, 2.2))
     render_go_bar(ax, _go_table(), {**TYPO, "top_n": 8, "x_axis": "-log10(FDR)", "bar_color": "#2563eb",
                                     "horizontal": True, "show_threshold_line": True, "labels_title": "GO BP"})
@@ -465,7 +465,7 @@ def go_bar():
 
 
 def go_dot():
-    from fig_atlas_omics.renderers import render_go_dot
+    from figrism_omics.renderers import render_go_dot
     fig = plt.figure(figsize=(3.2, 2.4))
     render_go_dot(fig, _go_table(), {**TYPO, "top_n": 8, "x_axis": "Gene Ratio", "size_mode": "Gene Count",
                                      "labels_title": "GO BP"})
@@ -473,7 +473,7 @@ def go_dot():
 
 
 def go_cluster_dot():
-    from fig_atlas_omics.renderers import render_go_cluster_dot
+    from figrism_omics.renderers import render_go_cluster_dot
     df = _go_table(clusters=True)
     df["_cluster_size"] = [3, 5, 2, 8, 1, 4, 6, 2]
     fig = plt.figure(figsize=(3.2, 2.4))
@@ -484,7 +484,7 @@ def go_cluster_dot():
 
 def go_rrvgo_treemap():
     """Clusters of GO terms (rrvgo reduceSimMatrix shape), each split into its terms."""
-    from fig_atlas_omics.renderers import render_go_rrvgo_treemap
+    from figrism_omics.renderers import render_go_rrvgo_treemap
     rng = _rng()
     parents = ["response to oxidative stress", "cell cycle", "synapse organization"]
     rows = []
@@ -500,7 +500,7 @@ def go_rrvgo_treemap():
 
 
 def gene_model_track():
-    from fig_atlas_omics.renderers import render_gene_model_track
+    from figrism_omics.renderers import render_gene_model_track
     exons = pd.DataFrame({
         "gene_name": ["Abc1"] * 4 + ["Def2"] * 3 + ["Gm123"],
         "transcript_id": ["a1"] * 4 + ["d1"] * 3 + ["g1"],
@@ -514,7 +514,7 @@ def gene_model_track():
 
 
 def interval_track():
-    from fig_atlas_omics.renderers import render_interval_track
+    from figrism_omics.renderers import render_interval_track
     iv = pd.DataFrame({"start": [1000, 2500, 6000, 9000, 9100], "end": [4000, 3200, 7500, 9000, 12000],
                        "kind": ["deletion", "SV call", "deletion", "junction", "SV call"],
                        "label": ["del 3 kb", "", "del 1.5 kb", "J1", ""]})
@@ -524,7 +524,7 @@ def interval_track():
 
 
 def segment_array():
-    from fig_atlas_omics.renderers import render_segment_array
+    from figrism_omics.renderers import render_segment_array
     df = pd.DataFrame({"kind": ["host", "tg", "copy_gap", "tg", "tg", "host"],
                        "label": [None, "Tg copy 1", None, "Tg copy 2", "Tg copy 3", None],
                        "coords": ["chr2:72.4 Mb", None, None, None, None, "chr2:72.5 Mb"],
@@ -535,7 +535,7 @@ def segment_array():
 
 
 def motif_architecture_table():
-    from fig_atlas_omics.renderers import render_motif_architecture_table
+    from figrism_omics.renderers import render_motif_architecture_table
     motifs = [{"rank": i + 1, "name": n, "family": f, "consensus": c, "pvalue": p, "pct_target": t, "pct_bg": b,
                "similar": s}
               for i, (n, f, c, p, t, b, s) in enumerate([
@@ -549,7 +549,7 @@ def motif_architecture_table():
 
 
 def motif_dotplot():
-    from fig_atlas_omics.renderers import render_motif_dotplot
+    from figrism_omics.renderers import render_motif_dotplot
     rng = _rng()
     rows = []
     for m in ("AP-1", "NRF2", "KLF", "CTCF", "TEAD"):
@@ -565,7 +565,7 @@ def motif_dotplot():
 
 
 def pathway_evidence_dotplot():
-    from fig_atlas_omics.renderers import render_pathway_evidence_dotplot
+    from figrism_omics.renderers import render_pathway_evidence_dotplot
     rng = _rng()
     terms = pd.DataFrame({"Description": [f"pathway {chr(65 + i)}" for i in range(6)],
                           "p.adjust": 10 ** -rng.uniform(1.4, 6, 6),
@@ -591,21 +591,21 @@ def _feature_table():
 
 
 def peak_feature_enrichment():
-    from fig_atlas_omics.renderers import render_peak_feature_enrichment
+    from figrism_omics.renderers import render_peak_feature_enrichment
     fig = plt.figure(figsize=(3.6, 1.8))
     render_peak_feature_enrichment(fig, _feature_table(), {**TYPO, "labels_title": "DA peaks vs background"})
     return fig
 
 
 def peak_feature_composition():
-    from fig_atlas_omics.renderers import render_peak_feature_composition
+    from figrism_omics.renderers import render_peak_feature_composition
     fig = plt.figure(figsize=(3.0, 2.2))
     render_peak_feature_composition(fig, _feature_table(), {**TYPO, "labels_title": "Peak locations"})
     return fig
 
 
 def single_tf_expression_scatter_bar():
-    from fig_atlas_omics.renderers import render_single_tf_expression_scatter_bar
+    from figrism_omics.renderers import render_single_tf_expression_scatter_bar
     rng = _rng()
     conds = ["Control", "Acute 1D", "Acute 3D"]
     fig, ax = plt.subplots(figsize=(2.0, 2.0))
@@ -628,7 +628,7 @@ def _paired(rng, arms):
 
 def paired_plot():
     """PC-01: one group, mean line, a bracket from the p column."""
-    from fig_atlas.renderers import render_paired_plot
+    from figrism.renderers import render_paired_plot
     fig, ax = plt.subplots(figsize=(1.8, 2.2))
     render_paired_plot(ax, _paired(_rng(), [("drug", 1.5, 0.002)]),
                        {**TYPO, "subject_col": "mouse", "condition_col": "time", "value_col": "glucose",
@@ -638,7 +638,7 @@ def paired_plot():
 
 def paired_plot_grouped():
     """PC-01 scope: groups side by side, lines coloured by direction."""
-    from fig_atlas.renderers import render_paired_plot
+    from figrism.renderers import render_paired_plot
     fig, ax = plt.subplots(figsize=(2.8, 2.2))
     render_paired_plot(ax, _paired(_rng(), [("vehicle", 0.0, 0.8), ("drug", 1.5, 0.002)]),
                        {**TYPO, "subject_col": "mouse", "condition_col": "time", "value_col": "glucose",
@@ -649,7 +649,7 @@ def paired_plot_grouped():
 
 def paired_plot_bar():
     """PC-01: the mean as a bar per condition with SEM, subjects on top, axis from zero."""
-    from fig_atlas.renderers import render_paired_plot
+    from figrism.renderers import render_paired_plot
     fig, ax = plt.subplots(figsize=(2.8, 2.2))
     render_paired_plot(ax, _paired(_rng(), [("vehicle", 0.0, 0.8), ("drug", 1.5, 0.002)]),
                        {**TYPO, "subject_col": "mouse", "condition_col": "time", "value_col": "glucose",
@@ -670,7 +670,7 @@ def _grouped(rng):
 
 def grouped_bar():
     """PC-02: interleaved, SEM, replicates, brackets against vehicle (stacked)."""
-    from fig_atlas.renderers import render_grouped_bar
+    from figrism.renderers import render_grouped_bar
     fig, ax = plt.subplots(figsize=(2.8, 2.2))
     render_grouped_bar(ax, _grouped(_rng()), {**TYPO, "category_col": "genotype", "group_col": "treatment",
                                               "value_col": "expr", "pvalue_col": "p", "control_group": "vehicle",
@@ -682,7 +682,7 @@ def grouped_bar():
 
 def grouped_bar_separated():
     """PC-02 scope: one block of genotypes per treatment."""
-    from fig_atlas.renderers import render_grouped_bar
+    from figrism.renderers import render_grouped_bar
     fig, ax = plt.subplots(figsize=(2.8, 2.2))
     render_grouped_bar(ax, _grouped(_rng()), {**TYPO, "category_col": "genotype", "group_col": "treatment",
                                               "value_col": "expr", "arrangement": "separated", "error": "sd",
@@ -709,7 +709,7 @@ def _correlated(rng):
 
 def correlation_scatter():
     """PC-03: two groups, a line and band per group from fit rows, r and P per group."""
-    from fig_atlas.renderers import render_correlation_scatter
+    from figrism.renderers import render_correlation_scatter
     fig, ax = plt.subplots(figsize=(2.6, 2.2))
     render_correlation_scatter(ax, _correlated(_rng()), {
         **TYPO, "x_col": "w", "y_col": "fat", "group_col": "diet",
@@ -722,7 +722,7 @@ def correlation_scatter():
 
 def correlation_scatter_pooled():
     """PC-03: one colour, a line over all points (fit rows without a group), r² text."""
-    from fig_atlas.renderers import render_correlation_scatter
+    from figrism.renderers import render_correlation_scatter
     df = _correlated(_rng())
     pts = df[df["w"].notna()][["w", "fat"]].assign(r=0.82, p=0.00003)
     b, a = np.polyfit(pts["w"], pts["fat"], 1)
@@ -745,7 +745,7 @@ def _rain(rng):
 
 def raincloud():
     """PC-04: horizontal, cloud above and rain below, brackets against vehicle (stacked)."""
-    from fig_atlas.renderers import render_raincloud
+    from figrism.renderers import render_raincloud
     fig, ax = plt.subplots(figsize=(2.8, 2.2))
     render_raincloud(ax, _rain(_rng()), {**TYPO, "category_col": "arm", "value_col": "score", "pvalue_col": "p",
                                          "control_category": "vehicle",
@@ -757,7 +757,7 @@ def raincloud():
 
 def raincloud_vertical():
     """PC-04: vertical, cloud to the right, no brackets."""
-    from fig_atlas.renderers import render_raincloud
+    from figrism.renderers import render_raincloud
     fig, ax = plt.subplots(figsize=(2.6, 2.2))
     render_raincloud(ax, _rain(_rng()), {**TYPO, "category_col": "arm", "value_col": "score",
                                          "orientation": "vertical", "labels_ylabel": "Score"})
@@ -772,7 +772,7 @@ def _columns(rng):
 
 def column_scatter():
     """PC-05: swarm, mean +/- SD, brackets against vehicle (stacked)."""
-    from fig_atlas.renderers import render_column_scatter
+    from figrism.renderers import render_column_scatter
     fig, ax = plt.subplots(figsize=(2.6, 2.2))
     render_column_scatter(ax, _columns(_rng()), {**TYPO, "category_col": "arm", "value_col": "level",
                                                  "pvalue_col": "p", "control_category": "vehicle",
@@ -784,7 +784,7 @@ def column_scatter():
 
 def column_scatter_aligned():
     """PC-05 scope: aligned dots, median and interquartile range."""
-    from fig_atlas.renderers import render_column_scatter
+    from figrism.renderers import render_column_scatter
     fig, ax = plt.subplots(figsize=(2.6, 2.2))
     render_column_scatter(ax, _columns(_rng()), {**TYPO, "category_col": "arm", "value_col": "level",
                                                  "point_layout": "aligned", "summary": "median", "error": "iqr",
@@ -806,7 +806,7 @@ def _roc(rng):
 
 def roc_curve():
     """PC-06: two markers, AUC with interval in the legend, Youden points."""
-    from fig_atlas.renderers import render_roc_curve
+    from figrism.renderers import render_roc_curve
     fig, ax = plt.subplots(figsize=(2.4, 2.4))
     render_roc_curve(ax, _roc(_rng()), {**TYPO, "group_col": "marker", "auc_col": "auc", "auc_low_col": "lo",
                                         "auc_high_col": "hi", "operating_point_col": "best",
@@ -816,7 +816,7 @@ def roc_curve():
 
 def roc_curve_percent():
     """PC-06: one curve, percent axes, AUC without an interval."""
-    from fig_atlas.renderers import render_roc_curve
+    from figrism.renderers import render_roc_curve
     df = _roc(_rng())
     fig, ax = plt.subplots(figsize=(2.4, 2.4))
     render_roc_curve(ax, df[df["marker"] == "A"], {**TYPO, "auc_col": "auc", "as_percent": True,
@@ -835,7 +835,7 @@ def _agreement(rng):
 
 def bland_altman():
     """PC-07: difference against mean, bias and limits from columns, labels at the right edge."""
-    from fig_atlas.renderers import render_bland_altman
+    from figrism.renderers import render_bland_altman
     fig, ax = plt.subplots(figsize=(2.8, 2.2))
     render_bland_altman(ax, _agreement(_rng()), {**TYPO, "a_col": "ref", "b_col": "new", "bias_col": "bias",
                                                  "loa_low_col": "lo", "loa_high_col": "hi"})
@@ -844,7 +844,7 @@ def bland_altman():
 
 def bland_altman_percent():
     """PC-07: percent difference, points coloured by site, no line labels."""
-    from fig_atlas.renderers import render_bland_altman
+    from figrism.renderers import render_bland_altman
     fig, ax = plt.subplots(figsize=(2.8, 2.2))
     render_bland_altman(ax, _agreement(_rng()), {**TYPO, "a_col": "ref", "b_col": "new", "difference": "percent",
                                                  "group_col": "site", "show_line_labels": False,
@@ -864,7 +864,7 @@ def _pairs(rng):
 
 def correlation_matrix():
     """PC-08: lower triangle of squares, r and stars in the cells, colourbar."""
-    from fig_atlas.renderers import render_correlation_matrix
+    from figrism.renderers import render_correlation_matrix
     fig, ax = plt.subplots(figsize=(2.8, 2.4))
     render_correlation_matrix(ax, _pairs(_rng()), {**TYPO, "p_col": "p"})
     return fig
@@ -872,7 +872,7 @@ def correlation_matrix():
 
 def correlation_matrix_circles():
     """PC-08: full matrix of circles with the diagonal, cells with P >= 0.05 blank, no values."""
-    from fig_atlas.renderers import render_correlation_matrix
+    from figrism.renderers import render_correlation_matrix
     fig, ax = plt.subplots(figsize=(2.8, 2.4))
     render_correlation_matrix(ax, _pairs(_rng()), {**TYPO, "p_col": "p", "triangle": "full", "show_diagonal": True,
                                                    "mark": "circle", "hide_above_p": 0.05, "show_values": False})
@@ -907,7 +907,7 @@ def _table_params():
 
 def table():
     """T-02: a summary table in the publication convention (three rules, no fills)."""
-    from fig_atlas.renderers import render_table
+    from figrism.renderers import render_table
     fig = plt.figure(figsize=(5.2, 1.5))
     ax = fig.add_axes([0.02, 0.05, 0.96, 0.9])
     fig.canvas.draw()                       # the point-based geometry needs a real extent
@@ -917,7 +917,7 @@ def table():
 
 def table_screen():
     """T-02 scope: the same table for a screen -- striped rows, no rules."""
-    from fig_atlas.renderers import render_table
+    from figrism.renderers import render_table
     fig = plt.figure(figsize=(5.2, 1.5))
     ax = fig.add_axes([0.02, 0.05, 0.96, 0.9])
     fig.canvas.draw()
@@ -991,7 +991,7 @@ CASES = {
     "table_screen": table_screen,
 }
 
-# Gallery families (fig_atlas.family) for pictures that are not a renderer
+# Gallery families (figrism.family) for pictures that are not a renderer
 # themselves: every other case resolves through its renderer or plot type.
 # A layout helper (panel tags) sits with the schematics.
 EXTRA_FAMILIES = {

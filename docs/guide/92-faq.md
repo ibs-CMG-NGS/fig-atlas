@@ -48,15 +48,15 @@ There are four cases. ① A contract error: a column the figure needs is missing
 A project made with a command or by the AI is added to the list automatically. If you still do not see it, reload the VS Code window (`Ctrl+Shift+P` → "Reload Window"). If you do not use VS Code, you do not need this list.
 
 **On Windows the build stops or closes without a message.**
-The drawing program did not find files it needs (in the conda environment's `Library/bin`). The AI and the `fa` commands (and the VS Code build button) handle this for you. It only happens when you run an analysis script directly; if you must, first switch the environment on with `conda activate fig-atlas`.
+The drawing program did not find files it needs (in the conda environment's `Library/bin`). The AI and the `fa` commands (and the VS Code build button) handle this for you. It only happens when you run an analysis script directly; if you must, first switch the environment on with `conda activate figrism`.
 
 **The build failed and I do not understand why.**
 Show the last part of the build output (where it stopped) to the AI and say "explain why it failed and fix it". If it is a config problem it fixes the config; if it is a data problem it tells you what is needed.
 
 ## AI
 
-**The AI says it does not know the fig-atlas tools.**
-fig-atlas must be connected to the AI assistant (once). See [Connect AI agents](../howto/ai_agents.md). An AI that is not connected can still read the rules file (`AGENTS.md`) and run commands, but once connected, previews and viewing figures are safer and easier.
+**The AI says it does not know the Figrism tools.**
+Figrism must be connected to the AI assistant (once). See [Connect AI agents](../howto/ai_agents.md). An AI that is not connected can still read the rules file (`AGENTS.md`) and run commands, but once connected, previews and viewing figures are safer and easier.
 
 **The AI changed things without a preview.**
 Tools that change files preview first by default. If it happens anyway, add "show me what will change before you change it" to your request. What was changed stays as a change to the config, so it can be undone (💬 "undo what you just changed").

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fig_atlas import FigureSpec, publish, verify_atlas, write_report
+from figrism import FigureSpec, publish, verify_atlas, write_report
 from conftest import make_sources
 
 

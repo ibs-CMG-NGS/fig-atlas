@@ -11,7 +11,7 @@ import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 from matplotlib.collections import PolyCollection  # noqa: E402
 
-from fig_atlas.renderers import render_raincloud  # noqa: E402
+from figrism.renderers import render_raincloud  # noqa: E402
 
 RNG = np.random.default_rng(1)
 DATA = pd.DataFrame({"group": ["ctrl"] * 20 + ["A"] * 20 + ["B"] * 20,

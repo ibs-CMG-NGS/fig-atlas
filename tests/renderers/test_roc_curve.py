@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.renderers import render_roc_curve  # noqa: E402
+from figrism.renderers import render_roc_curve  # noqa: E402
 
 CURVES = pd.DataFrame({
     "marker": ["A"] * 4 + ["B"] * 4,

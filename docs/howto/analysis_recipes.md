@@ -1,6 +1,6 @@
 # How-to: compute the numbers a figure prints
 
-A P value under a bracket, a Pearson r in a corner, an AUC in a legend, an EC50 beside a curve: these are **results**, and fig-atlas does not compute them. The analysis script does — scipy, R, statsmodels, whatever the study already uses — and the figure draws what the script hands it ([decision 0007](../decisions/0007-renderers-draw-results-they-do-not-compute.md)).
+A P value under a bracket, a Pearson r in a corner, an AUC in a legend, an EC50 beside a curve: these are **results**, and Figrism does not compute them. The analysis script does — scipy, R, statsmodels, whatever the study already uses — and the figure draws what the script hands it ([decision 0007](../decisions/0007-renderers-draw-results-they-do-not-compute.md)).
 
 The reason is not purity. A test depends on the design: which pairs belong together, which subject is the control, which covariates exist, which values are missing. That knowledge lives in the analysis script, not in a renderer that receives a tidy table. So the renderer draws, and the script decides.
 
@@ -26,7 +26,7 @@ plots:
 The legend phrase is built from the same thresholds, so it cannot drift from the marks:
 
 ```python
-from fig_atlas import claims
+from figrism import claims
 
 thresholds = cfg["plots"]["before_after"]["sig_thresholds"]
 rule = "paired t-test, two-sided (" + ", ".join(f"{sym}P < {thr:g}" for thr, sym in thresholds) + ")"
@@ -40,7 +40,7 @@ One row per subject, two columns (before, after). The pairing is the design, so 
 ```python
 import pandas as pd
 from scipy.stats import ttest_rel, wilcoxon
-from fig_atlas import stats
+from figrism import stats
 
 wide = load_pairs()                                     # subject, before, after
 p = ttest_rel(wide["after"], wide["before"]).pvalue      # Student's paired t-test
@@ -67,7 +67,7 @@ The omnibus test first, then the comparisons the panel actually brackets. Only t
 ```python
 import pandas as pd
 from scipy.stats import tukey_hsd
-from fig_atlas import stats
+from figrism import stats
 
 groups = [df.loc[df["group"] == g, "value"].to_numpy() for g in order]
 res = tukey_hsd(*groups)                                # family-wise correction is inside Tukey
@@ -87,7 +87,7 @@ The r and P are printed; the line is drawn. Both come from the same fit here, so
 import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr, spearmanr
-from fig_atlas import stats
+from figrism import stats
 
 df = load_xy()                                           # one row per item: x, y, group
 r, p = pearsonr(df["x"], df["y"])                        # or spearmanr for ranks
@@ -115,7 +115,7 @@ The curve is a result of ranking, so it is computed, not smoothed. No extra depe
 ```python
 import numpy as np
 import pandas as pd
-from fig_atlas import stats
+from figrism import stats
 
 def roc(labels, scores):
     order = np.argsort(-np.asarray(scores))
@@ -139,7 +139,7 @@ The model is a scientific choice (4PL, 3PL, Michaelis-Menten, a line), so it is 
 import numpy as np
 import pandas as pd
 from scipy.optimize import curve_fit
-from fig_atlas import stats
+from figrism import stats
 
 def four_pl(x, bottom, top, log_ec50, hill):             # x = log10(dose)
     return bottom + (top - bottom) / (1.0 + 10.0 ** ((log_ec50 - x) * hill))
@@ -161,7 +161,7 @@ Proportions need a test and an interval; both are computed on the counts, and th
 import numpy as np
 import pandas as pd
 from scipy.stats import chi2_contingency
-from fig_atlas import stats
+from figrism import stats
 
 table = pd.crosstab(df["group"], df["outcome"])          # rows: groups, columns: outcomes
 chi2, p, dof, expected = chi2_contingency(table)
@@ -189,8 +189,8 @@ low, high = wilson(12, 40)                                # ci_low, ci_high colu
 
 Computing is the script's job; the package keeps the display and the record:
 
-- **The display layer** in `fig_atlas.stats`: `stars()` (a P value to a symbol, thresholds from the config), `adjust()` (an adjusted-P column for display), `describe()` (the legend sentence for the tests the package itself once ran), `record()`/`write()` (the test table beside the figure).
+- **The display layer** in `figrism.stats`: `stars()` (a P value to a symbol, thresholds from the config), `adjust()` (an adjusted-P column for display), `describe()` (the legend sentence for the tests the package itself once ran), `record()`/`write()` (the test table beside the figure).
 - **The build** writes every registered table to `figure_NN_statistics/`, and `verify` fails when a figure that draws marks has no table beside it. The table is the provenance: which test, which n, which P.
-- **The legacy** path: a few older renderers still offer a `stat_test` setting and run the comparison themselves through `fig_atlas.stats` (the omics `tf_expression_bars` is the last one). They keep working, and they are not extended — new figures pass the P value in a column, as above.
+- **The legacy** path: a few older renderers still offer a `stat_test` setting and run the comparison themselves through `figrism.stats` (the omics `tf_expression_bars` is the last one). They keep working, and they are not extended — new figures pass the P value in a column, as above.
 
 If a study has no analysis script yet, the honest path is short: compute the value in the script that builds the figure, write the column, register the table. A number typed into a config or a title is what `fa claims --check` is there to catch.

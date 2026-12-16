@@ -8,7 +8,7 @@ matplotlib.use("Agg")
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.tools import compile_storyline_pdf as c  # noqa: E402
+from figrism.tools import compile_storyline_pdf as c  # noqa: E402
 
 PAGE = {"w": 595.0, "h": 842.0, "margin": 36.0, "content_w": 523.0, "content_h": 770.0}
 
@@ -101,7 +101,7 @@ def test_render_table_group_col_rules_and_striping():
     """group_col blanks repeated labels, draws hairline dividers between groups when
     group_rule_width > 0, and alternates shading by group when group_stripe is True."""
     import matplotlib.pyplot as plt
-    from fig_atlas.renderers import render_table
+    from figrism.renderers import render_table
 
     df = pd.DataFrame({
         "stage": ["Set up", "Set up", "Trace", "Trace", "Paper"],

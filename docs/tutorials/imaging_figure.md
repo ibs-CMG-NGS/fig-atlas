@@ -2,13 +2,13 @@
 
 > **Which entry point:** this tutorial builds a project already brought in and looks at its structure. In this project the analysis script quantifies the images and places the panels itself — the shape a [Case A](case_a_port_script.md) port takes. The three entry points are in [guide, chapter 5](../guide/05-entry-paths.md).
 
-You follow the whole of fig-atlas with data that are not NGS. From the public microscope image set BBBC013 you make a three-panel figure showing FKHR-GFP in U2OS cells moving from the cytoplasm into the nucleus under Wortmannin.
+You follow the whole of Figrism with data that are not NGS. From the public microscope image set BBBC013 you make a three-panel figure showing FKHR-GFP in U2OS cells moving from the cytoplasm into the nucleus under Wortmannin.
 
 - **a:** two representative images (no drug, 150 nM)
 - **b:** the nuclear/cytoplasmic GFP ratio per well, with a statistical test
 - **c:** a dose-response curve
 
-The finished example is in the repository (project `pilot-imaging`), so this page explains what each file does while you build it yourself. The omics pack is not used: the core (`fig_atlas`) alone goes all the way.
+The finished example is in the repository (project `pilot-imaging`), so this page explains what each file does while you build it yourself. The omics pack is not used: the core (`figrism`) alone goes all the way.
 
 You need: a Python environment where `pip install -e .` was run at the repository root (see the README's installation section). It takes about 10 minutes, including the data download (31 MB).
 
@@ -33,7 +33,7 @@ The data are under the CC BY 3.0 licence (Ilya Ravkin, Broad Bioimage Benchmark 
 The core of the analysis script is short.
 
 - **a, images:** passes the two original files (GFP, DNA) to `render_image_panel`, which applies the crop, display ranges and colours of the config. No brightened copy is made beforehand (AGENTS.md §4.7).
-- **b, quantification:** finds nuclei with an Otsu threshold on the DNA channel, takes a ring around each nucleus as its cytoplasm, and computes the GFP ratio per well. The test is run with `fig_atlas.stats` (Welch), and the test table is registered with `stats.record`. `render_bar_scatter` draws the bars and dots.
+- **b, quantification:** finds nuclei with an Otsu threshold on the DNA channel, takes a ring around each nucleus as its cytoplasm, and computes the GFP ratio per well. The test is run with `figrism.stats` (Welch), and the test table is registered with `stats.record`. `render_bar_scatter` draws the bars and dots.
 - **c, dose response:** `render_line_band` draws the mean ± SEM per dose and the per-well dots on a log axis.
 - **Numbers in the legend:** the numbers of wells and nuclei, the image size and the test description are recorded with `claims.record`.
 - **Source Data:** the tables panels b and c draw are registered with `source_data.add`.

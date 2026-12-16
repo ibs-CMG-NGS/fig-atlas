@@ -15,7 +15,7 @@ import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 from matplotlib.font_manager import FontProperties  # noqa: E402
 
-from fig_atlas.renderers import render_table  # noqa: E402
+from figrism.renderers import render_table  # noqa: E402
 
 DATA = pd.DataFrame({
     "assay": ["J1", "J2", "WT allele"],
@@ -170,7 +170,7 @@ def test_a_column_a_hair_narrower_than_its_longest_word_still_keeps_it_whole():
     table by one bit of floating point. Judged strictly, that one bit broke the word
     between characters -- and every row below it moved, so the same table rendered
     differently on another machine. A fit is judged with a hair of slack instead."""
-    from fig_atlas.renderers.table import _FIT_TOLERANCE_PT, _text_width_pt, _wrap
+    from figrism.renderers.table import _FIT_TOLERANCE_PT, _text_width_pt, _wrap
 
     fig, ax = plt.subplots(figsize=(6, 3), dpi=100)
     fig.canvas.draw()
@@ -216,7 +216,7 @@ def test_column_groups_draw_a_spanning_label_under_the_top_rule():
 def test_style_preset_supplies_the_look_and_a_config_key_still_wins():
     """T-03: the look comes from the `table:` block of a style preset, and the
     renderer falls back to the same values when no preset defines it."""
-    from fig_atlas.renderers.table import SCHEMA
+    from figrism.renderers.table import SCHEMA
 
     assert SCHEMA.default("cell_size", None) == SCHEMA.default("cell_size", {}), "no preset: its own fallback"
     assert SCHEMA.default("cell_size", {"table": {"cell_size": 7.0}}) == 7.0
@@ -239,8 +239,8 @@ def test_shipped_classic_preset_matches_the_schema_fallbacks():
 
     import yaml
 
-    from fig_atlas.config import style_path
-    from fig_atlas.renderers.table import SCHEMA
+    from figrism.config import style_path
+    from figrism.renderers.table import SCHEMA
 
     preset = yaml.safe_load(style_path(Path(__file__).resolve().parents[2], "table_classic").read_text(encoding="utf-8"))
     for key, value in preset["table"].items():

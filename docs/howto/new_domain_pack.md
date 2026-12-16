@@ -1,8 +1,8 @@
 # How-to: write a domain pack
 
-The core of fig-atlas (`fig_atlas`) is independent of any field. Knowledge of a particular field — electrophysiology, imaging, clinical — goes into a separate package, a **domain pack**, and the core finds packs only through entry points. The omics pack `fig_atlas_omics` is the first example.
+The core of Figrism (`figrism`) is independent of any field. Knowledge of a particular field — electrophysiology, imaging, clinical — goes into a separate package, a **domain pack**, and the core finds packs only through entry points. The omics pack `figrism_omics` is the first example.
 
-This page shows how to make a pack from scratch, with an electrophysiology pack `fig_atlas_ephys` as the example. `tests/test_example_pack.py` takes the code blocks marked `<!-- file: ... -->` below as they are, builds a real pack from them and checks that it is recognised. So this page's example always works.
+This page shows how to make a pack from scratch, with an electrophysiology pack `figrism_ephys` as the example. `tests/test_example_pack.py` takes the code blocks marked `<!-- file: ... -->` below as they are, builds a real pack from them and checks that it is recognised. So this page's example always works.
 
 ## 1. What goes into a pack
 
@@ -19,7 +19,7 @@ This page shows how to make a pack from scratch, with an electrophysiology pack 
 ## 2. Package layout
 
 ```
-fig_atlas_ephys/
+figrism_ephys/
   __init__.py
   contracts.py        # bundle contracts + plot_type -> renderer mapping
   recipes.py          # recipes
@@ -28,18 +28,18 @@ fig_atlas_ephys/
 
 A pack may import the core, but the core never imports a pack.
 
-<!-- file: fig_atlas_ephys/__init__.py -->
+<!-- file: figrism_ephys/__init__.py -->
 ```python
-"""Electrophysiology pack for fig-atlas (example from docs/howto/new_domain_pack.md)."""
+"""Electrophysiology pack for Figrism (example from docs/howto/new_domain_pack.md)."""
 ```
 
 ## 3. Contracts
 
 A bundle's contract is chosen by the `plot_type` in its `metadata.yaml`. `required` are the columns drawing cannot do without (missing: an error), `expected` the other columns the documentation asks for (missing: a warning). `INGEST` links a `plot_type` to the function (or recipe name) that draws it.
 
-<!-- file: fig_atlas_ephys/contracts.py -->
+<!-- file: figrism_ephys/contracts.py -->
 ```python
-from fig_atlas.contracts import Contract
+from figrism.contracts import Contract
 
 CONTRACTS = [
     Contract("ephys.iv", ("iv_curve",),
@@ -50,19 +50,19 @@ CONTRACTS = [
 ]
 
 # plot_type -> "module:function" that draws it
-INGEST = {"iv_curve": "fig_atlas_ephys.recipes:render_iv_curve"}
+INGEST = {"iv_curve": "figrism_ephys.recipes:render_iv_curve"}
 ```
 
 ## 4. Recipes
 
 A recipe is data that ties one core renderer to this field's column roles and defaults. Below, a recipe draws an I-V curve with the core's `line_band` (a line with an error band). `surface` names the parameters a project config uses, and `aliases` maps those names to the generic ones.
 
-<!-- file: fig_atlas_ephys/recipes.py -->
+<!-- file: figrism_ephys/recipes.py -->
 ```python
-from fig_atlas.recipes import recipe, render
+from figrism.recipes import recipe, render
 
 IV_CURVE = recipe(
-    "iv_curve", "fig_atlas.renderers.line_band:render_line_band",
+    "iv_curve", "figrism.renderers.line_band:render_line_band",
     defaults={"x_col": "voltage_mV", "y_col": "current_pA", "error": "sem",
               "labels_xlabel": "Membrane potential (mV)", "labels_ylabel": "Current (pA)",
               "zero_line": True, "show_points": True},
@@ -81,7 +81,7 @@ def render_iv_curve(ax, df, params=None):
 
 A pack can add its own commands under `fa`. `register` creates the subcommands and returns `{name: handler}`. If a name is the same as a core command, the core wins.
 
-<!-- file: fig_atlas_ephys/cli.py -->
+<!-- file: figrism_ephys/cli.py -->
 ```python
 import json
 
@@ -105,26 +105,26 @@ Write the entry points in the pack's `pyproject.toml`. There are five groups; us
 
 <!-- file: entry_points.toml -->
 ```toml
-[project.entry-points."fig_atlas.contracts"]
-ephys = "fig_atlas_ephys.contracts:CONTRACTS"
+[project.entry-points."figrism.contracts"]
+ephys = "figrism_ephys.contracts:CONTRACTS"
 
-[project.entry-points."fig_atlas.ingest"]
-ephys = "fig_atlas_ephys.contracts:INGEST"
+[project.entry-points."figrism.ingest"]
+ephys = "figrism_ephys.contracts:INGEST"
 
-[project.entry-points."fig_atlas.recipes"]
-ephys = "fig_atlas_ephys.recipes:RECIPES"
+[project.entry-points."figrism.recipes"]
+ephys = "figrism_ephys.recipes:RECIPES"
 
-[project.entry-points."fig_atlas.commands"]
-ephys = "fig_atlas_ephys.cli:register"
+[project.entry-points."figrism.commands"]
+ephys = "figrism_ephys.cli:register"
 ```
 
 | Group | Value | Used by |
 |---|---|---|
-| `fig_atlas.renderers` | A renderer package (`"pack.renderers"`) | Only when the field has shapes of its own |
-| `fig_atlas.contracts` | A list of `Contract` | `fa bundle check` |
-| `fig_atlas.ingest` | `{plot_type: "module:function"}` | `fa bundle check` shows the renderer that draws it |
-| `fig_atlas.recipes` | A list of `Recipe` | `fig_atlas.render("name", ...)`, `fa renderers` |
-| `fig_atlas.commands` | A `register(subparsers)` function | `fa <pack command>` |
+| `figrism.renderers` | A renderer package (`"pack.renderers"`) | Only when the field has shapes of its own |
+| `figrism.contracts` | A list of `Contract` | `fa bundle check` |
+| `figrism.ingest` | `{plot_type: "module:function"}` | `fa bundle check` shows the renderer that draws it |
+| `figrism.recipes` | A list of `Recipe` | `figrism.render("name", ...)`, `fa renderers` |
+| `figrism.commands` | A `register(subparsers)` function | `fa <pack command>` |
 
 Then install it. Entry points are registered at installation, so run it again after each change to them.
 
@@ -144,8 +144,8 @@ fa ephys list                   # the pack's command
 In an analysis script you draw by name, without knowing which pack the recipe is in.
 
 ```python
-import fig_atlas
-fig_atlas.render("iv_curve", ax, df, params={"error": "sem"})
+import figrism
+figrism.render("iv_curve", ax, df, params={"error": "sem"})
 ```
 
 If the pack has renderers, each must have a `SCHEMA` (`tests/test_renderer_schemas.py` checks every registered package) and no hardcoded style values (`fa lint --hardcoded`).

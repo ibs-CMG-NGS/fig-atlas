@@ -13,12 +13,12 @@ from pathlib import Path
 
 import pytest
 
-from fig_atlas.renderer_registry import modules, packages
-from fig_atlas.schema import CODE_DEFAULT, StyleRef
-from fig_atlas.schema_tools import by_key, extract_defaults
+from figrism.renderer_registry import modules, packages
+from figrism.schema import CODE_DEFAULT, StyleRef
+from figrism.schema_tools import by_key, extract_defaults
 
 # Every renderer module of every renderer package: the core and the installed
-# packs (fig_atlas.renderer_registry), as {short name: module}.
+# packs (figrism.renderer_registry), as {short name: module}.
 ALL = modules()
 MODULES = sorted(n for n, m in ALL.items() if hasattr(m, "SCHEMA"))
 
@@ -30,7 +30,7 @@ def _file(module: str) -> Path:
 def test_the_omics_pack_is_registered():
     """The pack's renderers are found through the entry point; without it
     (a stale editable install) they would silently drop out of these tests."""
-    assert "fig_atlas_omics.renderers" in packages(), "re-run `pip install -e .`"
+    assert "figrism_omics.renderers" in packages(), "re-run `pip install -e .`"
 
 
 def _fallback(default):

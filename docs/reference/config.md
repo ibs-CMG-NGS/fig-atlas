@@ -7,60 +7,60 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 | Plot name | Where | Parameters |
 |---|---|---|
 | [`bar_scatter`](#bar_scatter) | core | 50 |
-| [`binary_motif_heatmap`](#binary_motif_heatmap) | fig_atlas_omics.renderers | 62 |
+| [`binary_motif_heatmap`](#binary_motif_heatmap) | figrism_omics.renderers | 62 |
 | [`bland_altman`](#bland_altman) | core | 45 |
 | [`boxplot`](#boxplot) | core | 13 |
-| [`chromosome_ideogram`](#chromosome_ideogram) | fig_atlas_omics.renderers | 42 |
-| [`cis_linkage_panel`](#cis_linkage_panel) | fig_atlas_omics.renderers | 20 |
-| [`clustered_go_heatmap`](#clustered_go_heatmap) | fig_atlas_omics.renderers | 21 |
+| [`chromosome_ideogram`](#chromosome_ideogram) | figrism_omics.renderers | 42 |
+| [`cis_linkage_panel`](#cis_linkage_panel) | figrism_omics.renderers | 20 |
+| [`clustered_go_heatmap`](#clustered_go_heatmap) | figrism_omics.renderers | 21 |
 | [`column_scatter`](#column_scatter) | core | 45 |
 | [`correlation_matrix`](#correlation_matrix) | core | 37 |
 | [`correlation_scatter`](#correlation_scatter) | core | 55 |
-| [`count_summary`](#count_summary) | fig_atlas_omics.renderers | 20 |
-| [`cross_condition_dotplot`](#cross_condition_dotplot) | fig_atlas_omics.renderers | 62 |
-| [`cross_condition_heatmap`](#cross_condition_heatmap) | fig_atlas_omics.renderers | 42 |
+| [`count_summary`](#count_summary) | figrism_omics.renderers | 20 |
+| [`cross_condition_dotplot`](#cross_condition_dotplot) | figrism_omics.renderers | 62 |
+| [`cross_condition_heatmap`](#cross_condition_heatmap) | figrism_omics.renderers | 42 |
 | [`dose_response`](#dose_response) | core | 38 |
 | [`dot_matrix`](#dot_matrix) | core | 52 |
 | [`effect_dots`](#effect_dots) | core | 38 |
 | [`flow_diagram`](#flow_diagram) | core | 44 |
 | [`funnel`](#funnel) | core | 16 |
-| [`gene_model_track`](#gene_model_track) | fig_atlas_omics.renderers | 25 |
-| [`go_bar`](#go_bar) | fig_atlas_omics.renderers | 25 |
-| [`go_cluster_dot`](#go_cluster_dot) | fig_atlas_omics.renderers | 37 |
-| [`go_dot`](#go_dot) | fig_atlas_omics.renderers | 11 |
-| [`go_rrvgo_treemap`](#go_rrvgo_treemap) | fig_atlas_omics.renderers | 14 |
+| [`gene_model_track`](#gene_model_track) | figrism_omics.renderers | 25 |
+| [`go_bar`](#go_bar) | figrism_omics.renderers | 25 |
+| [`go_cluster_dot`](#go_cluster_dot) | figrism_omics.renderers | 37 |
+| [`go_dot`](#go_dot) | figrism_omics.renderers | 11 |
+| [`go_rrvgo_treemap`](#go_rrvgo_treemap) | figrism_omics.renderers | 14 |
 | [`group_scatter`](#group_scatter) | core | 45 |
 | [`grouped_bar`](#grouped_bar) | core | 54 |
 | [`grouped_hbar`](#grouped_hbar) | core | 21 |
 | [`heatmap`](#heatmap) | core | 23 |
 | [`histogram`](#histogram) | core | 34 |
 | [`image_panel`](#image_panel) | core | 27 |
-| [`interval_track`](#interval_track) | fig_atlas_omics.renderers | 34 |
+| [`interval_track`](#interval_track) | figrism_omics.renderers | 34 |
 | [`jaccard_heatmap`](#jaccard_heatmap) | core | 25 |
 | [`line_band`](#line_band) | core | 45 |
-| [`ma_plot`](#ma_plot) | fig_atlas_omics.renderers | 24 |
-| [`motif_architecture_table`](#motif_architecture_table) | fig_atlas_omics.renderers | 5 |
-| [`motif_dotplot`](#motif_dotplot) | fig_atlas_omics.renderers | 44 |
+| [`ma_plot`](#ma_plot) | figrism_omics.renderers | 24 |
+| [`motif_architecture_table`](#motif_architecture_table) | figrism_omics.renderers | 5 |
+| [`motif_dotplot`](#motif_dotplot) | figrism_omics.renderers | 44 |
 | [`multi_group_heatmap`](#multi_group_heatmap) | core | 32 |
 | [`paired_dumbbell`](#paired_dumbbell) | core | 39 |
 | [`paired_plot`](#paired_plot) | core | 55 |
-| [`pathway_evidence_dotplot`](#pathway_evidence_dotplot) | fig_atlas_omics.renderers | 28 |
-| [`pathway_test_matrix`](#pathway_test_matrix) | fig_atlas_omics.renderers | 42 |
+| [`pathway_evidence_dotplot`](#pathway_evidence_dotplot) | figrism_omics.renderers | 28 |
+| [`pathway_test_matrix`](#pathway_test_matrix) | figrism_omics.renderers | 42 |
 | [`pca`](#pca) | core | 16 |
-| [`peak_feature_composition`](#peak_feature_composition) | fig_atlas_omics.renderers | 32 |
-| [`peak_feature_enrichment`](#peak_feature_enrichment) | fig_atlas_omics.renderers | 32 |
+| [`peak_feature_composition`](#peak_feature_composition) | figrism_omics.renderers | 32 |
+| [`peak_feature_enrichment`](#peak_feature_enrichment) | figrism_omics.renderers | 32 |
 | [`raincloud`](#raincloud) | core | 55 |
 | [`roc_curve`](#roc_curve) | core | 38 |
 | [`sample_metric_bars`](#sample_metric_bars) | core | 22 |
-| [`segment_array`](#segment_array) | fig_atlas_omics.renderers | 68 |
+| [`segment_array`](#segment_array) | figrism_omics.renderers | 68 |
 | [`signed_heatmap`](#signed_heatmap) | core | 34 |
-| [`single_tf_expression_scatter_bar`](#single_tf_expression_scatter_bar) | fig_atlas_omics.renderers | 36 |
-| [`species_response_scatter`](#species_response_scatter) | fig_atlas_omics.renderers | 30 |
+| [`single_tf_expression_scatter_bar`](#single_tf_expression_scatter_bar) | figrism_omics.renderers | 36 |
+| [`species_response_scatter`](#species_response_scatter) | figrism_omics.renderers | 30 |
 | [`stacked_bar`](#stacked_bar) | core | 34 |
 | [`stacked_share_hbar`](#stacked_share_hbar) | core | 28 |
 | [`survival`](#survival) | core | 33 |
 | [`table`](#table) | core | 39 |
-| [`tf_expression_scatter_grid`](#tf_expression_scatter_grid) | fig_atlas_omics.renderers | 36 |
+| [`tf_expression_scatter_grid`](#tf_expression_scatter_grid) | figrism_omics.renderers | 36 |
 | [`threshold_scatter`](#threshold_scatter) | core | 73 |
 | [`tier_hbar`](#tier_hbar) | core | 16 |
 | [`treatment_schematic`](#treatment_schematic) | core | 25 |
@@ -69,11 +69,11 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 | [`upset`](#upset) | core | 23 |
 | [`venn`](#venn) | core | 5 |
 | [`violin`](#violin) | core | 44 |
-| [`volcano`](#volcano) | fig_atlas_omics.renderers | 28 |
+| [`volcano`](#volcano) | figrism_omics.renderers | 28 |
 
 ## bar_scatter
 
-`fig_atlas.renderers:render_bar_scatter`
+`figrism.renderers:render_bar_scatter`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -130,7 +130,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## binary_motif_heatmap
 
-`fig_atlas_omics.renderers:render_binary_motif_heatmap`
+`figrism_omics.renderers:render_binary_motif_heatmap`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -199,7 +199,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## bland_altman
 
-`fig_atlas.renderers:render_bland_altman`
+`figrism.renderers:render_bland_altman`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -251,7 +251,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## boxplot
 
-`fig_atlas.renderers:render_boxplot`
+`figrism.renderers:render_boxplot`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -271,7 +271,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## chromosome_ideogram
 
-`fig_atlas_omics.renderers:render_chromosome_ideogram`
+`figrism_omics.renderers:render_chromosome_ideogram`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -320,7 +320,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## cis_linkage_panel
 
-`fig_atlas_omics.renderers:render_cis_linkage_panel`
+`figrism_omics.renderers:render_cis_linkage_panel`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -347,7 +347,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## clustered_go_heatmap
 
-`fig_atlas_omics.renderers:render_clustered_go_heatmap`
+`figrism_omics.renderers:render_clustered_go_heatmap`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -375,7 +375,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## column_scatter
 
-`fig_atlas.renderers:render_column_scatter`
+`figrism.renderers:render_column_scatter`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -427,7 +427,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## correlation_matrix
 
-`fig_atlas.renderers:render_correlation_matrix`
+`figrism.renderers:render_correlation_matrix`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -471,7 +471,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## correlation_scatter
 
-`fig_atlas.renderers:render_correlation_scatter`
+`figrism.renderers:render_correlation_scatter`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -533,7 +533,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## count_summary
 
-`fig_atlas_omics.renderers:render_count_summary`
+`figrism_omics.renderers:render_count_summary`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -560,7 +560,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## cross_condition_dotplot
 
-`fig_atlas_omics.renderers:render_cross_condition_dotplot`
+`figrism_omics.renderers:render_cross_condition_dotplot`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -629,7 +629,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## cross_condition_heatmap
 
-`fig_atlas_omics.renderers:render_cross_condition_heatmap`
+`figrism_omics.renderers:render_cross_condition_heatmap`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -678,7 +678,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## dose_response
 
-`fig_atlas.renderers:render_dose_response`
+`figrism.renderers:render_dose_response`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -723,7 +723,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## dot_matrix
 
-`fig_atlas.renderers:render_dot_matrix`
+`figrism.renderers:render_dot_matrix`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -782,7 +782,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## effect_dots
 
-`fig_atlas.renderers:render_effect_dots`
+`figrism.renderers:render_effect_dots`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -827,7 +827,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## flow_diagram
 
-`fig_atlas.renderers:render_flow_diagram`
+`figrism.renderers:render_flow_diagram`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -878,7 +878,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## funnel
 
-`fig_atlas.renderers:render_funnel`
+`figrism.renderers:render_funnel`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -901,7 +901,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## gene_model_track
 
-`fig_atlas_omics.renderers:render_gene_model_track`
+`figrism_omics.renderers:render_gene_model_track`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -933,7 +933,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## go_bar
 
-`fig_atlas_omics.renderers:render_go_bar`
+`figrism_omics.renderers:render_go_bar`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -965,7 +965,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## go_cluster_dot
 
-`fig_atlas_omics.renderers:render_go_cluster_dot`
+`figrism_omics.renderers:render_go_cluster_dot`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1009,7 +1009,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## go_dot
 
-`fig_atlas_omics.renderers:render_go_dot`
+`figrism_omics.renderers:render_go_dot`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1027,7 +1027,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## go_rrvgo_treemap
 
-`fig_atlas_omics.renderers:render_go_rrvgo_treemap`
+`figrism_omics.renderers:render_go_rrvgo_treemap`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1048,7 +1048,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## group_scatter
 
-`fig_atlas.renderers:render_group_scatter`
+`figrism.renderers:render_group_scatter`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1100,7 +1100,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## grouped_bar
 
-`fig_atlas.renderers:render_grouped_bar`
+`figrism.renderers:render_grouped_bar`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1161,7 +1161,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## grouped_hbar
 
-`fig_atlas.renderers:render_grouped_hbar`
+`figrism.renderers:render_grouped_hbar`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1189,7 +1189,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## heatmap
 
-`fig_atlas.renderers:render_heatmap`
+`figrism.renderers:render_heatmap`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1219,7 +1219,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## histogram
 
-`fig_atlas.renderers:render_histogram`
+`figrism.renderers:render_histogram`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1260,7 +1260,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## image_panel
 
-`fig_atlas.renderers:render_image_panel`
+`figrism.renderers:render_image_panel`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1294,7 +1294,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## interval_track
 
-`fig_atlas_omics.renderers:render_interval_track`
+`figrism_omics.renderers:render_interval_track`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1335,7 +1335,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## jaccard_heatmap
 
-`fig_atlas.renderers:render_jaccard_heatmap`
+`figrism.renderers:render_jaccard_heatmap`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1367,7 +1367,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## line_band
 
-`fig_atlas.renderers:render_line_band`
+`figrism.renderers:render_line_band`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1419,7 +1419,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## ma_plot
 
-`fig_atlas_omics.renderers:render_ma_plot`
+`figrism_omics.renderers:render_ma_plot`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1450,7 +1450,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## motif_architecture_table
 
-`fig_atlas_omics.renderers:render_motif_architecture_table`
+`figrism_omics.renderers:render_motif_architecture_table`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1462,7 +1462,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## motif_dotplot
 
-`fig_atlas_omics.renderers:render_motif_dotplot`
+`figrism_omics.renderers:render_motif_dotplot`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1513,7 +1513,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## multi_group_heatmap
 
-`fig_atlas.renderers:render_multi_group_heatmap`
+`figrism.renderers:render_multi_group_heatmap`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1552,7 +1552,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## paired_dumbbell
 
-`fig_atlas.renderers:render_paired_dumbbell`
+`figrism.renderers:render_paired_dumbbell`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1598,7 +1598,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## paired_plot
 
-`fig_atlas.renderers:render_paired_plot`
+`figrism.renderers:render_paired_plot`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1660,7 +1660,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## pathway_evidence_dotplot
 
-`fig_atlas_omics.renderers:render_pathway_evidence_dotplot`
+`figrism_omics.renderers:render_pathway_evidence_dotplot`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1695,7 +1695,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## pathway_test_matrix
 
-`fig_atlas_omics.renderers:render_pathway_test_matrix`
+`figrism_omics.renderers:render_pathway_test_matrix`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1744,7 +1744,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## pca
 
-`fig_atlas.renderers:render_pca`
+`figrism.renderers:render_pca`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1767,7 +1767,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## peak_feature_composition
 
-`fig_atlas_omics.renderers:render_peak_feature_composition`
+`figrism_omics.renderers:render_peak_feature_composition`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1806,7 +1806,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## peak_feature_enrichment
 
-`fig_atlas_omics.renderers:render_peak_feature_enrichment`
+`figrism_omics.renderers:render_peak_feature_enrichment`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1845,7 +1845,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## raincloud
 
-`fig_atlas.renderers:render_raincloud`
+`figrism.renderers:render_raincloud`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1907,7 +1907,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## roc_curve
 
-`fig_atlas.renderers:render_roc_curve`
+`figrism.renderers:render_roc_curve`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1952,7 +1952,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## sample_metric_bars
 
-`fig_atlas.renderers:render_sample_metric_bars`
+`figrism.renderers:render_sample_metric_bars`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -1981,7 +1981,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## segment_array
 
-`fig_atlas_omics.renderers:render_segment_array`
+`figrism_omics.renderers:render_segment_array`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2056,7 +2056,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## signed_heatmap
 
-`fig_atlas.renderers:render_signed_heatmap`
+`figrism.renderers:render_signed_heatmap`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2097,7 +2097,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## single_tf_expression_scatter_bar
 
-`fig_atlas_omics.renderers:render_single_tf_expression_scatter_bar`
+`figrism_omics.renderers:render_single_tf_expression_scatter_bar`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2140,7 +2140,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## species_response_scatter
 
-`fig_atlas_omics.renderers:render_species_response_scatter`
+`figrism_omics.renderers:render_species_response_scatter`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2177,7 +2177,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## stacked_bar
 
-`fig_atlas.renderers:render_stacked_bar`
+`figrism.renderers:render_stacked_bar`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2218,7 +2218,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## stacked_share_hbar
 
-`fig_atlas.renderers:render_stacked_share_hbar`
+`figrism.renderers:render_stacked_share_hbar`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2253,7 +2253,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## survival
 
-`fig_atlas.renderers:render_survival`
+`figrism.renderers:render_survival`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2293,7 +2293,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## table
 
-`fig_atlas.renderers:render_table`
+`figrism.renderers:render_table`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2339,7 +2339,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## tf_expression_scatter_grid
 
-`fig_atlas_omics.renderers:render_tf_expression_scatter_grid`
+`figrism_omics.renderers:render_tf_expression_scatter_grid`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2382,7 +2382,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## threshold_scatter
 
-`fig_atlas.renderers:render_threshold_scatter`
+`figrism.renderers:render_threshold_scatter`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2462,7 +2462,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## tier_hbar
 
-`fig_atlas.renderers:render_tier_hbar`
+`figrism.renderers:render_tier_hbar`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2485,7 +2485,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## treatment_schematic
 
-`fig_atlas.renderers:render_treatment_schematic`
+`figrism.renderers:render_treatment_schematic`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2517,7 +2517,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## ts_profile
 
-`fig_atlas.renderers:render_ts_profile`
+`figrism.renderers:render_ts_profile`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2542,7 +2542,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## two_set_euler
 
-`fig_atlas.renderers:render_two_set_euler`
+`figrism.renderers:render_two_set_euler`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2576,7 +2576,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## upset
 
-`fig_atlas.renderers:render_upset`
+`figrism.renderers:render_upset`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2606,7 +2606,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## venn
 
-`fig_atlas.renderers:render_venn`
+`figrism.renderers:render_venn`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2618,7 +2618,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## violin
 
-`fig_atlas.renderers:render_violin`
+`figrism.renderers:render_violin`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2669,7 +2669,7 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## volcano
 
-`fig_atlas_omics.renderers:render_volcano`
+`figrism_omics.renderers:render_volcano`
 
 | Key | Type | Default | Unit | What it does |
 |---|---|---|---|---|
@@ -2704,9 +2704,9 @@ The keys a `plots.<panel>` block of a project config can hold, per renderer, fro
 
 ## Recipes
 
-A recipe is a core shape with a field's defaults and parameter names; `fig_atlas.render("<name>", ...)` draws it.
+A recipe is a core shape with a field's defaults and parameter names; `figrism.render("<name>", ...)` draws it.
 
 | Recipe | Renderer | Defaults |
 |---|---|---|
-| `ma_plot` | `fig_atlas.renderers.threshold_scatter:render_threshold_scatter` | `axes_label_size: 11`, `cutoff_lines: [{'axis': 'h', 'at': 0}, {'axis': 'h', 'at': 'effect', 'width_scale': 0.6, 'alpha_scale': 0.7, 'style': ':'}, {'axis': 'h', 'at': '-effect', 'width_scale': 0.6, 'alpha_scale': 0.7, 'style': ':'}]`, `dot_size: 10`, `effect_col: log2FoldChange`, `effect_threshold: 0.585`, `empty_is_missing: True`, `labels_title: MA Plot`, `labels_xlabel: log10(Mean Accessibility)`, `labels_ylabel: Log2 Fold Change`, `legend_framealpha: 0.9`, `missing_text: No data to display`, `ns_alpha: 0.5`, `ns_zorder: 2`, `sig_alpha: 1.0`, `sig_col: padj`, `sig_zorder: 3`, `tick_label_size: 8`, `title_size: 13`, `x_col: baseMean`, `x_transform: log10`, `y_col: log2FoldChange` |
-| `volcano` | `fig_atlas.renderers.threshold_scatter:render_threshold_scatter` | `cutoff_lines: [{'axis': 'h', 'at': 'sig'}, {'axis': 'v', 'at': 'effect'}, {'axis': 'v', 'at': '-effect'}]`, `effect_col: log2FC`, `fit_axes_width: True`, `grid: True`, `labels_xlabel: Log2 Fold Change`, `labels_ylabel: -Log10(Padj)`, `legend_fontsize: small`, `missing_text: Required columns not found: log2FC and padj`, `missing_text_size: 14`, `ns_alpha: 0.6`, `sig_alpha: 0.6`, `sig_col: padj`, `x_col: log2FC`, `y_col: padj`, `y_transform: neg_log10` |
+| `ma_plot` | `figrism.renderers.threshold_scatter:render_threshold_scatter` | `axes_label_size: 11`, `cutoff_lines: [{'axis': 'h', 'at': 0}, {'axis': 'h', 'at': 'effect', 'width_scale': 0.6, 'alpha_scale': 0.7, 'style': ':'}, {'axis': 'h', 'at': '-effect', 'width_scale': 0.6, 'alpha_scale': 0.7, 'style': ':'}]`, `dot_size: 10`, `effect_col: log2FoldChange`, `effect_threshold: 0.585`, `empty_is_missing: True`, `labels_title: MA Plot`, `labels_xlabel: log10(Mean Accessibility)`, `labels_ylabel: Log2 Fold Change`, `legend_framealpha: 0.9`, `missing_text: No data to display`, `ns_alpha: 0.5`, `ns_zorder: 2`, `sig_alpha: 1.0`, `sig_col: padj`, `sig_zorder: 3`, `tick_label_size: 8`, `title_size: 13`, `x_col: baseMean`, `x_transform: log10`, `y_col: log2FoldChange` |
+| `volcano` | `figrism.renderers.threshold_scatter:render_threshold_scatter` | `cutoff_lines: [{'axis': 'h', 'at': 'sig'}, {'axis': 'v', 'at': 'effect'}, {'axis': 'v', 'at': '-effect'}]`, `effect_col: log2FC`, `fit_axes_width: True`, `grid: True`, `labels_xlabel: Log2 Fold Change`, `labels_ylabel: -Log10(Padj)`, `legend_fontsize: small`, `missing_text: Required columns not found: log2FC and padj`, `missing_text_size: 14`, `ns_alpha: 0.6`, `sig_alpha: 0.6`, `sig_col: padj`, `x_col: log2FC`, `y_col: padj`, `y_transform: neg_log10` |

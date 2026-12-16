@@ -15,7 +15,7 @@ The example files are in [`examples/case_a/`](../../examples/case_a/). The data 
 ```python
 # plot_qpcr.py -- qPCR of four antioxidant genes after H2O2 (a student's script)
 #
-# Case A example of fig-atlas (docs/tutorials/case_a_port_script.md): the kind
+# Case A example of Figrism (docs/tutorials/case_a_port_script.md): the kind
 # of script a figure starts from -- every size, colour and limit typed into the
 # code. The data in qpcr_results.csv are synthetic, not measurements.
 #
@@ -63,7 +63,7 @@ Why this figure is hard to use as it is: changing a text size means changing the
 
 You tell the AI assistant:
 
-> "Bring the figure drawn by `examples/case_a/original/plot_qpcr.py` and `qpcr_results.csv` into fig-atlas (Case A). Make a new project called `qpcr-antioxidant`."
+> "Bring the figure drawn by `examples/case_a/original/plot_qpcr.py` and `qpcr_results.csv` into Figrism (Case A). Make a new project called `qpcr-antioxidant`."
 
 The AI splits the code into reading the data, the figure's values and drawing, then:
 

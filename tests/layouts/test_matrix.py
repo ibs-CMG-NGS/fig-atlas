@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import pytest
 
-from fig_atlas import layouts
+from figrism import layouts
 
 LETTERS = "abcdefghijklm"          # 13 panels: 3 rows of 5, last row of 3
 

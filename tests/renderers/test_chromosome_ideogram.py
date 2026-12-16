@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from fig_atlas_omics.renderers import render_chromosome_ideogram  # noqa: E402
+from figrism_omics.renderers import render_chromosome_ideogram  # noqa: E402
 
 BANDS = pd.DataFrame({"start": [1, 1001, 3001], "end": [1000, 3000, 5000],
                       "band": ["qA1", "qA2", "qA3"], "gie_stain": ["gpos100", "gneg", "gpos50"]})

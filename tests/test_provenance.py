@@ -1,9 +1,9 @@
-"""Provenance records (fig_atlas/provenance.py, roadmap P.1).
+"""Provenance records (figrism/provenance.py, roadmap P.1).
 
 A throwaway repository with a data bundle, a config, a style preset and an
 analysis script that reads files in three different ways (pandas, yaml,
 open()) and reads another project's output. The script runs under
-`python -m fig_atlas.provenance` exactly as `fa build` runs it.
+`python -m figrism.provenance` exactly as `fa build` runs it.
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from fig_atlas import FigureSpec, ProjectConfig, publish
+from figrism import FigureSpec, ProjectConfig, publish
 
 SCRIPT = """
 import json, sys
@@ -78,7 +78,7 @@ def repo(tmp_path: Path) -> Path:
 
 def _run(repo: Path) -> subprocess.CompletedProcess:
     env = dict(os.environ, CONFIG_PATH="configs/lab/paper/config_proj.yaml", SOURCE_DATE_EPOCH="0")
-    return subprocess.run([sys.executable, "-m", "fig_atlas.provenance", "analysis/lab/paper/proj_analysis.py"],
+    return subprocess.run([sys.executable, "-m", "figrism.provenance", "analysis/lab/paper/proj_analysis.py"],
                           cwd=repo, env=env, capture_output=True, text=True)
 
 
@@ -139,14 +139,14 @@ def test_publish_copies_record_and_summarises_it(repo):
 
 def test_style_presets_are_inputs_when_the_script_loads_the_config(repo):
     script = repo / "analysis/lab/paper/proj_analysis.py"
-    script.write_text("from fig_atlas import get_config\nget_config()\n" + script.read_text())
+    script.write_text("from figrism import get_config\nget_config()\n" + script.read_text())
     assert _run(repo).returncode == 0
     assert "styles/house.yaml" in {i["path"] for i in _record(repo)["inputs"]}
 
 
 # ------------------------------------------------- freshness & impact (P.3) --
-from fig_atlas import verify_atlas  # noqa: E402
-from fig_atlas.provenance import check_freshness, impacted_by, published_records  # noqa: E402
+from figrism import verify_atlas  # noqa: E402
+from figrism.provenance import check_freshness, impacted_by, published_records  # noqa: E402
 
 
 def _published(repo):
@@ -206,7 +206,7 @@ def test_verify_warns_on_stale_figures(repo):
 
 
 # ------------------------------------------------ index, lineage, diff (P.3) --
-from fig_atlas.provenance import build_index, diff_records, lineage  # noqa: E402
+from figrism.provenance import build_index, diff_records, lineage  # noqa: E402
 
 
 def test_index_lineage_and_record_diff(repo):
@@ -232,12 +232,12 @@ def test_index_lineage_and_record_diff(repo):
     assert ("figures.dpi", None, 300) in d["config_keys"] and d["config_file_changed"]
     assert d["code"] == ([], [], []) and d["packages"] == []
     # Tooling modules (pipeline plumbing) never count as a code difference.
-    old["code"].append({"path": "fig_atlas/publish.py", "sha256": "x"})
+    old["code"].append({"path": "figrism/publish.py", "sha256": "x"})
     assert diff_records(old, new)["code"] == ([], [], [])
 
 
 def test_cli_lineage_and_diff_figure(repo, capsys):
-    from fig_atlas.cli import main
+    from figrism.cli import main
     _, rec = _published(repo)
     saved = repo / "old_record.json"
     saved.write_text(json.dumps(rec))
@@ -251,7 +251,7 @@ def test_cli_lineage_and_diff_figure(repo, capsys):
 
 def test_live_numbers_recorded_published_and_verified(repo):
     script = repo / "analysis/lab/paper/proj_analysis.py"
-    script.write_text(script.read_text() + "\nfrom fig_atlas import claims\n"
+    script.write_text(script.read_text() + "\nfrom figrism import claims\n"
                       "claims.record('n_points', int(len(df)), source='rows of data.csv')\n")
     assert _run(repo).returncode == 0
     assert _record(repo)["claims"]["n_points"] == {"value": 2, "source": "rows of data.csv"}
@@ -267,10 +267,10 @@ def test_live_numbers_recorded_published_and_verified(repo):
 
 
 def test_cli_claims_baseline_check(repo, capsys):
-    from fig_atlas.cli import main
+    from figrism.cli import main
     spec = repo / "figure_specs/lab/paper/figure_01_proj.py"
     spec.parent.mkdir(parents=True)
-    body = ('from fig_atlas import FigureSpec\nSPEC = FigureSpec(number=1, slug="demo", title="Demo", '
+    body = ('from figrism import FigureSpec\nSPEC = FigureSpec(number=1, slug="demo", title="Demo", '
             'source_stem="s", primary_code="a.py", panel_notes=[{notes!r}])\n')
     spec.write_text(body.format(notes="4,321 anchors open (padj < 0.05) at day 1; {n_live:,} live."))
     assert main(["--root", str(repo), "claims", "--write"]) == 0
@@ -283,9 +283,9 @@ def test_cli_claims_baseline_check(repo, capsys):
 
 
 def test_use_from_takes_another_figures_recorded_numbers(repo):
-    from fig_atlas import claims
+    from figrism import claims
     script = repo / "analysis/lab/paper/proj_analysis.py"
-    script.write_text(script.read_text() + "\nfrom fig_atlas import claims\nclaims.record('n_points', int(len(df)))\n")
+    script.write_text(script.read_text() + "\nfrom figrism import claims\nclaims.record('n_points', int(len(df)))\n")
     _published(repo)
     claims.REGISTRY.clear()
     try:
@@ -301,7 +301,7 @@ def test_use_from_takes_another_figures_recorded_numbers(repo):
 
 # ---------------------------------------------------- source data, export (P.5) --
 SOURCE_DATA = """
-from fig_atlas import source_data
+from figrism import source_data
 source_data.add(df, panel="a", title="the plotted line")
 source_data.add(df.describe().reset_index(), panel="a", name="summary", title="summary")
 """
@@ -331,7 +331,7 @@ def test_source_data_recorded_published_and_verified(repo):
 
 
 STATS = """
-from fig_atlas import stats
+from figrism import stats
 t = stats.compare_to_control({"ctrl": [1, 2, 3], "trt": [4, 5, 7]}, control="ctrl")
 t["p_adj"] = stats.adjust(t["p"], "bh")
 stats.record(t, name="trt_vs_ctrl", title="treatment vs control")
@@ -358,7 +358,7 @@ def test_stats_tables_recorded_published_and_verified(repo):
 
 
 IMAGE = """
-from fig_atlas.renderers import render_image_panel
+from figrism.renderers import render_image_panel
 fig2, ax2 = plt.subplots()
 render_image_panel(ax2, root / "raw_data/study/proj/blot.png",
                    {"panel": "b", "gamma": 0.8, "crop": [0, 0, 8, 6], "pixel_size": 0.5, "scale_bar": 2})
@@ -388,7 +388,7 @@ def test_image_adjustments_recorded_published_and_verified(repo):
 
 
 def test_export_writes_an_ro_crate(repo):
-    from fig_atlas.export import export_figure
+    from figrism.export import export_figure
     _with_source_data(repo)
     folder = repo / "outputs/lab/paper/proj/figures/figure_01_demo"
     crate = export_figure(repo, folder, repo / "crate")
@@ -409,12 +409,12 @@ def test_export_writes_an_ro_crate(repo):
 
 
 def test_build_records_config_usage_and_lint_finds_a_typo(repo, capsys):
-    from fig_atlas.cli import main
+    from figrism.cli import main
     cfg = repo / "configs/lab/paper/config_proj.yaml"
     cfg.write_text(cfg.read_text() + "plots:\n  line:\n    line_width: 2\n    colour: red\n    unused_knob: 3\n")
     script = repo / "analysis/lab/paper/proj_analysis.py"
     script.write_text(script.read_text() + (
-        "\nfrom fig_atlas import get_config\n"
+        "\nfrom figrism import get_config\n"
         "pc = get_config(root / 'configs/lab/paper/config_proj.yaml')._raw['plots']['line']\n"
         "pc.get('line_width', 1); pc.get('color', 'black')\n"))
     _, rec = _published(repo)

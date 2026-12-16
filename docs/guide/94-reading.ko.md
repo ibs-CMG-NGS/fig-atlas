@@ -13,7 +13,7 @@ reviewed: 2026-10-08
 
 ## 특정 일 하기 (How-to)
 
-- [AI 에이전트 연결](../howto/ai_agents.md): Claude Code, Gemini CLI, opencode, Antigravity, Cursor, Codex에 fig-atlas 도구를 연결합니다.
+- [AI 에이전트 연결](../howto/ai_agents.md): Claude Code, Gemini CLI, opencode, Antigravity, Cursor, Codex에 Figrism 도구를 연결합니다.
 - [새 분야 팩 만들기](../howto/new_domain_pack.md): 전기생리·이미징 같은 다른 분야의 데이터 형식과 그림을 더합니다(개발자용).
 
 ## 찾아보기 (레퍼런스)

@@ -9,8 +9,8 @@ import pandas as pd
 import pytest
 from scipy import stats as st
 
-from fig_atlas import stats
-from fig_atlas_omics.renderers import tf_expression_bars as tfb
+from figrism import stats
+from figrism_omics.renderers import tf_expression_bars as tfb
 
 
 # ------------------------------------------------------------ corrections --

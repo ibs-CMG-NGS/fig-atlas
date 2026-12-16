@@ -1,8 +1,8 @@
-# fig-atlas
+# Figrism
 
 **Config-driven, verifiable and provenance-tracked publication figures — across a paper's lifecycle.**
 
-fig-atlas is a layer above matplotlib for the figures of a scientific paper. Each figure is a
+Figrism is a layer above matplotlib for the figures of a scientific paper. Each figure is a
 reproducible build product of a *data bundle*, a *commented configuration* and a *renderer*:
 
 - **Every visual value lives in the config** — colours, sizes, thresholds, layout — each with a
@@ -25,48 +25,48 @@ reproducible build product of a *data bundle*, a *commented configuration* and a
 
 The core is domain-neutral (bars, lines with error bands, scatter, heatmaps, Venn diagrams, image
 panels, ...); field-specific readers, bundle contracts and recipes come as plug-in packs. An omics
-pack (`fig_atlas_omics`: volcano, MA, GO enrichment, motifs, ...) is included.
+pack (`figrism_omics`: volcano, MA, GO enrichment, motifs, ...) is included.
 
 ## Install
 
 Python 3.10+ on Linux, macOS or Windows (CI tests all three, on Python 3.12). There is no PyPI
 package yet: install a release from GitHub into the environment you use for your figures. The
-commands use `v0.4.1`; the newest is on the [releases page](https://github.com/ibs-CMG-NGS/fig-atlas/releases).
+commands use `v0.4.1`; the newest is on the [releases page](https://github.com/ibs-CMG-NGS/figrism/releases).
 
 ```bash
 conda create -n figures python=3.12 && conda activate figures      # or a venv
-pip install "git+https://github.com/ibs-CMG-NGS/fig-atlas@v0.4.1"
+pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.4.1"
 fa --version
 ```
 
-Without Git: `pip install "https://github.com/ibs-CMG-NGS/fig-atlas/archive/refs/tags/v0.4.1.zip"`.
+Without Git: `pip install "https://github.com/ibs-CMG-NGS/figrism/archive/refs/tags/v0.4.1.zip"`.
 Pin the release in your project repository's `requirements.txt`
-(`fig-atlas @ git+https://github.com/ibs-CMG-NGS/fig-atlas@v0.4.1`) so co-authors and reviewers
+(`figrism @ git+https://github.com/ibs-CMG-NGS/figrism@v0.4.1`) so co-authors and reviewers
 install the same version. The journal presets use Arial: macOS and Windows have it; on Linux
 install it (for example `ttf-mscorefonts-installer`), or preflight reports the substituted font.
 Rebuilds are byte-identical on one platform with one set of fonts, not across platforms.
 
 **The full guide** -- venv, optional parts, upgrading, troubleshooting, in English and Korean:
 [docs/howto/install.md](docs/howto/install.md), online at
-https://ibs-cmg-ngs.github.io/fig-atlas/howto/install/.
+https://ibs-cmg-ngs.github.io/figrism/howto/install/.
 
 **With an AI agent** (Claude Code, Codex, Gemini CLI, ...), install a release the same way: the
 agent works in your project repository, where `fa init` writes the rules it reads (`AGENTS.md`),
 and calls the installed `fa` commands, directly or as MCP tools
 ([docs/howto/ai_agents.md](docs/howto/ai_agents.md)). A clone of this repository is for changing
-fig-atlas itself.
+Figrism itself.
 
-To change fig-atlas itself, install a copy of the source *editable*:
+To change Figrism itself, install a copy of the source *editable*:
 
 ```bash
-git clone https://github.com/ibs-CMG-NGS/fig-atlas
-cd fig-atlas
+git clone https://github.com/ibs-CMG-NGS/figrism
+cd figrism
 pip install -r requirements.txt
 pip install -e ".[docs,test]"
 ```
 
-With conda: `conda env create -f environment.yml` creates the environment `fig-atlas` with this
-package installed editable; then `conda activate fig-atlas`, from any folder.
+With conda: `conda env create -f environment.yml` creates the environment `figrism` with this
+package installed editable; then `conda activate figrism`, from any folder.
 
 ## Quick start
 
@@ -88,7 +88,7 @@ bundles (`examples/`) and an imaging figure from public microscope images (`pilo
 
 ## Documentation
 
-Online: **https://ibs-cmg-ngs.github.io/fig-atlas/** — or locally: `pip install -e .[docs]`, then `mkdocs serve`
+Online: **https://ibs-cmg-ngs.github.io/figrism/** — or locally: `pip install -e .[docs]`, then `mkdocs serve`
 and open http://127.0.0.1:8000.
 
 - **Guide for researchers** (`docs/guide/`, English with a Korean version): what the tool does and how a figure flows from data

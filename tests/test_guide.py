@@ -16,14 +16,14 @@ from pathlib import Path
 import pytest
 import yaml
 
-from fig_atlas.cli import build_parser
+from figrism.cli import build_parser
 
 ROOT = Path(__file__).resolve().parents[1]
 GUIDE = ROOT / "docs" / "guide"
 # English chapters (in the navigation); PAGES adds their Korean versions, page.ko.md (docs/decisions/0006)
 CHAPTERS = sorted(p for p in GUIDE.glob("*.md") if not p.name.startswith("_") and not p.name.endswith(".ko.md"))
 PAGES = sorted(p for p in GUIDE.glob("*.md") if not p.name.startswith("_"))
-TOP = ("configs", "analysis", "figure_specs", "fig_atlas", "scripts", "docs", "styles", "examples", ".vscode")
+TOP = ("configs", "analysis", "figure_specs", "figrism", "scripts", "docs", "styles", "examples", ".vscode")
 
 
 def _front_matter(page: Path) -> dict:

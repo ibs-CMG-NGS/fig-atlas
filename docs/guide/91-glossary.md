@@ -23,7 +23,7 @@ In alphabetical order. In brackets: other names, or the names used in files and 
 | **figure spec** | The file with a figure's title, a note per panel and the limits of what it claims. Under `figure_specs/` | chapters 2, 8 |
 | **fingerprint** (hash, sha256) | A string computed from a file's content, unique to it. It changes if even one byte changes. | chapter 11 |
 | **live number** (claim) | A result number in a legend that is not typed by hand but filled in from the analysis. Written `{name}` in the legend. | chapter 10 |
-| **MCP** | The common way for AI assistants to call outside tools. fig-atlas offers its tools this way. | [Connect AI agents](../howto/ai_agents.md) |
+| **MCP** | The common way for AI assistants to call outside tools. Figrism offers its tools this way. | [Connect AI agents](../howto/ai_agents.md) |
 | **note** (`metadata.yaml`) | The file in a bundle that says "what figure this is" (`plot_type`) and its first settings (`plot_params`) | chapter 3 |
 | **panel** | One part of a figure (a, b, c, ...) | chapter 4 |
 | **panel tag** | The letter a, b, c at a panel's upper left. Placed automatically on the panel's outer edge. | chapter 4 |

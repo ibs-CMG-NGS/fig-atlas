@@ -15,7 +15,7 @@
 ```python
 # plot_qpcr.py -- qPCR of four antioxidant genes after H2O2 (a student's script)
 #
-# Case A example of fig-atlas (docs/tutorials/case_a_port_script.md): the kind
+# Case A example of Figrism (docs/tutorials/case_a_port_script.md): the kind
 # of script a figure starts from -- every size, colour and limit typed into the
 # code. The data in qpcr_results.csv are synthetic, not measurements.
 #
@@ -63,7 +63,7 @@ plt.savefig("qpcr_antioxidant.png", dpi=300)
 
 AI 도우미에게 이렇게 말합니다.
 
-> "`examples/case_a/original/plot_qpcr.py`와 `qpcr_results.csv`로 그린 그림을 fig-atlas로 들여와 줘(Case A). 프로젝트는 `qpcr-antioxidant`로 새로 만들어 줘."
+> "`examples/case_a/original/plot_qpcr.py`와 `qpcr_results.csv`로 그린 그림을 Figrism으로 들여와 줘(Case A). 프로젝트는 `qpcr-antioxidant`로 새로 만들어 줘."
 
 AI는 코드를 데이터 읽기, 그림의 값, 그리기로 나눈 뒤 다음을 합니다.
 

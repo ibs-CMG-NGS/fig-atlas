@@ -1,11 +1,11 @@
-"""Live numbers (fig_atlas.claims, roadmap P.4): recording values, filling
+"""Live numbers (figrism.claims, roadmap P.4): recording values, filling
 placeholders, and finding numbers still typed by hand."""
 from __future__ import annotations
 
 import numpy as np
 import pytest
 
-from fig_atlas import claims
+from figrism import claims
 
 
 @pytest.fixture(autouse=True)

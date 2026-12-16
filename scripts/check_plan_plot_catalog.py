@@ -1,6 +1,6 @@
-"""Check the plot-catalog plan's status file against the installed fig-atlas.
+"""Check the plot-catalog plan's status file against the installed Figrism.
 
-    python scripts/check_plan_plot_catalog.py          # from the fig-atlas root, fig-atlas environment
+    python scripts/check_plan_plot_catalog.py          # from the Figrism root, figrism environment
 
 Reads plans/PLAN_PLOT_CATALOG.status.yaml (the single source of task state;
 plans/PLAN_PLOT_CATALOG.md section 9) and reports:
@@ -30,8 +30,8 @@ ORDER = ["todo", "claimed", "in_review", "done", "blocked", "dropped"]
 
 
 def package_root() -> Path:
-    import fig_atlas
-    return Path(fig_atlas.__file__).resolve().parents[1]
+    import figrism
+    return Path(figrism.__file__).resolve().parents[1]
 
 
 def snapshot_cases(pkg: Path) -> set[str]:
@@ -45,8 +45,8 @@ def snapshot_cases(pkg: Path) -> set[str]:
 
 
 def main() -> int:
-    from fig_atlas import renderer_registry
-    from fig_atlas.contracts import all_contracts, ingest_map
+    from figrism import renderer_registry
+    from figrism.contracts import all_contracts, ingest_map
 
     plan = yaml.safe_load(STATUS.read_text(encoding="utf-8"))
     cards = plan["cards"]
@@ -60,7 +60,7 @@ def main() -> int:
     pictures = {p.stem for p in (pkg / "docs" / "reference" / "gallery").rglob("*.png")}
 
     problems: list[str] = []
-    print(f"plan v{plan['plan_version']} | package {plan['package_version']} | fig-atlas at {pkg}")
+    print(f"plan v{plan['plan_version']} | package {plan['package_version']} | Figrism at {pkg}")
     print(f"package now: {len(renderers)} renderers, {len(ingest)} plot types "
           f"(baseline {plan['baseline']['renderers']} / {plan['baseline']['plot_types']})\n")
 

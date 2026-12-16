@@ -24,14 +24,14 @@ WIDTH = 1400                                   # px; the pages show them at colu
 
 def _repo_copy(dest: Path) -> None:
     """A new project repository as `fa init` makes it, plus the example bundles."""
-    from fig_atlas.repo_commands import plan_init
+    from figrism.repo_commands import plan_init
     plan_init(dest).apply()
     shutil.copytree(ROOT / "examples", dest / "examples", ignore=shutil.ignore_patterns("__pycache__"))
 
 
 def _fa(repo: Path, *args: str, check: bool = True) -> None:
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
-    res = subprocess.run([sys.executable, "-m", "fig_atlas", *args], cwd=repo, env=env, capture_output=True,
+    res = subprocess.run([sys.executable, "-m", "figrism", *args], cwd=repo, env=env, capture_output=True,
                          text=True, encoding="utf-8", errors="replace")
     if check and res.returncode != 0:
         raise SystemExit(f"fa {' '.join(args)} failed:\n{res.stdout[-2000:]}\n{res.stderr[-2000:]}")

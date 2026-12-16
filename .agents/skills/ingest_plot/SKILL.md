@@ -71,12 +71,12 @@ description: "Ingest any custom python plotting script and raw data, converting 
 
 ### Phase 5: 렌더링 코드 리팩토링 및 이식
 0. **먼저 재사용 여부를 확인합니다.** `fa renderers`가 그릴 수 있는 이름을 모두 보여 줍니다(코어, 팩, 레시피). 이름으로 그리면 렌더러가 어느 패키지에 있는지 몰라도 됩니다:
-     `import fig_atlas; fig_atlas.render("volcano", ax, df, params)`
+     `import figrism; figrism.render("volcano", ax, df, params)`
    * **기존 플롯 타입과 동일**하면 새로 작성하지 말고 그대로 씁니다. `params`로 차이를 표현합니다.
-   * **렌더러는 모양 단위입니다.** 막대·선·산점도·히트맵·점 행렬처럼 분야와 무관한 모양은 처음 쓰는 데이터가 오믹스여도 `fig_atlas/renderers/<plot_name>.py`(코어)에 둡니다. 분야 팩(오믹스 등)에는 그 분야에만 의미 있는 모양(서열 로고, 유전체 트랙)만 렌더러로 두고, 나머지 분야 지식은 데이터 읽기·계약·레시피·분석 도우미로 둡니다. 새 렌더러는 그 패키지의 `__init__.py`에서 export 하여 라이브러리 자산으로 남깁니다. 코어 렌더러는 팩을 import하지 않습니다(`tests/test_core_boundary.py`).
-   * **새 플롯이 기존 범용 렌더러의 모양에 분야 기본값만 얹은 것이면 렌더러 대신 레시피를 만듭니다**(`fig_atlas/recipes.py`). 예를 들어 effect size 대 P 그림은 `threshold_scatter` 레시피입니다. 레시피는 범용 렌더러 이름, 열 역할·변환·색 같은 기본값, 프로젝트가 쓰는 파라미터 이름(`surface`)과 범용 이름의 대응(`aliases`)을 담은 데이터입니다. 오믹스의 volcano·ma_plot이 예시입니다(`fig_atlas_omics/renderers/volcano.py`의 `RECIPE`). 팩의 레시피는 `fig_atlas.recipes` 진입점으로 등록합니다.
-   * **새 렌더러는 스키마가 필수입니다.** 모듈에 `SCHEMA = Schema("<plot_name>", params=[Param(...), ...])`를 선언하고 `render_*` 함수에 `@uses_schema(SCHEMA)`를 붙입니다. 코드가 읽는 키마다 `Param`(역할, 숫자면 단위, 필요하면 조정 방향)이 있고, 기본값은 코드의 `params.get(key, 기본값)`과 같아야 합니다(계산되는 기본값은 `CODE_DEFAULT`). `tests/test_renderer_schemas.py`가 누락·불일치를 막으며, 기존 렌더러(예: `fig_atlas/renderers/funnel.py`)가 형식 예시입니다.
-   * **새 렌더러는 `fa new renderer <plot_name> [--plot-type <type>] [--doc "..."]`로 시작합니다**(`--dry-run`으로 먼저 확인). 스키마가 있는 모듈 골격(자리표시 그림), `tests/renderers/test_<plot_name>.py`, 패키지 `__init__.py` export를 만들고, `--plot-type`을 주면 그 `plot_type`의 번들을 이 렌더러가 그리도록 등록해 `fa ingest bundle`이 찾게 합니다. 기본 위치는 코어이고, 분야에만 의미 있는 모양일 때만 `--package fig_atlas_omics.renderers`처럼 팩을 지정합니다. 자리표시 그림을 실제 그림으로 바꾼 뒤 `tests/test_renderer_schemas.py`, `fa lint --hardcoded`, `fa inventory`를 실행합니다.
+   * **렌더러는 모양 단위입니다.** 막대·선·산점도·히트맵·점 행렬처럼 분야와 무관한 모양은 처음 쓰는 데이터가 오믹스여도 `figrism/renderers/<plot_name>.py`(코어)에 둡니다. 분야 팩(오믹스 등)에는 그 분야에만 의미 있는 모양(서열 로고, 유전체 트랙)만 렌더러로 두고, 나머지 분야 지식은 데이터 읽기·계약·레시피·분석 도우미로 둡니다. 새 렌더러는 그 패키지의 `__init__.py`에서 export 하여 라이브러리 자산으로 남깁니다. 코어 렌더러는 팩을 import하지 않습니다(`tests/test_core_boundary.py`).
+   * **새 플롯이 기존 범용 렌더러의 모양에 분야 기본값만 얹은 것이면 렌더러 대신 레시피를 만듭니다**(`figrism/recipes.py`). 예를 들어 effect size 대 P 그림은 `threshold_scatter` 레시피입니다. 레시피는 범용 렌더러 이름, 열 역할·변환·색 같은 기본값, 프로젝트가 쓰는 파라미터 이름(`surface`)과 범용 이름의 대응(`aliases`)을 담은 데이터입니다. 오믹스의 volcano·ma_plot이 예시입니다(`figrism_omics/renderers/volcano.py`의 `RECIPE`). 팩의 레시피는 `figrism.recipes` 진입점으로 등록합니다.
+   * **새 렌더러는 스키마가 필수입니다.** 모듈에 `SCHEMA = Schema("<plot_name>", params=[Param(...), ...])`를 선언하고 `render_*` 함수에 `@uses_schema(SCHEMA)`를 붙입니다. 코드가 읽는 키마다 `Param`(역할, 숫자면 단위, 필요하면 조정 방향)이 있고, 기본값은 코드의 `params.get(key, 기본값)`과 같아야 합니다(계산되는 기본값은 `CODE_DEFAULT`). `tests/test_renderer_schemas.py`가 누락·불일치를 막으며, 기존 렌더러(예: `figrism/renderers/funnel.py`)가 형식 예시입니다.
+   * **새 렌더러는 `fa new renderer <plot_name> [--plot-type <type>] [--doc "..."]`로 시작합니다**(`--dry-run`으로 먼저 확인). 스키마가 있는 모듈 골격(자리표시 그림), `tests/renderers/test_<plot_name>.py`, 패키지 `__init__.py` export를 만들고, `--plot-type`을 주면 그 `plot_type`의 번들을 이 렌더러가 그리도록 등록해 `fa ingest bundle`이 찾게 합니다. 기본 위치는 코어이고, 분야에만 의미 있는 모양일 때만 `--package figrism_omics.renderers`처럼 팩을 지정합니다. 자리표시 그림을 실제 그림으로 바꾼 뒤 `tests/test_renderer_schemas.py`, `fa lint --hardcoded`, `fa inventory`를 실행합니다.
    * **새 렌더러를 처음부터 설계하기 전에, 해당 번들에 `scripts/figure.py`(cmg-seqviewer 원본 인라인 렌더링 코드)가 있는지 반드시 먼저 확인합니다.** 있으면 그 로직(색상, 막대/점 방향, 라벨 배치, 기본 제목 등 디자인 전체)을 그대로 포팅하는 것이 출발점이며, `plot_params`만 보고 디자인을 새로 지어내지 않습니다 — metadata의 파라미터 값만으로는 UP/DOWN을 나란히 배치할지 0 기준으로 발산시킬지 같은 시각적 설계까지는 알 수 없습니다. `scripts/figure.py`가 없을 때만(Case C처럼 진짜 코드가 없는 경우) 데이터·의도로부터 합성합니다.
 1. 소스코드의 플로팅 부분을 캡슐화하여 다음 서명을 가지는 렌더링 함수로 변환합니다.
    ```python
@@ -87,7 +87,7 @@ description: "Ingest any custom python plotting script and raw data, converting 
    * 하드코딩된 폰트 크기, 제목, 축 한계값은 물론이고 **색상, 라인 스타일/두께/투명도, 범례 위치(`loc=`), marker/edge 스타일, grid on/off, 참조선(cutoff/threshold/zero-line) 표시 여부 등 렌더링에 관여하는 모든 리터럴**을 절대 그대로 쓰지 말고, 매개변수 딕셔너리(`params.get('param_name', default)`)에서 조회하여 동적 렌더링 하도록 수정합니다. `default` 값은 포팅 전 원본 스크립트의 값과 동일하게 맞춰 시각적 회귀가 없도록 합니다.
    * `ax.tick_params`나 `ax.set_xticklabels`에 적용되는 틱 사이즈나 폰트는 글로벌 설정(`rcParams`) 혹은 글로벌 오버라이드 매개변수(`axes_label_size`, `tick_label_size`, `title_size`)를 물려받도록 구현합니다.
    * **Self-audit (Phase 6로 넘어가기 전 필수)**: 작성한 렌더러 파일에서 `color=`, `c=`, `alpha=`, `linewidth=`/`lw=`, `linestyle=`/`ls=`, `edgecolor=`, `loc=`, `fontsize=`(글로벌 오버라이드 키가 아닌 숫자 리터럴), `"#"`로 시작하는 색상 코드, 불리언 표시 스위치가 없는 `ax.axhline`/`ax.axvline`/`ax.grid` 호출 등을 훑어, `params.get()`을 거치지 않은 리터럴이 남아있지 않은지 확인합니다. 남아있으면 Phase 6로 넘어가기 전에 파라미터화합니다.
-3. `analysis/<project_name>_analysis.py`는 데이터 로드 + 파라미터 병합 + 레이아웃 조립만 담당하고, 실제 렌더링은 라이브러리 렌더러 호출로 처리합니다. 공용 데이터 헬퍼도 재사용하세요: `from fig_atlas import get_config, load_bundle_params`.
+3. `analysis/<project_name>_analysis.py`는 데이터 로드 + 파라미터 병합 + 레이아웃 조립만 담당하고, 실제 렌더링은 라이브러리 렌더러 호출로 처리합니다. 공용 데이터 헬퍼도 재사용하세요: `from figrism import get_config, load_bundle_params`.
 4. 분석 스크립트의 산출물은 `CONFIG.output_root` 하위에 저장하고(하드코딩 `project_root/"outputs"` 금지), 원시 데이터는 `CONFIG.raw_root`를 그대로 사용합니다(`project_root / raw_root` 이중 결합 금지).
 
 ### Phase 6: 설정 파일 및 피규어 스펙 등록
@@ -100,8 +100,8 @@ description: "Ingest any custom python plotting script and raw data, converting 
    * 레이아웃 배치 구조(예: `layout`, `mosaic`, `width_ratios` 등)를 수정하여 새 플롯이 서브패널로 정상 합류하도록 명시합니다.
 
 ### Phase 7: 빌드 실행 및 성공 확인
-1. `fa build <project_name> --preflight`(설치 전이면 `python -m fig_atlas build ...`)로 분석 → publish → **preflight** → verify를 실행합니다. 환경은 이름 있는 conda 환경 `fig-atlas`이고 어느 폴더에서든 `conda activate fig-atlas`로 켭니다. `fa build`는 conda를 활성화하지 않은 셸에서도 matplotlib DLL 경로(환경의 `Library/bin`)를 스스로 넣습니다.
-2. 분석 스크립트를 `fa` 없이 직접 실행할 때만, conda 미활성 셸에서 먼저 PATH를 보정합니다. 그러지 않으면 렌더링 시점에 트레이스백 없이 프로세스가 죽습니다. 가장 쉬운 방법은 `conda activate fig-atlas`입니다. 켤 수 없다면 환경 폴더(`conda env list`로 확인)의 `Library/bin`을 PATH 앞에 넣습니다. 예: PowerShell `$env:PATH = "<환경 폴더>\Library\bin;" + $env:PATH`.
+1. `fa build <project_name> --preflight`(설치 전이면 `python -m figrism build ...`)로 분석 → publish → **preflight** → verify를 실행합니다. 환경은 이름 있는 conda 환경 `figrism`이고 어느 폴더에서든 `conda activate figrism`으로 켭니다. `fa build`는 conda를 활성화하지 않은 셸에서도 matplotlib DLL 경로(환경의 `Library/bin`)를 스스로 넣습니다.
+2. 분석 스크립트를 `fa` 없이 직접 실행할 때만, conda 미활성 셸에서 먼저 PATH를 보정합니다. 그러지 않으면 렌더링 시점에 트레이스백 없이 프로세스가 죽습니다. 가장 쉬운 방법은 `conda activate figrism`입니다. 켤 수 없다면 환경 폴더(`conda env list`로 확인)의 `Library/bin`을 PATH 앞에 넣습니다. 예: PowerShell `$env:PATH = "<환경 폴더>\Library\bin;" + $env:PATH`.
 3. 빌드가 성공(`PASS`)하는지 확인합니다.
 4. **Preflight 결과를 확인하고 error부터 해소합니다** (`outputs/preflight/<project_name>/<figure>.png` 오버레이에 문제 위치가 번호와 함께 표시되고, `outputs/preflight/preflight_findings.csv`에 각 지적의 `hint`가 있습니다).
    * 글자 겹침·잘림·패널 침범·인쇄 시 최소 크기 미달 등 **error는 config(`plots`/`figures`/레이아웃 키)만 조정해 해소**하고 다시 `fa build <project_name> --preflight`로 확인합니다. 렌더러 코드 수정이 필요하면 하드코딩 없이 새 config 키로 노출합니다.
@@ -129,7 +129,7 @@ description: "Ingest any custom python plotting script and raw data, converting 
 * 확정되지 않은 항목(임계값·컬럼 매핑 등)은 반드시 질문으로 해소합니다. 이 게이트가 Case C의 성패를 가릅니다.
 
 ### C-3. 렌더러 확보 — 재사용 우선
-* 추론된 플롯 종류가 **기존 렌더러나 레시피와 일치**하면 새로 짜지 말고 재사용합니다(`fa renderers`로 이름 확인, `fig_atlas.render("<이름>", ...)`로 그리기). 차이는 `params`로 표현합니다.
+* 추론된 플롯 종류가 **기존 렌더러나 레시피와 일치**하면 새로 짜지 말고 재사용합니다(`fa renderers`로 이름 확인, `figrism.render("<이름>", ...)`로 그리기). 차이는 `params`로 표현합니다.
 * **진짜 새로운 플롯 타입**일 때만 `fa new renderer <plot> --plot-type <type>`으로 골격을 만들고, Phase 5 규칙(`render_<plot>(ax|fig, df, params)`, 하드코딩 금지, 스키마 필수, 렌더러는 모양 단위)에 따라 새 렌더러나 레시피를 완성하고 **라이브러리 자산으로 축적**합니다(다음 프로젝트가 재사용). 반복되는 스타일은 `styles/<name>.yaml` 프리셋으로 승격합니다.
 
 ### C-4. 번들·메타데이터 작성 (출처 표기)

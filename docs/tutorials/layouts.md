@@ -6,7 +6,7 @@ Without a script, a project's panels sit in an even grid. This tutorial moves a 
 
 ## Before you start
 
-Set up a copy of the fig-atlas repository as in [Install fig-atlas](../howto/install.md), section "Develop fig-atlas itself", and start at the repository root. The tutorial makes its own project, so it does not need the [first-figure tutorial](first_figure.md), though it helps to have done it.
+Set up a copy of the Figrism repository as in [Install Figrism](../howto/install.md), section "Develop Figrism itself", and start at the repository root. The tutorial makes its own project, so it does not need the [first-figure tutorial](first_figure.md), though it helps to have done it.
 
 ## 1. A project with three panels
 
@@ -51,10 +51,10 @@ The first command lists the five layouts; the second shows one in full -- its sh
 
 The analysis script (`analysis/panel-layout_analysis.py`) draws every `plots:` block with `draw_plots`, which makes the even grid. Four lines change. First the imports: the layouts, and `draw_plot`, which draws one `plots:` block into one cell.
 
-<!-- replace: analysis/panel-layout_analysis.py | from fig_atlas.bundle_figure import draw_plots -->
+<!-- replace: analysis/panel-layout_analysis.py | from figrism.bundle_figure import draw_plots -->
 ```python
-from fig_atlas import layouts  # noqa: E402
-from fig_atlas.bundle_figure import draw_plot  # noqa: E402
+from figrism import layouts  # noqa: E402
+from figrism.bundle_figure import draw_plot  # noqa: E402
 ```
 
 Then the comment above the drawing, which no longer holds:

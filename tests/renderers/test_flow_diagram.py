@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch  # noqa: E402
 
-from fig_atlas.renderers import render_flow_diagram  # noqa: E402
+from figrism.renderers import render_flow_diagram  # noqa: E402
 
 NODES = pd.DataFrame([
     {"id": "g", "x": 0, "y": 0, "w": 60, "h": 30, "title": "Build", "kind": "group"},

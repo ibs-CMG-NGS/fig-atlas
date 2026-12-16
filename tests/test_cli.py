@@ -1,4 +1,4 @@
-"""`fa` CLI (fig_atlas/cli.py) and project discovery/build (fig_atlas/projects.py).
+"""`fa` CLI (figrism/cli.py) and project discovery/build (figrism/projects.py).
 
 Builds run against a throwaway repository whose analysis/publish/verify
 scripts are stubs that log their call, so the orchestration (order, stop on
@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from fig_atlas.cli import EXIT_FAILED, EXIT_OK, EXIT_USAGE, _console_text, main
-from fig_atlas.projects import ProjectError, find_project, find_root, list_projects
+from figrism.cli import EXIT_FAILED, EXIT_OK, EXIT_USAGE, _console_text, main
+from figrism.projects import ProjectError, find_project, find_root, list_projects
 
 STUB = """import os, sys
 from pathlib import Path
@@ -24,8 +24,8 @@ sys.exit({code})
 
 @pytest.fixture
 def repo(tmp_path: Path, monkeypatch) -> Path:
-    import fig_atlas.projects as projects
-    (tmp_path / ".fig-atlas").write_text("")              # marks a project repository
+    import figrism.projects as projects
+    (tmp_path / ".figrism").write_text("")              # marks a project repository
     stubs = tmp_path / "stubs"
     stubs.mkdir()
     for step, name in (("PUBLISH_STEP", "build_atlas"), ("VERIFY_STEP", "verify_atlas"),
@@ -70,7 +70,7 @@ def test_repository_commands_still_need_a_repository(tmp_path, monkeypatch, caps
     monkeypatch.chdir(tmp_path)
     assert main(["list"]) == EXIT_USAGE
     assert main(["bundle", "check", str(tmp_path)]) == EXIT_USAGE
-    assert "no fig-atlas project repository" in capsys.readouterr().err
+    assert "no Figrism project repository" in capsys.readouterr().err
 
 
 def test_list_and_find(repo):

@@ -1,7 +1,7 @@
 """MkDocs hook (mkdocs.yml `hooks:`).
 
 - Links from a page to repository files outside docs/ -- AGENTS.md, examples/,
-  configs/, fig_atlas_omics/... -- point to the file on GitHub, so they work on
+  configs/, figrism_omics/... -- point to the file on GitHub, so they work on
   the site as they do on GitHub. Links inside docs/ are left to MkDocs (its
   strict build checks them).
 - Search per language: the i18n plugin writes one search index for both

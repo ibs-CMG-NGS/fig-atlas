@@ -1,4 +1,4 @@
-"""Case C example of fig-atlas: data and a hand-drawn sketch of the figure wanted.
+"""Case C example of Figrism: data and a hand-drawn sketch of the figure wanted.
 
     python examples/case_c/make_example.py
 

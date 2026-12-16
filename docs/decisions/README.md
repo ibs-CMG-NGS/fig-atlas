@@ -1,6 +1,6 @@
 # Design decisions (ADR)
 
-This folder records fig-atlas's main design decisions and their reasons. The rules themselves are in [`AGENTS.md`](../../AGENTS.md); here is **why each rule is so**. Decisions that lived only in conversations or a personal AI memory are moved into the repository, so other people and other agents see the same reasons.
+This folder records Figrism's main design decisions and their reasons. The rules themselves are in [`AGENTS.md`](../../AGENTS.md); here is **why each rule is so**. Decisions that lived only in conversations or a personal AI memory are moved into the repository, so other people and other agents see the same reasons.
 
 | # | Decision | Status |
 |---|---|---|
@@ -11,7 +11,7 @@ This folder records fig-atlas's main design decisions and their reasons. The rul
 | [0005](0005-agents-md-single-source.md) | The single source of the rules is the root `AGENTS.md` | Accepted (2026-10-08) |
 | [0006](0006-documentation-in-two-languages.md) | The documentation is English, the source of truth, with a Korean version beside it | Accepted (2026-10-14) |
 | [0007](0007-renderers-draw-results-they-do-not-compute.md) | Renderers draw the results a figure prints; the analysis script computes them | Accepted (2026-10-27) |
-| [0008](0008-bundles-state-where-they-came-from.md) | A bundle may state where it came from (`upstream`, optional); fig-atlas carries it and does not check it | Proposed (2026-11-11) |
+| [0008](0008-bundles-state-where-they-came-from.md) | A bundle may state where it came from (`upstream`, optional); Figrism carries it and does not check it | Proposed (2026-11-11) |
 | [0009](0009-project-renderers-stay-in-the-project.md) | A project's own renderers stay in the project; what they rely on is a public contract | Proposed (2026-11-18) |
 | [0010](0010-the-package-is-named-figrism.md) | The package is named Figrism; the old names keep working until 1.0 | Accepted (2026-12-17) |
 

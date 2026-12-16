@@ -7,7 +7,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from fig_atlas_omics.renderers import render_gene_model_track  # noqa: E402
+from figrism_omics.renderers import render_gene_model_track  # noqa: E402
 
 EXONS = pd.DataFrame({
     "gene_name": ["A", "A", "A", "B", "Gm1"],

@@ -1,6 +1,6 @@
 # How-to: draw a summary table
 
-A figure is not the only thing a paper shows. A table of group means, a table of constructs, a table of sequencing runs -- these belong on a page beside the figures, and until now they were the one thing fig-atlas could not draw: they were pasted in as a screenshot from a spreadsheet, at whatever font the spreadsheet happened to use.
+A figure is not the only thing a paper shows. A table of group means, a table of constructs, a table of sequencing runs -- these belong on a page beside the figures, and until now they were the one thing Figrism could not draw: they were pasted in as a screenshot from a spreadsheet, at whatever font the spreadsheet happened to use.
 
 The `table` renderer draws them at print size, in the publication convention, from the same bundles and the same config as a figure.
 
@@ -21,7 +21,7 @@ and submit the CSV itself -- `inputs/data.csv`, or the `outputs/supplementary/*.
 Any CSV is a table bundle: there are no required columns, because any table can be printed.
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/table raw_data/<project>/group_summary
+cp -r <figrism>/examples/gallery/table raw_data/<project>/group_summary
 # replace raw_data/<project>/group_summary/inputs/data.csv with your table
 fa bundle check raw_data/<project>/group_summary
 fa ingest bundle raw_data/<project>/group_summary --project <project>
@@ -70,7 +70,7 @@ Everything else -- the rules, the fonts, the spacing -- comes from the style pre
 
 ## 3. The look comes from a style preset
 
-`table_classic` is the publication convention: three horizontal rules (above the headings, under them, under the last row), no vertical rules, no fills. It ships with fig-atlas and is the renderer's default, so a project that sets nothing already draws it that way.
+`table_classic` is the publication convention: three horizontal rules (above the headings, under them, under the last row), no vertical rules, no fills. It ships with Figrism and is the renderer's default, so a project that sets nothing already draws it that way.
 
 For a table meant to be read on a screen rather than printed, `row_stripe: true` shades every other row. Do not put it in a paper.
 
@@ -110,10 +110,10 @@ A column format nobody sets is chosen from the data: a whole-number float loses 
 A script draws a table like any other shape, by name, and registers what it printed as that panel's source data:
 
 ```python
-import fig_atlas
-from fig_atlas import source_data
+import figrism
+from figrism import source_data
 
-printed = fig_atlas.render("table", ax, summary, cfg.get("plots", {}).get("group_summary", {}))
+printed = figrism.render("table", ax, summary, cfg.get("plots", {}).get("group_summary", {}))
 source_data.add(printed, panel="b", title="Latency by treatment group")
 ```
 

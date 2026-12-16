@@ -1,9 +1,9 @@
-# How-to: connect fig-atlas to AI agents (`fa mcp`)
+# How-to: connect Figrism to AI agents (`fa mcp`)
 
-fig-atlas's procedures (new project, bringing in a bundle, building, checking, promoting, retiring) are all `fa` commands. People run the commands themselves; AI agents call the same commands as **MCP (Model Context Protocol) tools**. MCP is the common protocol for agents to call outside tools, so with one server many agents — Claude Code, Gemini CLI, opencode, Antigravity, Cursor, Codex and others — use the same tools.
+Figrism's procedures (new project, bringing in a bundle, building, checking, promoting, retiring) are all `fa` commands. People run the commands themselves; AI agents call the same commands as **MCP (Model Context Protocol) tools**. MCP is the common protocol for agents to call outside tools, so with one server many agents — Claude Code, Gemini CLI, opencode, Antigravity, Cursor, Codex and others — use the same tools.
 
 ```bash
-fa mcp                     # or: python -m fig_atlas mcp [--root <repository>]
+fa mcp                     # or: python -m figrism mcp [--root <repository>]
 ```
 
 The agent starts this command as a child process and talks to it over standard input and output. Nothing more needs installing.
@@ -31,7 +31,7 @@ The tools' names, arguments and descriptions are generated from the `fa` command
 
 ## 3. Settings per agent
 
-In the examples below, `<python>` is the Python of the environment you installed fig-atlas into: a release, as in [Install](install.md), is all an agent needs. For a conda environment it is the python in that environment's folder that `conda env list` shows (e.g. on Windows `C:\Users\<user>\miniconda3\envs\figures\python.exe`, or `envs\fig-atlas` for the development environment of `environment.yml`; for a venv, `.venv\Scripts\python.exe`; in a shell with the environment on, `python -c "import sys; print(sys.executable)"` prints it too). If `fa` is on the PATH, `fa` can replace `<python> -m fig_atlas`. The server puts the DLL folder of a Windows conda environment (`Library/bin`) into its child processes, so that needs no setting. If you start the agent outside the repository, add `--root <repository path>` before `mcp`.
+In the examples below, `<python>` is the Python of the environment you installed Figrism into: a release, as in [Install](install.md), is all an agent needs. For a conda environment it is the python in that environment's folder that `conda env list` shows (e.g. on Windows `C:\Users\<user>\miniconda3\envs\figures\python.exe`, or `envs\figrism` for the development environment of `environment.yml`; for a venv, `.venv\Scripts\python.exe`; in a shell with the environment on, `python -c "import sys; print(sys.executable)"` prints it too). If `fa` is on the PATH, `fa` can replace `<python> -m figrism`. The server puts the DLL folder of a Windows conda environment (`Library/bin`) into its child processes, so that needs no setting. If you start the agent outside the repository, add `--root <repository path>` before `mcp`.
 
 **opencode** (tested, 2026-10-08) — the repository's `opencode.json`, or the file `OPENCODE_CONFIG` points to:
 
@@ -39,9 +39,9 @@ In the examples below, `<python>` is the Python of the environment you installed
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "fig-atlas": {
+    "figrism": {
       "type": "local",
-      "command": ["<python>", "-m", "fig_atlas", "mcp"],
+      "command": ["<python>", "-m", "figrism", "mcp"],
       "enabled": true
     }
   }
@@ -51,19 +51,19 @@ In the examples below, `<python>` is the Python of the environment you installed
 **Antigravity CLI** (tested, 2026-10-08):
 
 ```bash
-agy mcp add fig-atlas -- <python> -m fig_atlas mcp
+agy mcp add figrism -- <python> -m figrism mcp
 ```
 
 **Claude Code** (tested, 2026-10-13 — with an `--mcp-config` file):
 
 ```bash
-claude mcp add fig-atlas -- <python> -m fig_atlas mcp
+claude mcp add figrism -- <python> -m figrism mcp
 ```
 
 **Gemini CLI** — `~/.gemini/settings.json` or the repository's `.gemini/settings.json`:
 
 ```json
-{ "mcpServers": { "fig-atlas": { "command": "<python>", "args": ["-m", "fig_atlas", "mcp"] } } }
+{ "mcpServers": { "figrism": { "command": "<python>", "args": ["-m", "figrism", "mcp"] } } }
 ```
 
 **Cursor** — `.cursor/mcp.json`: the same `mcpServers` format as Gemini CLI.
@@ -71,23 +71,23 @@ claude mcp add fig-atlas -- <python> -m fig_atlas mcp
 **Codex CLI** — `~/.codex/config.toml` (Windows: `C:\Users\<user>\.codex\config.toml`; create it if missing):
 
 ```toml
-# Connects the fig-atlas tools to Codex.
-[mcp_servers.fig-atlas]
-# The Python with fig-atlas installed. Write Windows paths with forward slashes (/) or in single quotes
+# Connects the Figrism tools to Codex.
+[mcp_servers.figrism]
+# The Python with Figrism installed. Write Windows paths with forward slashes (/) or in single quotes
 # (inside double quotes, \ is a special character in TOML).
-command = 'C:\Users\<user>\miniconda3\envs\fig-atlas\python.exe'
-args = ["-m", "fig_atlas", "mcp"]
+command = 'C:\Users\<user>\miniconda3\envs\figrism\python.exe'
+args = ["-m", "figrism", "mcp"]
 # A build (fa_build) can take more than a minute depending on the figure. Raise the longest time (seconds) one tool may take.
 tool_timeout_sec = 600
 ```
 
-Codex reads the repository's `AGENTS.md` on its own, so the rules file needs no separate connection. Start `codex` in the repository folder, check with `/mcp` that `fig-atlas` is listed, and try "show me the project list with the fig-atlas tools" (section 4). This setting follows the format of Codex's documentation and has not yet been run in this repository (to be confirmed in the usability test).
+Codex reads the repository's `AGENTS.md` on its own, so the rules file needs no separate connection. Start `codex` in the repository folder, check with `/mcp` that `figrism` is listed, and try "show me the project list with the Figrism tools" (section 4). This setting follows the format of Codex's documentation and has not yet been run in this repository (to be confirmed in the usability test).
 
 Entries without "tested" follow the format of each agent's documentation and have not been run in this repository.
 
 ## 4. Checking the connection
 
-Ask the agent "show me the project list with the fig-atlas tools", and `fa_list` should be called. Also check that the agent's MCP list command (`opencode mcp list`, `agy mcp list`, `claude mcp list`, ...) shows `fig-atlas` as connected.
+Ask the agent "show me the project list with the Figrism tools", and `fa_list` should be called. Also check that the agent's MCP list command (`opencode mcp list`, `agy mcp list`, `claude mcp list`, ...) shows `figrism` as connected.
 
 ## 5. The rules agents follow
 

@@ -1,4 +1,4 @@
-# fig-atlas
+# Figrism
 
 A tool that **draws paper figures from a config, checks them before print, records where they came from, and manages them through a paper's life (exploration → paper figure → retirement)**. A field-neutral core is used together with domain packs (omics and others).
 

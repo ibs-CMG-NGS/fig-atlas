@@ -1,4 +1,4 @@
-# Layout example: fixed_size -- a panel kept at its printed size (fig_atlas/layouts/_core.py, "Fixed size").
+# Layout example: fixed_size -- a panel kept at its printed size (figrism/layouts/_core.py, "Fixed size").
 # A wide_bottom whose panel b is a square scatter of exactly 40 x 40 mm; a and c are fitted to their
 # cells as usual. Copy the figures: keys into your project config; panels: and rc: only serve this example.
 figures:
@@ -20,7 +20,7 @@ panels:                     # letter -> example bundle in examples/gallery/ (sta
   a: column_scatter
   b: correlation_scatter
   c: dose_response
-rc:                         # print typography in pt (the fig-atlas print preset), set once before drawing
+rc:                         # print typography in pt (the Figrism print preset), set once before drawing
   font.size: 7
   axes.titlesize: 8
   axes.labelsize: 7

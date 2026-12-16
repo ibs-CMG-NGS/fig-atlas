@@ -1,6 +1,6 @@
 # 하우투: 요약 표 그리기
 
-논문이 보여주는 것이 그림만은 아닙니다. 군별 평균 표, 제작한 construct 표, 시퀀싱 런 표 — 이런 것들은 그림 옆 페이지에 놓이는데, 지금까지 fig-atlas가 유일하게 그리지 못하던 것이 바로 이것이었습니다. 스프레드시트에서 캡처한 그림을, 그 스프레드시트가 쓰던 글꼴 그대로 붙여 넣어 왔습니다.
+논문이 보여주는 것이 그림만은 아닙니다. 군별 평균 표, 제작한 construct 표, 시퀀싱 런 표 — 이런 것들은 그림 옆 페이지에 놓이는데, 지금까지 Figrism이 유일하게 그리지 못하던 것이 바로 이것이었습니다. 스프레드시트에서 캡처한 그림을, 그 스프레드시트가 쓰던 글꼴 그대로 붙여 넣어 왔습니다.
 
 `table` 렌더러는 이 표를 인쇄 크기로, 출판 관례대로, 그림과 똑같은 번들과 똑같은 설정 파일에서 그립니다.
 
@@ -21,7 +21,7 @@
 어떤 CSV든 표 번들입니다. 필수 열이 없습니다 — 어떤 표든 인쇄할 수 있기 때문입니다.
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/table raw_data/<project>/group_summary
+cp -r <figrism>/examples/gallery/table raw_data/<project>/group_summary
 # raw_data/<project>/group_summary/inputs/data.csv 를 내 표로 바꿉니다
 fa bundle check raw_data/<project>/group_summary
 fa ingest bundle raw_data/<project>/group_summary --project <project>
@@ -70,7 +70,7 @@ plots:
 
 ## 3. 생김새는 스타일 프리셋에서 옵니다
 
-`table_classic`이 출판 관례입니다. 가로선 세 개(머리글 위, 머리글 아래, 마지막 행 아래), 세로선 없음, 칸 채움 없음. fig-atlas에 들어 있고 렌더러의 기본값이므로, 아무것도 지정하지 않은 프로젝트도 이미 그렇게 그립니다.
+`table_classic`이 출판 관례입니다. 가로선 세 개(머리글 위, 머리글 아래, 마지막 행 아래), 세로선 없음, 칸 채움 없음. Figrism에 들어 있고 렌더러의 기본값이므로, 아무것도 지정하지 않은 프로젝트도 이미 그렇게 그립니다.
 
 인쇄가 아니라 화면에서 읽을 표라면 `row_stripe: true`가 한 줄 건너 음영을 넣습니다. 논문에는 쓰지 마십시오.
 
@@ -110,10 +110,10 @@ tables:
 스크립트는 다른 형태와 똑같이 이름으로 표를 그리고, 인쇄한 내용을 그 패널의 source data로 등록합니다.
 
 ```python
-import fig_atlas
-from fig_atlas import source_data
+import figrism
+from figrism import source_data
 
-printed = fig_atlas.render("table", ax, summary, cfg.get("plots", {}).get("group_summary", {}))
+printed = figrism.render("table", ax, summary, cfg.get("plots", {}).get("group_summary", {}))
 source_data.add(printed, panel="b", title="Latency by treatment group")
 ```
 

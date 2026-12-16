@@ -8,7 +8,7 @@ You make one two-panel figure from start to finish with the example data in the 
 
 ## Before you start
 
-This tutorial uses the example data in a copy of the fig-atlas repository: set it up as in [Install fig-atlas](../howto/install.md), section "Develop fig-atlas itself" (`conda activate fig-atlas`), and start at the repository root. When `fa --help` lists the commands, you are ready.
+This tutorial uses the example data in a copy of the Figrism repository: set it up as in [Install Figrism](../howto/install.md), section "Develop Figrism itself" (`conda activate figrism`), and start at the repository root. When `fa --help` lists the commands, you are ready.
 
 The example data are in [`examples/`](../../examples/README.md): two bundles made by simulation (not measurements).
 
@@ -48,9 +48,9 @@ For each bundle you get the result, which figure it is (`plot_type`), the contra
 
 ```text
 ok           examples/dose_response
-    plot_type line_band -> contract core.line_band, renderer fig_atlas.renderers:render_line_band, 84 rows
+    plot_type line_band -> contract core.line_band, renderer figrism.renderers:render_line_band, 84 rows
 ok           examples/screen_hits
-    plot_type threshold_scatter -> contract core.threshold_scatter, renderer fig_atlas.renderers:render_threshold_scatter, 400 rows
+    plot_type threshold_scatter -> contract core.threshold_scatter, renderer figrism.renderers:render_threshold_scatter, 400 rows
 ```
 
 Both bundles are `ok` and match the contracts `core.line_band` and `core.threshold_scatter`. If something is wrong, the numbers of errors or warnings replace `ok`, with what is missing below. Generic figures name their columns in `plot_params` (e.g. `x_col: dose_uM`), and the checker sees whether the named columns exist ([table bundle contract](../contracts/table_bundle_contract.md)).

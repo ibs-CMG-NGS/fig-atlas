@@ -29,7 +29,7 @@ AI 도우미에게는 이렇게 요청합니다.
 
 ## 2. 해석안과 확인 (그리기 전)
 
-Case C의 규칙상 AI는 **코드를 만들기 전에** 해석안을 보여 주고 승인을 받습니다([`ingest_plot` 스킬](https://github.com/ibs-cmg-ngs/fig-atlas/blob/main/.agents/skills/ingest_plot/SKILL.md), C-2). 이번에 제시된 해석안은 이랬습니다.
+Case C의 규칙상 AI는 **코드를 만들기 전에** 해석안을 보여 주고 승인을 받습니다([`ingest_plot` 스킬](https://github.com/ibs-cmg-ngs/figrism/blob/main/.agents/skills/ingest_plot/SKILL.md), C-2). 이번에 제시된 해석안은 이랬습니다.
 
 **스케치와 데이터로 정한 것**
 

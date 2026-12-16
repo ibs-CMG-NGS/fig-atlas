@@ -1,4 +1,4 @@
-# Layout example: wide_bottom -- two panels over one full-width panel (fig_atlas/layouts/wide_bottom.py).
+# Layout example: wide_bottom -- two panels over one full-width panel (figrism/layouts/wide_bottom.py).
 # Copy the figures: keys into your project config; panels: and rc: only serve this example.
 figures:
   width_mm: 180               # Figure width in mm (two journal columns); the cells divide it
@@ -16,7 +16,7 @@ panels:                     # letter -> example bundle in examples/gallery/ (sta
   a: column_scatter
   b: correlation_scatter
   c: dose_response
-rc:                         # print typography in pt (the fig-atlas print preset), set once before drawing
+rc:                         # print typography in pt (the Figrism print preset), set once before drawing
   font.size: 7
   axes.titlesize: 8
   axes.labelsize: 7

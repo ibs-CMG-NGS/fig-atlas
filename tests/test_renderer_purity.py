@@ -4,7 +4,7 @@ A renderer may compute the geometry of its own shape: a Kaplan-Meier step curve,
 the mean and confidence band of a line, the order a dendrogram puts rows in, the
 density a violin draws. It may not run a test, a fit or any other analysis whose
 value it prints -- those arrive as columns (``r_col``, ``pvalue_col``) or as a
-statistics table the analysis script registers with ``fig_atlas.stats.record``.
+statistics table the analysis script registers with ``figrism.stats.record``.
 
 ``ALLOWED`` is the complete set of exceptions. Each entry states why the
 computation is the shape itself, or which card removes it. A new entry is a
@@ -19,7 +19,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGES = {"core": ROOT / "fig_atlas" / "renderers", "omics": ROOT / "fig_atlas_omics" / "renderers"}
+PACKAGES = {"core": ROOT / "figrism" / "renderers", "omics": ROOT / "figrism_omics" / "renderers"}
 ANALYSIS_ROOTS = ("scipy", "sklearn", "statsmodels")
 
 # (package/module.py, imported module) -> why it is allowed

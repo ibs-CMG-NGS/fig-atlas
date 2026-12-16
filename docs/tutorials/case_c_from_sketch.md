@@ -29,7 +29,7 @@ The request to the AI assistant:
 
 ## 2. The interpretation and its confirmation (before drawing)
 
-By the Case C rules the AI shows its interpretation and gets it approved **before making any code** ([the `ingest_plot` skill](https://github.com/ibs-cmg-ngs/fig-atlas/blob/main/.agents/skills/ingest_plot/SKILL.md), C-2). The interpretation shown this time:
+By the Case C rules the AI shows its interpretation and gets it approved **before making any code** ([the `ingest_plot` skill](https://github.com/ibs-cmg-ngs/figrism/blob/main/.agents/skills/ingest_plot/SKILL.md), C-2). The interpretation shown this time:
 
 **Settled from the sketch and the data**
 

@@ -2,13 +2,13 @@
 
 > **어느 길인가:** 이미 들여온 프로젝트를 빌드하며 구조를 보는 튜토리얼입니다. 이 프로젝트는 분석 스크립트가 정량하고 패널을 직접 배치하는 형태로, [Case A](case_a_port_script.md)로 옮긴 결과가 이런 모양이 됩니다. 들여오는 세 길은 [가이드 5장](../guide/05-entry-paths.md)에 있습니다.
 
-NGS가 아닌 데이터로 fig-atlas의 전 과정을 따라 합니다. 공개 현미경 이미지 세트 BBBC013에서, U2OS 세포의 FKHR-GFP가 Wortmannin 처리에 따라 세포질에서 핵으로 옮겨 가는 것을 보여 주는 3패널 그림을 만듭니다.
+NGS가 아닌 데이터로 Figrism의 전 과정을 따라 합니다. 공개 현미경 이미지 세트 BBBC013에서, U2OS 세포의 FKHR-GFP가 Wortmannin 처리에 따라 세포질에서 핵으로 옮겨 가는 것을 보여 주는 3패널 그림을 만듭니다.
 
 - **a:** 대표 이미지 두 장(약물 없음, 150 nM)
 - **b:** 웰별 핵/세포질 GFP 비율과 통계 검정
 - **c:** 농도 반응 곡선
 
-완성된 예제가 저장소에 있으므로(프로젝트 `pilot-imaging`), 이 문서는 각 파일이 무슨 일을 하는지 설명하며 직접 빌드해 봅니다. 오믹스 팩은 쓰지 않습니다. 코어(`fig_atlas`)만으로 끝까지 갑니다.
+완성된 예제가 저장소에 있으므로(프로젝트 `pilot-imaging`), 이 문서는 각 파일이 무슨 일을 하는지 설명하며 직접 빌드해 봅니다. 오믹스 팩은 쓰지 않습니다. 코어(`figrism`)만으로 끝까지 갑니다.
 
 준비물: 저장소 루트에서 `pip install -e .`를 한 Python 환경(README의 설치 절 참고). 시간은 데이터 내려받기(31 MB)를 포함해 10분 안팎입니다.
 
@@ -33,7 +33,7 @@ python scripts/fetch_bbbc013.py
 분석 스크립트의 핵심은 짧습니다.
 
 - **a 이미지:** `render_image_panel`에 원본 파일 두 개(GFP, DNA)를 넘기고, config의 크롭·표시 범위·색을 적용합니다. 미리 밝기를 올린 사본을 만들지 않습니다(AGENTS.md §4.7).
-- **b 정량:** DNA 채널에 Otsu 임계값을 적용해 핵을 찾고, 핵 둘레 고리를 세포질로 삼아 웰마다 GFP 비율을 계산합니다. 검정은 `fig_atlas.stats`(Welch)로 하고, 검정표를 `stats.record`로 등록합니다. 막대와 점은 `render_bar_scatter`가 그립니다.
+- **b 정량:** DNA 채널에 Otsu 임계값을 적용해 핵을 찾고, 핵 둘레 고리를 세포질로 삼아 웰마다 GFP 비율을 계산합니다. 검정은 `figrism.stats`(Welch)로 하고, 검정표를 `stats.record`로 등록합니다. 막대와 점은 `render_bar_scatter`가 그립니다.
 - **c 농도 반응:** `render_line_band`가 농도별 평균 ± SEM과 웰별 점을 로그 축에 그립니다.
 - **범례 숫자:** 웰 수, 핵 수, 이미지 크기, 검정 방법 문구를 `claims.record`로 기록합니다.
 - **Source Data:** 패널 b·c가 그린 표를 `source_data.add`로 등록합니다.

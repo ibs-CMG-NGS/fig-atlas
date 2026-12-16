@@ -1,4 +1,4 @@
-"""Config-key usage (fig_atlas.config_usage, roadmap 2.1): what a build read,
+"""Config-key usage (figrism.config_usage, roadmap 2.1): what a build read,
 what it asked for but the config lacked, and what fa lint makes of that."""
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import json
 
 import pytest
 
-from fig_atlas import config_usage as cu
+from figrism import config_usage as cu
 
 
 @pytest.fixture(autouse=True)
@@ -64,7 +64,7 @@ def test_instrumented_renderers_record_the_defaults_they_fall_back_on():
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import pandas as pd
-    from fig_atlas import renderers as R
+    from figrism import renderers as R
     cu.instrument_renderers()
     cu.instrument_renderers()                                # idempotent
     assert R.render_stacked_share_hbar._fa_tracked
@@ -84,10 +84,10 @@ def test_packs_are_wrapped_only_when_a_script_imports_them():
     import sys
     code = (
         "import sys\n"
-        "from fig_atlas import config_usage as cu\n"
+        "from figrism import config_usage as cu\n"
         "cu.instrument_renderers()\n"
-        "print('loaded_before', 'fig_atlas_omics' in sys.modules)\n"
-        "from fig_atlas_omics.renderers import render_volcano\n"
+        "print('loaded_before', 'figrism_omics' in sys.modules)\n"
+        "from figrism_omics.renderers import render_volcano\n"
         "print('wrapped_after', getattr(render_volcano, '_fa_tracked', False))\n"
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
@@ -101,10 +101,10 @@ def test_core_renderers_are_wrapped_only_when_a_script_imports_them():
     import sys
     code = (
         "import sys\n"
-        "from fig_atlas import config_usage as cu\n"
+        "from figrism import config_usage as cu\n"
         "cu.instrument_renderers()\n"
-        "print('loaded_before', 'fig_atlas.renderers' in sys.modules)\n"
-        "from fig_atlas.renderers import render_stacked_share_hbar\n"
+        "print('loaded_before', 'figrism.renderers' in sys.modules)\n"
+        "from figrism.renderers import render_stacked_share_hbar\n"
         "print('wrapped_after', getattr(render_stacked_share_hbar, '_fa_tracked', False))\n"
     )
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout

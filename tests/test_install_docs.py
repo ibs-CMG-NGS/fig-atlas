@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["README.md", "docs/howto/install.md", "docs/howto/install.ko.md"]
-TAG = re.compile(r"fig-atlas(?:@|/archive/refs/tags/)v(\d+\.\d+\.\d+)")
+TAG = re.compile(r"figrism(?:@|/archive/refs/tags/)v(\d+\.\d+\.\d+)")
 SHOWN = re.compile(r"`fa (\d+\.\d+\.\d+) \(")
 
 

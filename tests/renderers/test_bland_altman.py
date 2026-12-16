@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
 
-from fig_atlas.renderers import render_bland_altman  # noqa: E402
+from figrism.renderers import render_bland_altman  # noqa: E402
 
 DATA = pd.DataFrame({"lab": [10.0, 20.0, 30.0, 40.0], "device": [9.0, 21.0, 28.0, 41.0],
                      "site": ["x", "x", "y", "y"],

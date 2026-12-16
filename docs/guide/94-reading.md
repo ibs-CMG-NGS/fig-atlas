@@ -13,7 +13,7 @@ reviewed: 2026-10-14
 
 ## Do a task (how-to)
 
-- [Connect AI agents](../howto/ai_agents.md): connect the fig-atlas tools to Claude Code, Gemini CLI, opencode, Antigravity, Cursor or Codex.
+- [Connect AI agents](../howto/ai_agents.md): connect the Figrism tools to Claude Code, Gemini CLI, opencode, Antigravity, Cursor or Codex.
 - [Write a domain pack](../howto/new_domain_pack.md): add the data formats and figures of another field, such as electrophysiology or imaging (for developers).
 
 ## Look up (reference)

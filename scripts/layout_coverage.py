@@ -28,7 +28,7 @@ Per script (CSV columns):
   colour bar put over the panels), ``band`` (a second grid laid over one band
   of the first, to give that row its own columns or width), ``canvas`` (an axes
   over the whole figure), ``coordinates`` (anything else placed by numbers).
-- ``matched_layout`` -- the layout of ``fig_atlas.layouts`` that draws the same
+- ``matched_layout`` -- the layout of ``figrism.layouts`` that draws the same
   top-level arrangement, or empty; ``reason`` says why none does. A cell that
   holds its own grid (``nested``) still matches: the layout gives the cells,
   and the inner grid stays the panel's own code. ``composed`` is 1 when the

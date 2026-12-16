@@ -53,7 +53,7 @@ Attaching a bundle (`fa ingest bundle`) writes a block like this under `plots:`,
 
 ```yaml
   dose_response:
-    renderer: "fig_atlas.renderers:render_line_band"   # what draws it: the component for this kind of figure (written by ingest)
+    renderer: "figrism.renderers:render_line_band"   # what draws it: the component for this kind of figure (written by ingest)
     bundle: "examples/dose_response"                   # what it draws: the data, read only
     x_col: "dose_uM"        # Column with the x values ... (from the bundle)
     y_col: "viability"      # Column with the values ... (from the bundle)

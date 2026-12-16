@@ -8,7 +8,7 @@
 
 ## 준비
 
-이 튜토리얼은 fig-atlas 저장소 사본의 예제 데이터를 씁니다. [fig-atlas 설치](../howto/install.md)의 "fig-atlas 자체를 고칠 때" 절대로 준비하고(`conda activate fig-atlas`), 저장소 루트에서 시작합니다. `fa --help`가 명령 목록을 보여 주면 준비가 된 것입니다.
+이 튜토리얼은 Figrism 저장소 사본의 예제 데이터를 씁니다. [Figrism 설치](../howto/install.md)의 "Figrism 자체를 고칠 때" 절대로 준비하고(`conda activate figrism`), 저장소 루트에서 시작합니다. `fa --help`가 명령 목록을 보여 주면 준비가 된 것입니다.
 
 예제 데이터는 [`examples/`](../../examples/README.md)에 있습니다. 시뮬레이션으로 만든 두 번들입니다(실측값이 아님).
 
@@ -48,9 +48,9 @@ fa bundle check examples/dose_response examples/screen_hits
 
 ```text
 ok           examples/dose_response
-    plot_type line_band -> contract core.line_band, renderer fig_atlas.renderers:render_line_band, 84 rows
+    plot_type line_band -> contract core.line_band, renderer figrism.renderers:render_line_band, 84 rows
 ok           examples/screen_hits
-    plot_type threshold_scatter -> contract core.threshold_scatter, renderer fig_atlas.renderers:render_threshold_scatter, 400 rows
+    plot_type threshold_scatter -> contract core.threshold_scatter, renderer figrism.renderers:render_threshold_scatter, 400 rows
 ```
 
 두 번들 모두 `ok`이고 계약 `core.line_band`, `core.threshold_scatter`에 맞습니다. 문제가 있으면 `ok` 자리에 오류·경고 수가, 그 아래에 무엇이 빠졌는지가 나옵니다. 범용 그림은 열 이름을 `plot_params`에서 지정합니다(예: `x_col: dose_uM`). 검사기는 지정된 열이 실제로 있는지 봅니다([표 번들 계약서](../contracts/table_bundle_contract.md)).

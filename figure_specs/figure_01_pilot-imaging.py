@@ -1,6 +1,6 @@
 """Figure 1 of the imaging pilot (roadmap 6a.4): FKHR-GFP translocation, BBBC013v1."""
 
-from fig_atlas import FigureSpec, get_config, publish
+from figrism import FigureSpec, get_config, publish
 
 SPEC = FigureSpec(
     number=1,

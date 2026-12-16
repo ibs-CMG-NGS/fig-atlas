@@ -1,8 +1,8 @@
 # How-to: 새 분야 팩 만들기
 
-fig-atlas의 코어(`fig_atlas`)는 분야와 무관합니다. 전기생리, 이미징, 임상처럼 특정 분야의 지식은 **분야 팩**이라는 별도 패키지에 담고, 코어는 진입점(entry point)으로만 팩을 찾습니다. 오믹스 팩 `fig_atlas_omics`가 첫 번째 예입니다.
+Figrism의 코어(`figrism`)는 분야와 무관합니다. 전기생리, 이미징, 임상처럼 특정 분야의 지식은 **분야 팩**이라는 별도 패키지에 담고, 코어는 진입점(entry point)으로만 팩을 찾습니다. 오믹스 팩 `figrism_omics`가 첫 번째 예입니다.
 
-이 문서는 전기생리 팩 `fig_atlas_ephys`를 예로, 팩을 처음부터 만드는 과정을 보여 줍니다. 아래 코드 블록 중 `<!-- file: ... -->` 표시가 붙은 것은 `tests/test_example_pack.py`가 그대로 꺼내 실제 팩을 만들고 인식되는지 확인합니다. 그래서 이 문서의 예제는 항상 동작합니다.
+이 문서는 전기생리 팩 `figrism_ephys`를 예로, 팩을 처음부터 만드는 과정을 보여 줍니다. 아래 코드 블록 중 `<!-- file: ... -->` 표시가 붙은 것은 `tests/test_example_pack.py`가 그대로 꺼내 실제 팩을 만들고 인식되는지 확인합니다. 그래서 이 문서의 예제는 항상 동작합니다.
 
 ## 1. 무엇을 팩에 넣나
 
@@ -19,7 +19,7 @@ fig-atlas의 코어(`fig_atlas`)는 분야와 무관합니다. 전기생리, 이
 ## 2. 패키지 구조
 
 ```
-fig_atlas_ephys/
+figrism_ephys/
   __init__.py
   contracts.py        # 번들 계약 + plot_type -> 렌더러 매핑
   recipes.py          # 레시피
@@ -28,18 +28,18 @@ fig_atlas_ephys/
 
 팩은 코어를 import해도 되지만, 코어는 팩을 import하지 않습니다.
 
-<!-- file: fig_atlas_ephys/__init__.py -->
+<!-- file: figrism_ephys/__init__.py -->
 ```python
-"""Electrophysiology pack for fig-atlas (example from docs/howto/new_domain_pack.md)."""
+"""Electrophysiology pack for Figrism (example from docs/howto/new_domain_pack.md)."""
 ```
 
 ## 3. 계약
 
 번들의 `metadata.yaml`에 적힌 `plot_type`으로 계약이 정해집니다. `required`는 그리는 데 꼭 필요한 열(없으면 오류), `expected`는 문서가 요구하는 나머지 열(없으면 경고)입니다. `INGEST`는 `plot_type`을 그릴 함수(또는 레시피 이름)로 잇습니다.
 
-<!-- file: fig_atlas_ephys/contracts.py -->
+<!-- file: figrism_ephys/contracts.py -->
 ```python
-from fig_atlas.contracts import Contract
+from figrism.contracts import Contract
 
 CONTRACTS = [
     Contract("ephys.iv", ("iv_curve",),
@@ -50,19 +50,19 @@ CONTRACTS = [
 ]
 
 # plot_type -> "module:function" that draws it
-INGEST = {"iv_curve": "fig_atlas_ephys.recipes:render_iv_curve"}
+INGEST = {"iv_curve": "figrism_ephys.recipes:render_iv_curve"}
 ```
 
 ## 4. 레시피
 
 레시피는 코어 렌더러 하나와, 이 분야에서의 열 역할·기본값을 묶은 데이터입니다. 아래는 I-V 곡선을 코어의 `line_band`(선 + 오차 띠)로 그리는 레시피입니다. `surface`는 프로젝트 config에서 쓸 파라미터 이름, `aliases`는 그 이름과 범용 이름의 대응입니다.
 
-<!-- file: fig_atlas_ephys/recipes.py -->
+<!-- file: figrism_ephys/recipes.py -->
 ```python
-from fig_atlas.recipes import recipe, render
+from figrism.recipes import recipe, render
 
 IV_CURVE = recipe(
-    "iv_curve", "fig_atlas.renderers.line_band:render_line_band",
+    "iv_curve", "figrism.renderers.line_band:render_line_band",
     defaults={"x_col": "voltage_mV", "y_col": "current_pA", "error": "sem",
               "labels_xlabel": "Membrane potential (mV)", "labels_ylabel": "Current (pA)",
               "zero_line": True, "show_points": True},
@@ -81,7 +81,7 @@ def render_iv_curve(ax, df, params=None):
 
 팩은 `fa` 아래에 자기 명령을 붙일 수 있습니다. `register`는 하위 명령을 만들고 `{이름: 처리 함수}`를 돌려줍니다. 코어 명령과 이름이 같으면 코어가 우선합니다.
 
-<!-- file: fig_atlas_ephys/cli.py -->
+<!-- file: figrism_ephys/cli.py -->
 ```python
 import json
 
@@ -105,26 +105,26 @@ def run(args, root):
 
 <!-- file: entry_points.toml -->
 ```toml
-[project.entry-points."fig_atlas.contracts"]
-ephys = "fig_atlas_ephys.contracts:CONTRACTS"
+[project.entry-points."figrism.contracts"]
+ephys = "figrism_ephys.contracts:CONTRACTS"
 
-[project.entry-points."fig_atlas.ingest"]
-ephys = "fig_atlas_ephys.contracts:INGEST"
+[project.entry-points."figrism.ingest"]
+ephys = "figrism_ephys.contracts:INGEST"
 
-[project.entry-points."fig_atlas.recipes"]
-ephys = "fig_atlas_ephys.recipes:RECIPES"
+[project.entry-points."figrism.recipes"]
+ephys = "figrism_ephys.recipes:RECIPES"
 
-[project.entry-points."fig_atlas.commands"]
-ephys = "fig_atlas_ephys.cli:register"
+[project.entry-points."figrism.commands"]
+ephys = "figrism_ephys.cli:register"
 ```
 
 | 그룹 | 값 | 쓰임 |
 |---|---|---|
-| `fig_atlas.renderers` | 렌더러 패키지 (`"pack.renderers"`) | 이 분야 고유 모양이 있을 때만 |
-| `fig_atlas.contracts` | `Contract` 목록 | `fa bundle check` |
-| `fig_atlas.ingest` | `{plot_type: "module:function"}` | `fa bundle check`가 그릴 렌더러를 보여 줌 |
-| `fig_atlas.recipes` | `Recipe` 목록 | `fig_atlas.render("이름", ...)`, `fa renderers` |
-| `fig_atlas.commands` | `register(subparsers)` 함수 | `fa <팩 명령>` |
+| `figrism.renderers` | 렌더러 패키지 (`"pack.renderers"`) | 이 분야 고유 모양이 있을 때만 |
+| `figrism.contracts` | `Contract` 목록 | `fa bundle check` |
+| `figrism.ingest` | `{plot_type: "module:function"}` | `fa bundle check`가 그릴 렌더러를 보여 줌 |
+| `figrism.recipes` | `Recipe` 목록 | `figrism.render("이름", ...)`, `fa renderers` |
+| `figrism.commands` | `register(subparsers)` 함수 | `fa <팩 명령>` |
 
 그다음 설치합니다. 진입점은 설치할 때 등록되므로, 바꿀 때마다 다시 실행합니다.
 
@@ -144,8 +144,8 @@ fa ephys list                   # 팩의 명령
 분석 스크립트에서는 이름으로 그립니다. 레시피가 어느 팩에 있는지 몰라도 됩니다.
 
 ```python
-import fig_atlas
-fig_atlas.render("iv_curve", ax, df, params={"error": "sem"})
+import figrism
+figrism.render("iv_curve", ax, df, params={"error": "sem"})
 ```
 
 팩에 렌더러를 넣었다면 각 렌더러에 `SCHEMA`가 있어야 하고(`tests/test_renderer_schemas.py`가 모든 등록 패키지를 검사합니다), 하드코딩된 스타일 값이 없어야 합니다(`fa lint --hardcoded`).

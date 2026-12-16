@@ -4,7 +4,7 @@
 
 ## Start from an example (no code)
 
-Each picture below is drawn from a small synthetic data bundle in `examples/gallery/`, exactly as `fa ingest bundle` would draw it, at single-column size (85 mm). Pick the picture closest to the figure you need, copy its folder, replace `inputs/data.csv` with your table -- same column names, or name yours in `plot_params` -- and run the commands under it. The config block `fa ingest bundle` writes lists every setting with its unit and what it changes ([config reference](config.md)). A test builds every example and checks it with preflight. Pictures are grouped by what the plot *does*, not by the field or the package it came from (`fig_atlas/family.py`).
+Each picture below is drawn from a small synthetic data bundle in `examples/gallery/`, exactly as `fa ingest bundle` would draw it, at single-column size (85 mm). Pick the picture closest to the figure you need, copy its folder, replace `inputs/data.csv` with your table -- same column names, or name yours in `plot_params` -- and run the commands under it. The config block `fa ingest bundle` writes lists every setting with its unit and what it changes ([config reference](config.md)). A test builds every example and checks it with preflight. Pictures are grouped by what the plot *does*, not by the field or the package it came from (`figrism/family.py`).
 
 Jump to: [Column](#column) | [XY](#xy) | [Grouped](#grouped) | [Survival](#survival) | [Parts of a whole](#parts-of-a-whole) | [Multiple variables](#multiple-variables) | [Diagnostic](#diagnostic) | [Image](#image) | [Table](#table) | [Schematic](#schematic) | [Field-specific](#field-specific).
 
@@ -47,10 +47,10 @@ plot_params:
   title_size: 8                 # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/bar_scatter raw_data/<project>/
+cp -r <figrism>/examples/gallery/bar_scatter raw_data/<project>/
 fa bundle check raw_data/<project>/bar_scatter
 fa ingest bundle raw_data/<project>/bar_scatter --project <project>
 fa build <project> --preflight
@@ -86,10 +86,10 @@ plot_params:
   labels_ylabel: "Relative expression"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/boxplot raw_data/<project>/
+cp -r <figrism>/examples/gallery/boxplot raw_data/<project>/
 fa bundle check raw_data/<project>/boxplot
 fa ingest bundle raw_data/<project>/boxplot --project <project>
 fa build <project> --preflight
@@ -133,10 +133,10 @@ plot_params:
   labels_ylabel: "Plasma IL-6 (pg/mL)"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/column_scatter raw_data/<project>/
+cp -r <figrism>/examples/gallery/column_scatter raw_data/<project>/
 fa bundle check raw_data/<project>/column_scatter
 fa ingest bundle raw_data/<project>/column_scatter --project <project>
 fa build <project> --preflight
@@ -178,10 +178,10 @@ plot_params:
   value_label_fontsize: 6       # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/count_summary raw_data/<project>/
+cp -r <figrism>/examples/gallery/count_summary raw_data/<project>/
 fa bundle check raw_data/<project>/count_summary
 fa ingest bundle raw_data/<project>/count_summary --project <project>
 fa build <project> --preflight
@@ -220,10 +220,10 @@ plot_params:
   xlabel: "log odds ratio (95 % CI)"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/effect_dots raw_data/<project>/
+cp -r <figrism>/examples/gallery/effect_dots raw_data/<project>/
 fa bundle check raw_data/<project>/effect_dots
 fa ingest bundle raw_data/<project>/effect_dots --project <project>
 fa build <project> --preflight
@@ -265,10 +265,10 @@ plot_params:
   tick_label_size: 6            # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/go_bar raw_data/<project>/
+cp -r <figrism>/examples/gallery/go_bar raw_data/<project>/
 fa bundle check raw_data/<project>/go_bar
 fa ingest bundle raw_data/<project>/go_bar --project <project>
 fa build <project> --preflight
@@ -305,10 +305,10 @@ plot_params:
   labels_xlabel: "Cell diameter (um)"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/histogram raw_data/<project>/
+cp -r <figrism>/examples/gallery/histogram raw_data/<project>/
 fa bundle check raw_data/<project>/histogram
 fa ingest bundle raw_data/<project>/histogram --project <project>
 fa build <project> --preflight
@@ -355,10 +355,10 @@ plot_params:
   labels_ylabel: "Fasting glucose (mmol/l)"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/paired_plot raw_data/<project>/
+cp -r <figrism>/examples/gallery/paired_plot raw_data/<project>/
 fa bundle check raw_data/<project>/paired_plot
 fa ingest bundle raw_data/<project>/paired_plot --project <project>
 fa build <project> --preflight
@@ -400,10 +400,10 @@ plot_params:
   labels_xlabel: "Escape latency (s)"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/raincloud raw_data/<project>/
+cp -r <figrism>/examples/gallery/raincloud raw_data/<project>/
 fa bundle check raw_data/<project>/raincloud
 fa ingest bundle raw_data/<project>/raincloud --project <project>
 fa build <project> --preflight
@@ -441,10 +441,10 @@ plot_params:
   labels_xlabel: ""
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/violin raw_data/<project>/
+cp -r <figrism>/examples/gallery/violin raw_data/<project>/
 fa bundle check raw_data/<project>/violin
 fa ingest bundle raw_data/<project>/violin --project <project>
 fa build <project> --preflight
@@ -497,10 +497,10 @@ plot_params:
   labels_ylabel: "Fat mass (g)"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/correlation_scatter raw_data/<project>/
+cp -r <figrism>/examples/gallery/correlation_scatter raw_data/<project>/
 fa bundle check raw_data/<project>/correlation_scatter
 fa ingest bundle raw_data/<project>/correlation_scatter --project <project>
 fa build <project> --preflight
@@ -539,10 +539,10 @@ plot_params:
   labels_ylabel: "Viability (% of control)"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/dose_response raw_data/<project>/
+cp -r <figrism>/examples/gallery/dose_response raw_data/<project>/
 fa bundle check raw_data/<project>/dose_response
 fa ingest bundle raw_data/<project>/dose_response --project <project>
 fa build <project> --preflight
@@ -584,10 +584,10 @@ plot_params:
   ylabel: "Signal (log2)"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/group_scatter raw_data/<project>/
+cp -r <figrism>/examples/gallery/group_scatter raw_data/<project>/
 fa bundle check raw_data/<project>/group_scatter
 fa ingest bundle raw_data/<project>/group_scatter --project <project>
 fa build <project> --preflight
@@ -627,10 +627,10 @@ plot_params:
   labels_ylabel: "OD600"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/line_band raw_data/<project>/
+cp -r <figrism>/examples/gallery/line_band raw_data/<project>/
 fa bundle check raw_data/<project>/line_band
 fa ingest bundle raw_data/<project>/line_band --project <project>
 fa build <project> --preflight
@@ -671,10 +671,10 @@ plot_params:
   dot_size: 6                   # pt^2
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/ma_plot raw_data/<project>/
+cp -r <figrism>/examples/gallery/ma_plot raw_data/<project>/
 fa bundle check raw_data/<project>/ma_plot
 fa ingest bundle raw_data/<project>/ma_plot --project <project>
 fa build <project> --preflight
@@ -719,10 +719,10 @@ plot_params:
   labels_ylabel: "-log10 adjusted P"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/threshold_scatter raw_data/<project>/
+cp -r <figrism>/examples/gallery/threshold_scatter raw_data/<project>/
 fa bundle check raw_data/<project>/threshold_scatter
 fa ingest bundle raw_data/<project>/threshold_scatter --project <project>
 fa build <project> --preflight
@@ -750,7 +750,7 @@ Inputs: `data.csv`. `metadata/metadata.yaml`:
 ```yaml
 # Gallery example (examples/make_gallery.py): synthetic data, not measurements.
 # inputs/data.csv: one row per tested gene -- gene_id, symbol, base_mean, log2FC, pvalue, padj
-# (omics pack contract de_go.volcano: fig_atlas_omics/contracts/de_go_bundle_contract.md).
+# (omics pack contract de_go.volcano: figrism_omics/contracts/de_go_bundle_contract.md).
 plot_type: volcano
 plot_params:
   log2fc_threshold: 1.0
@@ -765,10 +765,10 @@ plot_params:
   dot_size: 6                   # pt^2
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/volcano raw_data/<project>/
+cp -r <figrism>/examples/gallery/volcano raw_data/<project>/
 fa bundle check raw_data/<project>/volcano
 fa ingest bundle raw_data/<project>/volcano --project <project>
 fa build <project> --preflight
@@ -818,10 +818,10 @@ plot_params:
   labels_ylabel: "Relative expression"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/grouped_bar raw_data/<project>/
+cp -r <figrism>/examples/gallery/grouped_bar raw_data/<project>/
 fa bundle check raw_data/<project>/grouped_bar
 fa ingest bundle raw_data/<project>/grouped_bar --project <project>
 fa build <project> --preflight
@@ -853,7 +853,7 @@ Inputs: `data.csv`. `metadata/metadata.yaml`:
 ```yaml
 # Gallery example (examples/make_gallery.py): synthetic data, not measurements.
 # inputs/data.csv: one row per animal -- group, days (to death or last follow-up), died (1) or censored (0).
-# No test is drawn; compare groups with a log-rank test through fig_atlas.stats.
+# No test is drawn; compare groups with a log-rank test through figrism.stats.
 plot_type: survival
 plot_params:
   time_col: days
@@ -862,10 +862,10 @@ plot_params:
   labels_xlabel: "Days"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/survival raw_data/<project>/
+cp -r <figrism>/examples/gallery/survival raw_data/<project>/
 fa bundle check raw_data/<project>/survival
 fa ingest bundle raw_data/<project>/survival --project <project>
 fa build <project> --preflight
@@ -906,10 +906,10 @@ plot_params:
   labels_xlabel: ""
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/stacked_bar raw_data/<project>/
+cp -r <figrism>/examples/gallery/stacked_bar raw_data/<project>/
 fa bundle check raw_data/<project>/stacked_bar
 fa ingest bundle raw_data/<project>/stacked_bar --project <project>
 fa build <project> --preflight
@@ -947,10 +947,10 @@ plot_params:
   title_size: 8                 # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/upset raw_data/<project>/
+cp -r <figrism>/examples/gallery/upset raw_data/<project>/
 fa bundle check raw_data/<project>/upset
 fa ingest bundle raw_data/<project>/upset --project <project>
 fa build <project> --preflight
@@ -985,10 +985,10 @@ plot_params:
   title_size: 7                 # pt; the title and its count line (the renderer's own default is for a larger canvas)
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/venn raw_data/<project>/
+cp -r <figrism>/examples/gallery/venn raw_data/<project>/
 fa bundle check raw_data/<project>/venn
 fa ingest bundle raw_data/<project>/venn --project <project>
 fa build <project> --preflight
@@ -1030,10 +1030,10 @@ plot_params:
   mark: square                  # or circle
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/correlation_matrix raw_data/<project>/
+cp -r <figrism>/examples/gallery/correlation_matrix raw_data/<project>/
 fa bundle check raw_data/<project>/correlation_matrix
 fa ingest bundle raw_data/<project>/correlation_matrix --project <project>
 fa build <project> --preflight
@@ -1072,10 +1072,10 @@ plot_params:
   tick_label_size: 6            # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/cross_condition_dotplot raw_data/<project>/
+cp -r <figrism>/examples/gallery/cross_condition_dotplot raw_data/<project>/
 fa bundle check raw_data/<project>/cross_condition_dotplot
 fa ingest bundle raw_data/<project>/cross_condition_dotplot --project <project>
 fa build <project> --preflight
@@ -1113,10 +1113,10 @@ plot_params:
   tick_label_size: 6            # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/cross_condition_heatmap raw_data/<project>/
+cp -r <figrism>/examples/gallery/cross_condition_heatmap raw_data/<project>/
 fa bundle check raw_data/<project>/cross_condition_heatmap
 fa ingest bundle raw_data/<project>/cross_condition_heatmap --project <project>
 fa build <project> --preflight
@@ -1157,10 +1157,10 @@ plot_params:
   legend_fontsize: 5            # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/dot_matrix raw_data/<project>/
+cp -r <figrism>/examples/gallery/dot_matrix raw_data/<project>/
 fa bundle check raw_data/<project>/dot_matrix
 fa ingest bundle raw_data/<project>/dot_matrix --project <project>
 fa build <project> --preflight
@@ -1201,10 +1201,10 @@ plot_params:
   tick_label_size: 6            # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/go_cluster_dot raw_data/<project>/
+cp -r <figrism>/examples/gallery/go_cluster_dot raw_data/<project>/
 fa bundle check raw_data/<project>/go_cluster_dot
 fa ingest bundle raw_data/<project>/go_cluster_dot --project <project>
 fa build <project> --preflight
@@ -1243,10 +1243,10 @@ plot_params:
   tick_label_size: 6            # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/go_dot raw_data/<project>/
+cp -r <figrism>/examples/gallery/go_dot raw_data/<project>/
 fa bundle check raw_data/<project>/go_dot
 fa ingest bundle raw_data/<project>/go_dot --project <project>
 fa build <project> --preflight
@@ -1284,10 +1284,10 @@ plot_params:
   axes_label_size: 7            # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/heatmap raw_data/<project>/
+cp -r <figrism>/examples/gallery/heatmap raw_data/<project>/
 fa bundle check raw_data/<project>/heatmap
 fa ingest bundle raw_data/<project>/heatmap --project <project>
 fa build <project> --preflight
@@ -1328,10 +1328,10 @@ plot_params:
   tick_label_size: 6            # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/motif_dotplot raw_data/<project>/
+cp -r <figrism>/examples/gallery/motif_dotplot raw_data/<project>/
 fa bundle check raw_data/<project>/motif_dotplot
 fa ingest bundle raw_data/<project>/motif_dotplot --project <project>
 fa build <project> --preflight
@@ -1377,10 +1377,10 @@ plot_params:
   margin_right: 0.8             # fraction of the figure; room for the colour bar and its title
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/multi_group_heatmap raw_data/<project>/
+cp -r <figrism>/examples/gallery/multi_group_heatmap raw_data/<project>/
 fa bundle check raw_data/<project>/multi_group_heatmap
 fa ingest bundle raw_data/<project>/multi_group_heatmap --project <project>
 fa build <project> --preflight
@@ -1422,10 +1422,10 @@ plot_params:
   tick_label_size: 6            # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/pca raw_data/<project>/
+cp -r <figrism>/examples/gallery/pca raw_data/<project>/
 fa bundle check raw_data/<project>/pca
 fa ingest bundle raw_data/<project>/pca --project <project>
 fa build <project> --preflight
@@ -1465,10 +1465,10 @@ plot_params:
   tick_label_size: 6            # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/peak_feature_enrichment raw_data/<project>/
+cp -r <figrism>/examples/gallery/peak_feature_enrichment raw_data/<project>/
 fa bundle check raw_data/<project>/peak_feature_enrichment
 fa ingest bundle raw_data/<project>/peak_feature_enrichment --project <project>
 fa build <project> --preflight
@@ -1513,10 +1513,10 @@ plot_params:
   labels_ylabel: "Laboratory − device (%)"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/bland_altman raw_data/<project>/
+cp -r <figrism>/examples/gallery/bland_altman raw_data/<project>/
 fa bundle check raw_data/<project>/bland_altman
 fa ingest bundle raw_data/<project>/bland_altman --project <project>
 fa build <project> --preflight
@@ -1558,10 +1558,10 @@ plot_params:
   legend_loc: "lower right"
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/roc_curve raw_data/<project>/
+cp -r <figrism>/examples/gallery/roc_curve raw_data/<project>/
 fa bundle check raw_data/<project>/roc_curve
 fa ingest bundle raw_data/<project>/roc_curve --project <project>
 fa build <project> --preflight
@@ -1598,10 +1598,10 @@ plot_params:
   scale_bar: 10
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/image_panel raw_data/<project>/
+cp -r <figrism>/examples/gallery/image_panel raw_data/<project>/
 fa bundle check raw_data/<project>/image_panel
 fa ingest bundle raw_data/<project>/image_panel --project <project>
 fa build <project> --preflight
@@ -1663,10 +1663,10 @@ plot_params:
   title_size: 6.5             # pt
 ```
 
-Use it (in your project repository; `<fig-atlas>` is where fig-atlas is cloned):
+Use it (in your project repository; `<figrism>` is where Figrism is cloned):
 
 ```bash
-cp -r <fig-atlas>/examples/gallery/table raw_data/<project>/
+cp -r <figrism>/examples/gallery/table raw_data/<project>/
 fa bundle check raw_data/<project>/table
 fa ingest bundle raw_data/<project>/table --project <project>
 fa build <project> --preflight

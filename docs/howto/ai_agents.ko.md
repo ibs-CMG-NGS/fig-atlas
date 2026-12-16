@@ -1,9 +1,9 @@
-# How-to: AI 에이전트에 fig-atlas 연결하기 (`fa mcp`)
+# How-to: AI 에이전트에 Figrism 연결하기 (`fa mcp`)
 
-fig-atlas의 절차(새 프로젝트, 번들 반입, 빌드, 검사, 승격, 은퇴)는 모두 `fa` 명령입니다. 사람은 명령을 직접 실행하고, AI 에이전트는 같은 명령을 **MCP(Model Context Protocol) 도구**로 호출합니다. MCP는 에이전트가 외부 도구를 부르는 공통 규약이라, 서버 하나로 Claude Code, Gemini CLI, opencode, Antigravity, Cursor, Codex 등 여러 에이전트가 같은 도구를 씁니다.
+Figrism의 절차(새 프로젝트, 번들 반입, 빌드, 검사, 승격, 은퇴)는 모두 `fa` 명령입니다. 사람은 명령을 직접 실행하고, AI 에이전트는 같은 명령을 **MCP(Model Context Protocol) 도구**로 호출합니다. MCP는 에이전트가 외부 도구를 부르는 공통 규약이라, 서버 하나로 Claude Code, Gemini CLI, opencode, Antigravity, Cursor, Codex 등 여러 에이전트가 같은 도구를 씁니다.
 
 ```bash
-fa mcp                     # 또는: python -m fig_atlas mcp [--root <저장소>]
+fa mcp                     # 또는: python -m figrism mcp [--root <저장소>]
 ```
 
 에이전트가 이 명령을 자식 프로세스로 띄우고 표준 입출력으로 대화합니다. 추가로 설치할 패키지는 없습니다.
@@ -31,7 +31,7 @@ fa mcp                     # 또는: python -m fig_atlas mcp [--root <저장소>
 
 ## 3. 에이전트별 설정
 
-아래 예시의 `<python>`은 fig-atlas를 설치한 환경의 Python입니다. 에이전트에게는 [설치](install.md)대로 설치한 릴리스면 충분합니다. conda 환경이면 `conda env list`가 보여 주는 그 환경 폴더의 python (예: Windows `C:\Users\<사용자>\miniconda3\envs\figures\python.exe`, `environment.yml`로 만든 개발 환경이면 `envs\fig-atlas`; venv이면 `.venv\Scripts\python.exe`; 환경을 켠 셸에서 `python -c "import sys; print(sys.executable)"`로도 확인)입니다. `fa`가 PATH에 있으면 `<python> -m fig_atlas` 대신 `fa`를 써도 됩니다. Windows conda 환경의 DLL 경로(`Library/bin`)는 서버가 자식 프로세스에 넣어 주므로 따로 설정하지 않아도 됩니다. 에이전트를 저장소 밖에서 시작한다면 `--root <저장소 경로>`를 `mcp` 앞에 넣습니다.
+아래 예시의 `<python>`은 Figrism을 설치한 환경의 Python입니다. 에이전트에게는 [설치](install.md)대로 설치한 릴리스면 충분합니다. conda 환경이면 `conda env list`가 보여 주는 그 환경 폴더의 python (예: Windows `C:\Users\<사용자>\miniconda3\envs\figures\python.exe`, `environment.yml`로 만든 개발 환경이면 `envs\figrism`; venv이면 `.venv\Scripts\python.exe`; 환경을 켠 셸에서 `python -c "import sys; print(sys.executable)"`로도 확인)입니다. `fa`가 PATH에 있으면 `<python> -m figrism` 대신 `fa`를 써도 됩니다. Windows conda 환경의 DLL 경로(`Library/bin`)는 서버가 자식 프로세스에 넣어 주므로 따로 설정하지 않아도 됩니다. 에이전트를 저장소 밖에서 시작한다면 `--root <저장소 경로>`를 `mcp` 앞에 넣습니다.
 
 **opencode** (검증함, 2026-10-08) — 저장소의 `opencode.json` 또는 `OPENCODE_CONFIG`가 가리키는 파일:
 
@@ -39,9 +39,9 @@ fa mcp                     # 또는: python -m fig_atlas mcp [--root <저장소>
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "fig-atlas": {
+    "figrism": {
       "type": "local",
-      "command": ["<python>", "-m", "fig_atlas", "mcp"],
+      "command": ["<python>", "-m", "figrism", "mcp"],
       "enabled": true
     }
   }
@@ -51,19 +51,19 @@ fa mcp                     # 또는: python -m fig_atlas mcp [--root <저장소>
 **Antigravity CLI** (검증함, 2026-10-08):
 
 ```bash
-agy mcp add fig-atlas -- <python> -m fig_atlas mcp
+agy mcp add figrism -- <python> -m figrism mcp
 ```
 
 **Claude Code** (검증함, 2026-10-13 — `--mcp-config` 파일로):
 
 ```bash
-claude mcp add fig-atlas -- <python> -m fig_atlas mcp
+claude mcp add figrism -- <python> -m figrism mcp
 ```
 
 **Gemini CLI** — `~/.gemini/settings.json` 또는 저장소의 `.gemini/settings.json`:
 
 ```json
-{ "mcpServers": { "fig-atlas": { "command": "<python>", "args": ["-m", "fig_atlas", "mcp"] } } }
+{ "mcpServers": { "figrism": { "command": "<python>", "args": ["-m", "figrism", "mcp"] } } }
 ```
 
 **Cursor** — `.cursor/mcp.json`: Gemini CLI와 같은 `mcpServers` 형식입니다.
@@ -71,23 +71,23 @@ claude mcp add fig-atlas -- <python> -m fig_atlas mcp
 **Codex CLI** — `~/.codex/config.toml` (Windows: `C:\Users\<사용자>\.codex\config.toml`, 없으면 새로 만듭니다):
 
 ```toml
-# fig-atlas 도구를 Codex에 연결합니다.
-[mcp_servers.fig-atlas]
-# fig-atlas가 설치된 Python. Windows 경로는 슬래시(/)로 쓰거나 작은따옴표로 감쌉니다
+# Figrism 도구를 Codex에 연결합니다.
+[mcp_servers.figrism]
+# Figrism이 설치된 Python. Windows 경로는 슬래시(/)로 쓰거나 작은따옴표로 감쌉니다
 # (큰따옴표 안의 \ 는 TOML에서 특수 문자입니다).
-command = 'C:\Users\<user>\miniconda3\envs\fig-atlas\python.exe'
-args = ["-m", "fig_atlas", "mcp"]
+command = 'C:\Users\<user>\miniconda3\envs\figrism\python.exe'
+args = ["-m", "figrism", "mcp"]
 # 빌드(fa_build)는 그림에 따라 1분을 넘길 수 있습니다. 도구 하나가 기다리는 최대 시간(초)을 늘려 둡니다.
 tool_timeout_sec = 600
 ```
 
-Codex는 저장소의 `AGENTS.md`를 스스로 읽으므로 규칙 파일은 따로 연결하지 않습니다. 저장소 폴더에서 `codex`를 시작한 뒤 `/mcp`로 `fig-atlas`가 보이는지 확인하고, "fig-atlas 도구로 프로젝트 목록을 보여 줘"라고 해 봅니다(4절). 이 설정은 Codex 문서의 형식을 따른 것으로, 이 저장소에서는 아직 실행해 보지 않았습니다(사용성 시험에서 확인 예정).
+Codex는 저장소의 `AGENTS.md`를 스스로 읽으므로 규칙 파일은 따로 연결하지 않습니다. 저장소 폴더에서 `codex`를 시작한 뒤 `/mcp`로 `figrism`이 보이는지 확인하고, "Figrism 도구로 프로젝트 목록을 보여 줘"라고 해 봅니다(4절). 이 설정은 Codex 문서의 형식을 따른 것으로, 이 저장소에서는 아직 실행해 보지 않았습니다(사용성 시험에서 확인 예정).
 
 "검증함"이 없는 항목은 각 에이전트 문서의 형식을 따른 것이고, 이 저장소에서 직접 실행해 보지는 않았습니다.
 
 ## 4. 연결 확인
 
-에이전트에게 "fig-atlas 도구로 프로젝트 목록을 보여 줘"라고 하면 `fa_list`가 호출되어야 합니다. 에이전트의 MCP 목록 명령(`opencode mcp list`, `agy mcp list`, `claude mcp list` 등)에서 `fig-atlas`가 연결됨으로 보이는지도 확인합니다.
+에이전트에게 "Figrism 도구로 프로젝트 목록을 보여 줘"라고 하면 `fa_list`가 호출되어야 합니다. 에이전트의 MCP 목록 명령(`opencode mcp list`, `agy mcp list`, `claude mcp list` 등)에서 `figrism`이 연결됨으로 보이는지도 확인합니다.
 
 ## 5. 에이전트가 따르는 규칙
 

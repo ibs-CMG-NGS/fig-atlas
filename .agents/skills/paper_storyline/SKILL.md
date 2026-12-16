@@ -65,7 +65,7 @@ description: "Analyze figure atlas manifests and panel notes to screen candidate
 ### Step 5: Multi-Page PDF 컴펜디움 자동 컴파일 (Storyline PDF Compilation)
 스토리라인에 포함된 모든 피겨 빌드가 완료되면, 연구자 미팅, 랩 세미나, 논문 투고 패키지용으로 **단일 멀티페이지 벡터 PDF**를 즉시 컴파일합니다:
 ```bash
-python -m fig_atlas storyline --plan docs/storylines/figure_plan_<topic>.md   # = fa storyline compile ...
+python -m figrism storyline --plan docs/storylines/figure_plan_<topic>.md   # = fa storyline compile ...
 ```
 - **Page 1 (Executive Summary Cover)**: 논문 제목, 핵심 가설, 피겨 인덱스 테이블(Figure, Project, Takeaway), 품질 보증 가이드가 수려한 저널 스타일로 렌더링됩니다.
 - **Page 2+ (Vector Figures)**: Main Figures 1~N 및 Supplementary Figures가 300+ DPI 손실 없는 고해상도 벡터 PDF로 순차 병합되어 `docs/storylines/<topic>.pdf`로 저장됩니다.

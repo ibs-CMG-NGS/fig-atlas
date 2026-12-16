@@ -8,8 +8,8 @@ from pathlib import Path
 
 import yaml
 
-from fig_atlas.bundle_figure import FIGURE_ARGS, bundle_data, call_shape, resolve
-from fig_atlas.contracts import ingest_map
+from figrism.bundle_figure import FIGURE_ARGS, bundle_data, call_shape, resolve
+from figrism.contracts import ingest_map
 
 EXAMPLES = Path(__file__).resolve().parents[1]
 
