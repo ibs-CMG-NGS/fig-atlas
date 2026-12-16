@@ -48,7 +48,7 @@ def publish(spec: FigureSpec, config: ProjectConfig) -> dict[str, str]:
             raise RuntimeError(f"Empty copied figure file: {dst}")
         copied.append(_display_path(dst, config.project_root))
 
-    # Provenance record written by `python -m figrism.provenance` (fa build):
+    # Provenance record written by `python -m figrism.provenance` (figrism build):
     # published beside the figure, with the figure's statistics tables added
     # (declared in the spec + listed by the data bundles it read), and
     # summarised in its README.

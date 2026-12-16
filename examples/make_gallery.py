@@ -4,8 +4,8 @@
 
 One small bundle per basic shape. Each is a starting point: copy the folder
 under raw_data/<project>/, replace inputs/data.csv with your own table (same
-column names, or name yours in plot_params), then `fa ingest bundle`. The
-gallery page (docs/reference/gallery.md, `fa reference`) shows the figure each
+column names, or name yours in plot_params), then `figrism ingest bundle`. The
+gallery page (docs/reference/gallery.md, `figrism reference`) shows the figure each
 one draws, and a test builds every one of them. The data are simulated -- not
 measurements. Re-running writes byte-identical files.
 """

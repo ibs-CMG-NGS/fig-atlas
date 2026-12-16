@@ -4,7 +4,7 @@ Journals require that image adjustments be disclosed and, for linear changes,
 applied to the whole image. This module turns source image files into the
 RGB array a panel shows -- crop, a linear display range per channel, an
 optional gamma, channel tinting -- and registers exactly what was done.
-``fa build`` writes that into the figure's provenance record with each
+``figrism build`` writes that into the figure's provenance record with each
 source file's hash; publish lists it in the README; verify warns when a
 nonlinear adjustment (gamma != 1) was used.
 

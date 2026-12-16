@@ -13,7 +13,7 @@ and the FigureSpec text refers to them with placeholders::
 
     panel_notes=["{n_open_anchors:,} promoter anchors open in human."]
 
-``fa build`` stores recorded values in the figure's provenance record and
+``figrism build`` stores recorded values in the figure's provenance record and
 publish fills the placeholders (Python format specs: ``{n:,}``, ``{f:.1%}``).
 A placeholder with no recorded value is left as written and verify FAILs.
 

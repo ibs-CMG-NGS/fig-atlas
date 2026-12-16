@@ -1,4 +1,4 @@
-"""Find and build projects: the logic behind ``fa build`` / ``fa list``.
+"""Find and build projects: the logic behind ``figrism build`` / ``figrism list``.
 
 A project is one ``configs/**/config_<name>.yaml``. Building it runs the
 analysis script named in ``project.analysis_script``, then publish
@@ -6,9 +6,9 @@ analysis script named in ``project.analysis_script``, then publish
 each in a child process with ``CONFIG_PATH`` pointing at the config.
 
 A *project repository* is the folder holding ``configs/`` (and analysis/,
-figure_specs/, raw_data/, outputs/); `fa init` makes one. It is marked by a
-``.figrism`` file, or -- in repositories from before the package was split
-out -- by ``scripts/build_atlas.py``.
+figure_specs/, raw_data/, outputs/); `figrism init` makes one. It is marked by a
+``.figrism`` file (``.fig-atlas`` in repositories made before 0.5), or -- in
+repositories from before the package was split out -- by ``scripts/build_atlas.py``.
 """
 from __future__ import annotations
 
@@ -21,8 +21,10 @@ from pathlib import Path
 
 import yaml
 
+from .old_names import MARKERS, is_marked
 
-MARKER = ".figrism"                    # marks a project repository (written by `fa init`)
+
+MARKER = MARKERS[0]                      # marks a project repository (written by `figrism init`)
 # The tool steps of a build, run as `python <step...>` in the project repository.
 PUBLISH_STEP = ("-m", "figrism.tools.build_atlas")
 PREFLIGHT_STEP = ("-m", "figrism.tools.preflight")
@@ -40,10 +42,10 @@ def find_root(start: Path | None = None) -> Path:
     ``.figrism`` marker (or, in older repositories, ``scripts/build_atlas.py``)."""
     here = (start or Path.cwd()).resolve()
     for p in [here, *here.parents]:
-        if (p / "configs").is_dir() and ((p / MARKER).is_file() or (p / "scripts" / "build_atlas.py").is_file()):
+        if (p / "configs").is_dir() and (is_marked(p) or (p / "scripts" / "build_atlas.py").is_file()):
             return p
     raise ProjectError(f"no Figrism project repository (configs/ + {MARKER}) at or above {here}; "
-                       "`fa init` makes one")
+                       "`figrism init` makes one")
 
 
 @dataclass(frozen=True)
@@ -112,7 +114,7 @@ def build_env(base: dict | None = None) -> dict:
 
 def build_steps(root: Path, project: Project, preflight: bool = False) -> list[list[str]]:
     """The commands ``build_project`` runs, in order (argv lists). With
-    ``preflight``, ``fa preflight`` runs after publishing and before verify,
+    ``preflight``, ``figrism preflight`` runs after publishing and before verify,
     so verify reports on fresh results (it never fails the build itself;
     verify does, under ``preflight.mode: enforce``)."""
     if not project.analysis_script:

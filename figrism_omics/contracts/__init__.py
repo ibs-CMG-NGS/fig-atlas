@@ -3,7 +3,7 @@
 The human documents sit next to this file (``*_bundle_contract.md``); the
 objects below are their machine-checkable form, registered through the
 ``figrism.contracts`` and ``figrism.ingest`` entry points so that
-``fa bundle check`` applies them. ``required`` lists the columns the renderer
+``figrism bundle check`` applies them. ``required`` lists the columns the renderer
 needs; ``expected`` the further columns the document marks as required.
 """
 from __future__ import annotations

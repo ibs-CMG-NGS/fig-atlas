@@ -216,11 +216,11 @@ def test_overlay_box_is_drawn_where_the_finding_is(tmp_path):
 
 def test_defect_shown_on_purpose_is_allowed_only_with_a_reason():
     """A teaching figure marks the axes that show a defect with gid
-    "fa-allow:<name>"; the config's reason turns those findings into info.
+    "figrism-allow:<name>"; the config's reason turns those findings into info.
     Without a reason nothing is allowed and the mark itself is reported."""
     def make():
         fig, saved = tick_collision(defect=True)
-        fig.axes[0].set_gid("fa-allow:demo")
+        fig.axes[0].set_gid("figrism-allow:demo")
         return fig, saved
 
     fig, saved = make()
@@ -243,7 +243,7 @@ def test_small_text_shown_on_purpose_is_allowed_in_the_print_size_check():
         fig = plt.figure(figsize=(4.0, 2.0))
         demo, normal = fig.add_axes([0.08, 0.2, 0.38, 0.7]), fig.add_axes([0.58, 0.2, 0.38, 0.7])
         demo.text(0.5, 0.5, "tiny", fontsize=3.0)
-        demo.set_gid("fa-allow:demo")
+        demo.set_gid("figrism-allow:demo")
         normal.plot([0, 1], [0, 1])
         return fig
 

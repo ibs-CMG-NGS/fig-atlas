@@ -4,7 +4,7 @@
   front matter (title, audience, last reviewed date);
 - only plain Markdown: no MkDocs- or wiki-only syntax, so the pages read the
   same on GitHub and move to another documentation tool unchanged;
-- the `fa` commands and repository paths it names exist;
+- the `figrism` commands and repository paths it names exist;
 - the pictures it shows are the ones scripts/make_guide_images.py makes.
 """
 from __future__ import annotations
@@ -24,6 +24,9 @@ GUIDE = ROOT / "docs" / "guide"
 CHAPTERS = sorted(p for p in GUIDE.glob("*.md") if not p.name.startswith("_") and not p.name.endswith(".ko.md"))
 PAGES = sorted(p for p in GUIDE.glob("*.md") if not p.name.startswith("_"))
 TOP = ("configs", "analysis", "figure_specs", "figrism", "scripts", "docs", "styles", "examples", ".vscode")
+
+
+COMMAND = re.compile(r"`figrism ([a-z][a-z-]*)")
 
 
 def _front_matter(page: Path) -> dict:
@@ -111,11 +114,17 @@ def test_plain_markdown_only(page):
     assert not tool_only, f"{page.name}: tool-specific syntax {tool_only[:3]}"
 
 
+def test_the_guide_names_commands():
+    """The check below passes on a page in which it recognises no command; after
+    the command was renamed it would have passed on every page."""
+    assert sum(len(COMMAND.findall(_body(p))) for p in PAGES) > 50
+
+
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
 def test_named_commands_and_paths_exist(page):
     body = _body(page)
     sub = next(a for a in build_parser()._actions if isinstance(a, argparse._SubParsersAction))
-    bad = [c for c in re.findall(r"`fa ([a-z][a-z-]*)", body) if c not in sub.choices]
+    bad = [c for c in COMMAND.findall(body) if c not in sub.choices]
     for p in re.findall(r"`((?:%s)/[^`\s]*)`" % "|".join(TOP), body):
         layout = p.startswith(("docs/storylines", "docs/data_contracts", ".vscode/"))   # project-repository places
         if p.isascii() and not layout and not any(ch in p for ch in "<>*{}") and not (ROOT / p).exists():
@@ -135,7 +144,7 @@ def test_pictures_come_from_the_image_script():
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
 def test_no_editor_is_required(page):
     """The package works without any particular editor: the guide's steps are
-    the AI or `fa` commands, and VS Code appears only as an optional tip."""
+    the AI or `figrism` commands, and VS Code appears only as an optional tip."""
     body = _body(page)
     assert "🖱" not in body, f"{page.name}: an editor-button step (use 💬 / ⌨, and 💡 for editor tips)"
     optional = ("💡", "VS Code를 쓴다면", "VS Code를 쓸 때", "필요하지 않습니다", "그리고 VS Code",

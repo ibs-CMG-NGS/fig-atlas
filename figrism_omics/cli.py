@@ -1,6 +1,6 @@
-"""`fa omics ...` -- the omics pack's own commands (figrism.commands entry point).
+"""`figrism omics ...` -- the omics pack's own commands (figrism.commands entry point).
 
-    fa omics list [--json]    what the pack provides: helper modules, renderers,
+    figrism omics list [--json]    what the pack provides: helper modules, renderers,
                               bundle contracts and the plot types it can draw
 """
 from __future__ import annotations
@@ -10,7 +10,7 @@ from pathlib import Path
 
 
 def register(subparsers) -> dict:
-    """Add the pack's commands to `fa`; returns {command name: handler(args, root)}."""
+    """Add the pack's commands to `figrism`; returns {command name: handler(args, root)}."""
     p = subparsers.add_parser("omics", help="omics pack: list its modules, renderers, contracts and plot types")
     p.add_argument("action", choices=("list",))
     p.add_argument("--json", action="store_true", help="machine-readable output")

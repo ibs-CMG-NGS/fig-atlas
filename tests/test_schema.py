@@ -34,7 +34,7 @@ def test_validation_warns_or_raises(monkeypatch):
     msg = str(w[0].message)
     for part in ("outside [0, None]", "is not a colour", "is not one of", "should be a number"):
         assert part in msg
-    monkeypatch.setenv("FA_SCHEMA", "strict")
+    monkeypatch.setenv("FIGRISM_SCHEMA", "strict")
     with pytest.raises(ValueError):
         BoundParams(bad, VOLCANO)
     BoundParams({"fc_threshold": 2, "up_color": "#000000", "legend_loc": "best", "title_size": 7}, VOLCANO)

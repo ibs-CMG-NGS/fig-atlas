@@ -26,7 +26,7 @@ def _sha(p: Path) -> str:
 
 
 def _publish(root: Path, project: str, pdf_bytes: bytes, data: Path, size: int) -> Path:
-    """A published figure_01.pdf with its provenance record (as fa build leaves them)."""
+    """A published figure_01.pdf with its provenance record (as figrism build leaves them)."""
     base = root / "outputs" / "lab" / project
     fig = base / "figures" / "figure_01_main" / "figure_01.pdf"
     fig.parent.mkdir(parents=True, exist_ok=True)

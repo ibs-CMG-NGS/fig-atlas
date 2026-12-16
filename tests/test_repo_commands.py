@@ -1,4 +1,4 @@
-"""Repository procedures as commands (roadmap Phase 7): fa new project."""
+"""Repository procedures as commands (roadmap Phase 7): figrism new project."""
 from __future__ import annotations
 
 import json
@@ -100,7 +100,7 @@ def _venn_bundle(repo, title="Shared genes"):
 
 
 def test_new_project_plus_ingested_bundle_draws(repo):
-    """fa new project, then fa ingest bundle: the skeleton draws the bundle with no code written."""
+    """figrism new project, then figrism ingest bundle: the skeleton draws the bundle with no code written."""
     from figrism.repo_commands import plan_ingest_bundle
     import yaml
     plan_new_project(repo, "demo-run").apply()
@@ -122,7 +122,7 @@ def test_new_project_plus_ingested_bundle_draws(repo):
 
 def test_a_table_bundle_ingests_and_draws_with_no_code(repo):
     """The code-free path for a table (plans/PLAN_TABLE_RENDERING.md, T-04): swap in
-    the CSV, `fa ingest bundle`, and the skeleton draws the table. A table names no
+    the CSV, `figrism ingest bundle`, and the skeleton draws the table. A table names no
     column roles -- `columns` lists the columns it prints, and the per-column
     settings are dicts keyed by column name -- so the whole shape has to survive
     the trip from metadata.yaml into the config."""
@@ -149,7 +149,7 @@ def test_a_table_bundle_ingests_and_draws_with_no_code(repo):
 
 
 def test_new_project_plus_bundle_passes_the_full_build(repo, monkeypatch):
-    """Analysis -> publish -> verify, as `fa build` runs it: the skeleton's
+    """Analysis -> publish -> verify, as `figrism build` runs it: the skeleton's
     figure spec must not trip verify (its guide text once held a {placeholder})."""
     from figrism.projects import build_project, find_project
     from figrism.repo_commands import plan_ingest_bundle

@@ -7,9 +7,9 @@ instead of writing files, each figure is measured by
 tall, smallest printed font and line. Read-only: no output file is touched.
 
 Usage:
-    fa audit-print                      # compendium figures (from the storyline)
-    fa audit-print --page a4_portrait_normal
-    fa audit-print --projects <project>
+    figrism audit-print                      # compendium figures (from the storyline)
+    figrism audit-print --page a4_portrait_normal
+    figrism audit-print --projects <project>
 
 Writes outputs/print_audit/print_audit_<page>.csv and prints a summary table.
 """

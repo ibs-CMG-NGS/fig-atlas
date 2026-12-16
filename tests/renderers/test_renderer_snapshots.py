@@ -2,7 +2,7 @@
 committed one in tests/renderers/snapshots/.
 
 Update after an intended visual change:
-    FA_UPDATE_SNAPSHOTS=1 python -m pytest tests/renderers
+    FIGRISM_UPDATE_SNAPSHOTS=1 python -m pytest tests/renderers
 and review the snapshot diff in git. A PNG of every case is written to
 outputs/renderer_snapshots/ for eyeballing (git-ignored).
 """
@@ -24,7 +24,7 @@ from snapshot import compare, figure_snapshot, load, save  # noqa: E402
 HERE = Path(__file__).resolve().parent
 SNAPSHOTS = HERE / "snapshots"
 PNG_DIR = HERE.parents[1] / "outputs" / "renderer_snapshots"
-UPDATE = os.environ.get("FA_UPDATE_SNAPSHOTS") == "1"
+UPDATE = os.environ.get("FIGRISM_UPDATE_SNAPSHOTS") == "1"
 
 
 @pytest.fixture(autouse=True)

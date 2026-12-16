@@ -7,8 +7,8 @@ group, e.g. in its pyproject.toml::
     [project.entry-points."figrism.renderers"]
     omics = "figrism_omics.renderers"
 
-Tools that need every renderer (schemas for ``fa param``, key tracking in
-``fa build``, ``fa lint --hardcoded``, the inventory) ask this module, so the
+Tools that need every renderer (schemas for ``figrism param``, key tracking in
+``figrism build``, ``figrism lint --hardcoded``, the inventory) ask this module, so the
 core never names a pack. The entry points are read from the installed
 package metadata: after adding a pack, re-run ``pip install -e .``.
 """
@@ -112,7 +112,7 @@ def find(name: str):
     if name in found:
         r = found[name]
         return "recipe", lambda *args, params=None, **kw: recipes.render(r, *args, params=params, **kw)
-    raise KeyError(f"no renderer or recipe called {name!r}; `fa renderers` lists them")
+    raise KeyError(f"no renderer or recipe called {name!r}; `figrism renderers` lists them")
 
 
 def available() -> list[dict]:

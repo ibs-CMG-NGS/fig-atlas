@@ -40,7 +40,7 @@ def test_pack_renderer_by_name():
 
 def test_prefix_and_unknown_names():
     assert renderer_registry.find("render_threshold_scatter")[0] == "core"
-    with pytest.raises(KeyError, match="fa renderers"):
+    with pytest.raises(KeyError, match="figrism renderers"):
         renderer_registry.find("no_such_plot")
 
 

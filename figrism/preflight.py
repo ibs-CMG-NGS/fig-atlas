@@ -83,12 +83,12 @@ on the figure canvas (origin bottom-left).
 
 Allowed defects
     A figure that shows a defect on purpose (a teaching figure, a "before"
-    panel) marks the axes with ``ax.set_gid("fa-allow:<name>")`` and the
+    panel) marks the axes with ``ax.set_gid("figrism-allow:<name>")`` and the
     config gives the reason: ``preflight: {allow: {<name>: "<reason>"}}``.
     Findings whose box centre lies in such an axes' outer box are reported
     as info, with the reason. A gid with no reason in the config allows
     nothing and is itself reported:
-    allow_without_reason      ``fa-allow:<name>`` with no reason in config     warn
+    allow_without_reason      ``figrism-allow:<name>`` with no reason in config     warn
 """
 from __future__ import annotations
 
@@ -99,6 +99,8 @@ from dataclasses import asdict, dataclass, field
 
 import numpy as np
 from matplotlib.colors import to_hex, to_rgba
+
+from .old_names import allowed_gid
 
 MM_PER_INCH = 25.4
 PANEL_TAG_GID = "panel-tag"   # set by figrism.renderers.panels on every panel tag
@@ -133,9 +135,8 @@ DEFAULTS = {
     "panel_tag_size_pt": None,   # required tag size (journal presets set it)
     "font_size_outlier_frac": 0.25,  # a role's sizes differing from its mode in at most this share
     "muted_max_chroma": 16.0,    # CIELAB chroma up to which a text colour counts as grey (slate greys 7-15, pastels 30+)
-    "allow": {},                 # name -> reason: defects shown on purpose in axes with gid "fa-allow:<name>"
+    "allow": {},                 # name -> reason: defects shown on purpose in axes with gid "figrism-allow:<name>"
 }
-ALLOW_GID = "fa-allow:"
 
 
 @dataclass
@@ -1204,16 +1205,16 @@ def preflight(fig, saved_bbox_in=None, params: dict | None = None,
 
 
 def _apply_allow(fig, findings: list[Finding], renderer, p: dict) -> list[Finding]:
-    """Turn findings inside axes marked ``fa-allow:<name>`` into info, with the
+    """Turn findings inside axes marked ``figrism-allow:<name>`` into info, with the
     reason the config gives for <name> (module docstring, "Allowed defects")."""
     reasons = p.get("allow") or {}
     regions, out = [], []
     k = MM_PER_INCH / fig.dpi
     for ax in fig.get_axes():
-        gid = ax.get_gid() or ""
-        if not gid.startswith(ALLOW_GID):
+        gid = ax.get_gid()
+        name = allowed_gid(gid)
+        if name is None:
             continue
-        name = gid[len(ALLOW_GID):]
         if not reasons.get(name):
             out.append(Finding("allow_without_reason", "warn",
                                f"axes marked {gid!r} but the config gives no reason for {name!r}, so nothing is allowed",
@@ -1401,15 +1402,14 @@ def check_print_size(fig, page, min_font_pt: float = 5.0, min_line_pt: float = 0
     print_exceeds_page     the figure needs more than one page       warn
 
     ``allow`` (name -> reason, the config's ``preflight.allow``): text and lines
-    in axes marked ``fa-allow:<name>`` are measured apart and reported as info
+    in axes marked ``figrism-allow:<name>`` are measured apart and reported as info
     with the reason (module docstring, "Allowed defects"); the page size is
     measured on the whole figure.
     """
     from .print_check import audit_figure
 
     reasons = allow or {}
-    marked = [(ax, (ax.get_gid() or "")[len(ALLOW_GID):]) for ax in fig.get_axes()
-              if (ax.get_gid() or "").startswith(ALLOW_GID)]
+    marked = [(ax, allowed_gid(ax.get_gid())) for ax in fig.get_axes() if allowed_gid(ax.get_gid()) is not None]
     marked = [(ax, name) for ax, name in marked if reasons.get(name)]
     whole = audit_figure(fig, page, min_font_pt, min_line_pt)
     a, allowed = whole, []

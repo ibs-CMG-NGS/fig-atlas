@@ -1,4 +1,4 @@
-"""The package works in any project repository (roadmap 6b, step 1): `fa init`
+"""The package works in any project repository (roadmap 6b, step 1): `figrism init`
 makes one; style presets, the matplotlibrc and the build tools come from the
 installed package, not from files of this repository."""
 from __future__ import annotations
@@ -33,7 +33,7 @@ def test_init_makes_a_project_repository(tmp_path):
 
 
 def test_init_ci_checks_pass_on_a_new_repository(tmp_path, monkeypatch):
-    """fa init writes a CI workflow, a requirements pin and empty baselines, so the
+    """figrism init writes a CI workflow, a requirements pin and empty baselines, so the
     data-free checks the workflow runs pass from the first commit, a new project included."""
     from figrism import cli
     plan_init(tmp_path).apply()
@@ -42,10 +42,10 @@ def test_init_ci_checks_pass_on_a_new_repository(tmp_path, monkeypatch):
         assert (tmp_path / path).is_file(), path
     assert "figrism @ git+https://github.com/ibs-CMG-NGS/figrism@" in (tmp_path / "requirements.txt").read_text()
     workflow = (tmp_path / ".github/workflows/figrism.yml").read_text(encoding="utf-8")
-    assert "fa claims --check" in workflow and "fa lint --hardcoded --check" in workflow
+    assert "figrism claims --check" in workflow and "figrism lint --hardcoded --check" in workflow
     assert "python -m pytest -q tests/renderers" in workflow           # its own renderers (decision 0009)
     rules = (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
-    assert "`renderers/`" in rules and "fa new renderer" in rules
+    assert "`renderers/`" in rules and "figrism new renderer" in rules
     plan_new_project(tmp_path, "demo", domain="lab", category="exploratory").apply()
     monkeypatch.chdir(tmp_path)
     assert cli.main(["claims", "--check"]) == 0                       # the template's title has no number
@@ -87,7 +87,7 @@ def test_builds_use_the_package_matplotlibrc_and_tools(tmp_path):
 
 def test_tools_find_the_project_repository(tmp_path, monkeypatch):
     from figrism.tools import project_root
-    monkeypatch.setenv("FA_ROOT", str(tmp_path))
+    monkeypatch.setenv("FIGRISM_ROOT", str(tmp_path))
     assert project_root() == tmp_path.resolve()
 
 
@@ -96,7 +96,7 @@ def test_storyline_draft_comes_from_paper_project_names(tmp_path, monkeypatch):
     for name in ("lab-paper-main-fig2-b", "lab-paper-supp-fig1-s", "lab-paper-main-fig1-a", "lab-explore"):
         cfg = tmp_path / "configs" / f"config_{name}.yaml"
         cfg.write_text(f'project:\n  name: "{name}"\n', encoding="utf-8")
-    monkeypatch.setenv("FA_ROOT", str(tmp_path))
+    monkeypatch.setenv("FIGRISM_ROOT", str(tmp_path))
     spec = importlib.util.spec_from_file_location("csp", ROOT / "figrism" / "tools" / "compile_storyline_pdf.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)

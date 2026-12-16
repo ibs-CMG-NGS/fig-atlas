@@ -5,6 +5,8 @@ from pathlib import Path
 
 import yaml
 
+from .old_names import is_marked
+
 
 def _expand(value: str) -> str:
     return os.path.expandvars(value)
@@ -47,7 +49,7 @@ class ProjectConfig:
             self._raw: dict = yaml.safe_load(f) or {}
         self._apply_style_presets()
         self._apply_rcparams()
-        # Under `fa build`, note which keys the run reads (fa lint; config_usage).
+        # Under `figrism build`, note which keys the run reads (figrism lint; config_usage).
         from . import config_usage
         if config_usage.ENABLED:
             self._raw = config_usage.TrackingDict(self._raw, owner=str(self._path))
@@ -261,7 +263,7 @@ def find_config_file(project_root: Path | str, filename: str) -> Path:
 
 def repo_root(start: Path | None = None) -> Path:
     """Locate the project repository by walking up from ``start`` (default: this
-    file) to the first ancestor with a ``.figrism`` marker (`fa init`) -- or,
+    file) to the first ancestor with a ``.figrism`` marker (`figrism init`) -- or,
     in the Figrism source tree and older repositories, a ``figrism/`` directory.
 
     Depth-independent alternative to hardcoding ``Path(__file__).resolve().parents[N]``,
@@ -270,7 +272,9 @@ def repo_root(start: Path | None = None) -> Path:
     """
     here = (start or Path(__file__)).resolve()
     for p in [here.parent, *here.parents]:
-        if (p / ".figrism").is_file() or (p / "figrism").is_dir():
+        # The package folder, not just any folder called figrism: a clone of the
+        # repository has that name too, and would make the folder around it a project.
+        if is_marked(p) or any((p / pkg / "__init__.py").is_file() for pkg in ("figrism", "fig_atlas")):
             return p
     raise RuntimeError(f"Could not locate the project repository (.figrism) from {here}")
 

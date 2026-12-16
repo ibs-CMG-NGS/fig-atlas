@@ -315,7 +315,7 @@ def flow_diagram():
     from figrism.renderers import render_flow_diagram
     nodes = pd.DataFrame([
         {"id": "inputs", "x": 2, "y": 2, "w": 22, "h": 14, "title": "Inputs", "body": "data, config"},
-        {"id": "build", "x": 30, "y": 0, "w": 34, "h": 34, "title": "fa build", "kind": "group"},
+        {"id": "build", "x": 30, "y": 0, "w": 34, "h": 34, "title": "figrism build", "kind": "group"},
         {"id": "run", "x": 34, "y": 7, "w": 26, "h": 10, "title": "Run", "body": "script"},
         {"id": "check", "x": 34, "y": 21, "w": 26, "h": 10, "title": "Check", "body": "preflight"},
         {"id": "out", "x": 70, "y": 2, "w": 22, "h": 14, "title": "Figure", "body": "with its record",

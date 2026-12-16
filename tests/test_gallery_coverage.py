@@ -51,8 +51,8 @@ def test_every_gallery_picture_has_a_family():
 
 
 def test_every_bundle_plot_type_has_an_example_bundle():
-    """A plot_type `fa ingest bundle` can draw has a bundle to copy in examples/gallery/
-    (the gallery's "Start from an example"), and a contract `fa bundle check` applies."""
+    """A plot_type `figrism ingest bundle` can draw has a bundle to copy in examples/gallery/
+    (the gallery's "Start from an example"), and a contract `figrism bundle check` applies."""
     from figrism.contracts import all_contracts, ingest_map
     plot_types = set(ingest_map())
     missing = sorted(plot_types - _examples())
@@ -65,4 +65,4 @@ def test_every_renderer_has_a_gallery_picture():
     pictured = _cases() | _examples()
     missing = sorted(r["name"] for r in renderer_registry.available() if r["name"] not in pictured)
     assert not missing, (f"renderers with no gallery picture: {missing} -- add a case to tests/renderers/cases.py "
-                         "(or an example bundle to examples/gallery/), then run `fa reference`")
+                         "(or an example bundle to examples/gallery/), then run `figrism reference`")

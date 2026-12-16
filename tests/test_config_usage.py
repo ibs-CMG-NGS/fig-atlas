@@ -1,5 +1,5 @@
 """Config-key usage (figrism.config_usage, roadmap 2.1): what a build read,
-what it asked for but the config lacked, and what fa lint makes of that."""
+what it asked for but the config lacked, and what figrism lint makes of that."""
 from __future__ import annotations
 
 import copy

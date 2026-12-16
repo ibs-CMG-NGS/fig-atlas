@@ -43,7 +43,7 @@ def project_paths(name: str, domain: str | None, category: str | None) -> dict[s
 INIT_GITIGNORE = """# Figrism project repository
 # Input bundles: read-only, kept out of git (share them by other means).
 raw_data/
-# Built figures: rebuilt from configs + data (`fa build`).
+# Built figures: rebuilt from configs + data (`figrism build`).
 outputs/
 # A Python environment made in this folder (`python -m venv .venv`).
 .venv/
@@ -65,12 +65,12 @@ Rules for people and AI agents: [AGENTS.md](AGENTS.md).
 | `figure_specs/<domain>/<category>/` | one figure spec per figure: title, panel notes, claim boundary |
 | `raw_data/` | input bundles (read-only; not in git) |
 | `styles/` | this repository's own style presets (optional; Figrism ships the defaults) |
-| `outputs/` | built figures, records and checks (`fa build`; not in git) |
+| `outputs/` | built figures, records and checks (`figrism build`; not in git) |
 | `docs/baselines/` | what the checks compare with: hand-typed numbers, literal style values |
 | `.github/workflows/figrism.yml` | CI: the checks that need no data, with the Figrism `requirements.txt` pins |
 
-Start: `fa new project <name> --domain <domain> --category exploratory`, then
-`fa ingest bundle raw_data/<...>/<bundle> --project <name>` and `fa build <name> --preflight`.
+Start: `figrism new project <name> --domain <domain> --category exploratory`, then
+`figrism ingest bundle raw_data/<...>/<bundle> --project <name>` and `figrism build <name> --preflight`.
 """
 
 
@@ -82,7 +82,7 @@ def plan_init(target: Path) -> ChangeSet:
     target = Path(target)
     cs = ChangeSet(target)
     marker = ("# Marks this folder as a Figrism project repository (configs/, analysis/, figure_specs/, ...).\n"
-              "# `fa` finds the repository by this file.\n")
+              "# `figrism` finds the repository by this file.\n")
     cs.create(Path(MARKER), marker)
     for d in ("configs", "analysis", "figure_specs", "raw_data", "styles"):
         if not (target / d).is_dir():
@@ -102,7 +102,7 @@ def plan_init(target: Path) -> ChangeSet:
     cs.create(Path("requirements.txt"), f"# The Figrism this repository's figures are built with (CI installs it)\n{pin}\n")
     if not release:
         cs.notes.append("requirements.txt pins Figrism main: replace `@main` with a release tag (`@vX.Y.Z`)")
-    cs.notes.append("next: `fa new project <name> --domain <domain> --category exploratory` (run inside the folder)")
+    cs.notes.append("next: `figrism new project <name> --domain <domain> --category exploratory` (run inside the folder)")
     return cs
 
 
@@ -152,10 +152,10 @@ def plan_new_project(root: Path, name: str, domain: str | None = None, category:
         cs.notes.append(".vscode/tasks.json not found; the project is not added to the build dropdown")
     if category == "paper" and not re.fullmatch(rf"{re.escape(domain)}-paper-(main|supp)-fig\d+-[a-z0-9-]+", name):
         cs.notes.append(f"paper projects are named {domain}-paper-main-fig<N>-<slug> (AGENTS.md 5.1); "
-                        "or create it as exploratory and `fa promote` it later")
-    cs.notes.append(f"next: add a panel per data bundle with `fa ingest bundle <bundle> --project {name}` (bundles "
-                    f"go under {values['raw_root']}/; `fa bundle check` them first), or write load() in "
-                    f"{values['analysis_script']} for data you prepare yourself; then `fa build {name} --preflight`")
+                        "or create it as exploratory and `figrism promote` it later")
+    cs.notes.append(f"next: add a panel per data bundle with `figrism ingest bundle <bundle> --project {name}` (bundles "
+                    f"go under {values['raw_root']}/; `figrism bundle check` them first), or write load() in "
+                    f"{values['analysis_script']} for data you prepare yourself; then `figrism build {name} --preflight`")
     return cs
 
 
@@ -227,7 +227,7 @@ def _moved_script_text(text: str, old_ns: str, old_name: str, new_ns: str, new_n
 def _baselines_follow(cs: ChangeSet, root: Path, old_name: str, new_name: str, moved: dict[str, str]) -> None:
     """Keep the two quality baselines on the moved project: the hand-typed-number baseline is keyed by
     project name, the hard-coded-literal baseline by file path. Left alone, the renamed project's rows
-    no longer match and its existing numbers count as new (`fa claims --check` / `fa lint --hardcoded
+    no longer match and its existing numbers count as new (`figrism claims --check` / `figrism lint --hardcoded
     --check` fail on a move that changed nothing)."""
     from .cli import CLAIMS_BASELINE, HARDCODED_BASELINE
 
@@ -281,7 +281,7 @@ def plan_retire(root: Path, name: str) -> ChangeSet:
     cs.notes.append(f"outputs will be written to outputs/{new_ns}/{name}/; the old outputs/{old_ns}/{name}/ "
                     "becomes an orphan in the master manifest")
     cs.notes.append("if a storyline lists it, move it to `retired:` in docs/storylines/<topic>/storyline.yaml "
-                    "and run `fa storyline registry` and `fa storyline check`")
+                    "and run `figrism storyline registry` and `figrism storyline check`")
     return cs
 
 
@@ -341,7 +341,7 @@ def plan_promote(root: Path, name: str, figure: int, slug: str, supp: bool = Fal
         cs.notes.append(f"{len(refs)} other file(s) still name {name}; update them to {new} if they depend on it: "
                         + ", ".join(refs[:8]) + (" ..." if len(refs) > 8 else ""))
     cs.notes.append(f"record figure {figure} -> {new} in docs/storylines/<topic>/storyline.yaml, then run "
-                    "`fa storyline registry` and `fa storyline check`")
+                    "`figrism storyline registry` and `figrism storyline check`")
     return cs
 
 
@@ -375,7 +375,7 @@ def plot_block(name: str, target: str, bundle_rel: str, schema, plot_params: dic
         body = f"{key}: {_yaml_value(value)}"
         return f"    {'# ' if commented else ''}{body:<34} # {comment}"
 
-    out = [f"  # [{name}] {plot_type} from {bundle_rel} (fa ingest bundle, {today})",
+    out = [f"  # [{name}] {plot_type} from {bundle_rel} (figrism ingest bundle, {today})",
            f"  {name}:",
            f'    renderer: "{target}"',
            f'    bundle: "{bundle_rel}"']
@@ -448,7 +448,7 @@ def plan_ingest_bundle(root: Path, bundle: Path, project: str, name: str | None 
     if errors:
         raise ChangeConflict(f"{rel} fails its contract: " + "; ".join(errors))
     if not report.renderer:
-        raise ChangeConflict(f"{rel}: no renderer for plot_type {report.plot_type!r} (`fa bundle contracts` lists them)")
+        raise ChangeConflict(f"{rel}: no renderer for plot_type {report.plot_type!r} (`figrism bundle contracts` lists them)")
     p = find_project(root, project)
     name = name or re.sub(r"[^a-z0-9_]+", "_", bundle.name.lower().removesuffix("_bundle")).strip("_")
     cfg_text = p.config.read_bytes().decode("utf-8")
@@ -570,7 +570,7 @@ def _from_existing(source: str, name: str, date: str, family: str = "column") ->
     where, fn = find(source)
     if where == "recipe":
         raise ChangeConflict(f"{source!r} is a recipe (a core shape with preset columns); start from its shape "
-                             "instead (`fa renderers` names it)")
+                             "instead (`figrism renderers` names it)")
     fn = inspect.unwrap(fn)                          # uses_schema wraps the function; copy its own module
     module = sys.modules[fn.__module__]
     src_name = fn.__name__.removeprefix("render_")
@@ -586,7 +586,7 @@ def _from_existing(source: str, name: str, date: str, family: str = "column") ->
         text = text.replace("from __future__ import annotations\n",
                             f'from __future__ import annotations\n\nFAMILY = "{family}"'
                             "    # gallery family (figrism/family.py): the shape this module draws\n", 1)
-    note = (f'"""{name}: started from render_{src_name} (`fa new renderer {name} --from {src_name}`, {date}).\n'
+    note = (f'"""{name}: started from render_{src_name} (`figrism new renderer {name} --from {src_name}`, {date}).\n'
             f"Change the drawing and its SCHEMA to the new shape; the copy keeps every Param of the original.\n\n")
     if text.startswith('"""'):
         return note + text[3:]
@@ -598,7 +598,7 @@ def plan_new_renderer(root: Path, name: str, package: str = "figrism.renderers",
                       family: str = "column") -> ChangeSet:
     """A renderer skeleton with its SCHEMA, its gallery family, its test, the
     package export and, with ``plot_type``, the bundle mapping that lets
-    `fa ingest bundle` find it."""
+    `figrism ingest bundle` find it."""
     from .plugins import PROJECT_PACKAGE
     from .renderer_registry import CORE, available, modules
     if not RENDERER_NAME.fullmatch(name):
@@ -615,7 +615,7 @@ def plan_new_renderer(root: Path, name: str, package: str = "figrism.renderers",
         raise ChangeConflict(f"renderer package {package!r} is not a folder in this repository")
     rerun = (pkg_dir / f"{name}.py").is_file()       # a second run: the files below must match
     if not rerun and name in {r["name"] for r in available()} | set(modules()):
-        raise ChangeConflict(f"a renderer, module or recipe called {name!r} already exists (`fa renderers`)")
+        raise ChangeConflict(f"a renderer, module or recipe called {name!r} already exists (`figrism renderers`)")
     if family not in FAMILY_KEYS:
         raise ProjectError(f"family {family!r}: one of {', '.join(FAMILY_KEYS)} (figrism/family.py)")
     values = dict(name=name, package=package, date=today or _dt.date.today().isoformat(), family=family,
@@ -667,7 +667,7 @@ def plan_new_renderer(root: Path, name: str, package: str = "figrism.renderers",
             raise ChangeConflict(f"{module} is not a file in this repository; register the plot_type by hand")
         cs.edit(mfile, _with_ingest(mfile.read_bytes().decode("utf-8"), attr, plot_type, f"{package}:render_{name}"))
         cs.notes.append(f"bundles with plot_type: {plot_type} now go to render_{name}; describe their columns in a "
-                        "contract (docs/contracts/) so `fa bundle check` can check them")
+                        "contract (docs/contracts/) so `figrism bundle check` can check them")
     if copied:
         from .renderer_api import outside
         beyond = outside(copied)
@@ -685,12 +685,12 @@ def plan_new_renderer(root: Path, name: str, package: str = "figrism.renderers",
             else f"replace the placeholder drawing in {module_rel}")
     if project:
         cs.notes.append(f"next: {what} (every visual value a Param in SCHEMA), "
-                        f"then `python -m pytest tests/renderers/test_{name}.py` and `fa lint --hardcoded`; "
-                        f"`fa param scaffold` writes its config block")
+                        f"then `python -m pytest tests/renderers/test_{name}.py` and `figrism lint --hardcoded`; "
+                        f"`figrism param scaffold` writes its config block")
     else:
         cs.notes.append(f"next: {what} (every visual value a Param in SCHEMA), "
                         f"then `python -m pytest tests/renderers/test_{name}.py tests/test_renderer_schemas.py`, "
-                        "`fa lint --hardcoded`, and `fa inventory` (CI checks that the renderer list is current)")
+                        "`figrism lint --hardcoded`, and `figrism inventory` (CI checks that the renderer list is current)")
     return cs
 
 

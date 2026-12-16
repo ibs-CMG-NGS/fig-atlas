@@ -12,7 +12,7 @@ records that as data:
                so existing configs keep their keys
 
 Each surface key is read from the project's params one by one, with the
-recipe's value as the default -- so ``fa build`` still records exactly which
+recipe's value as the default -- so ``figrism build`` still records exactly which
 config keys a figure used, and keys the plot never used (say a global
 ``tick_label_size`` a volcano ignored) stay out.
 

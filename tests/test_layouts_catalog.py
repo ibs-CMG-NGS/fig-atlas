@@ -1,4 +1,4 @@
-"""`fa layouts` and the `fa_layouts` MCP tool describe the layouts from their
+"""`figrism layouts` and the `figrism_layouts` MCP tool describe the layouts from their
 docstrings (figrism.layouts._catalog; plans/PLAN_LAYOUT_CATALOG.md card L-12).
 The keys a docstring lists must be the keys its example configures, so the
 command, the reference page and the examples cannot drift apart."""
@@ -71,7 +71,7 @@ def test_command_lists_one_and_composition(capsys):
 
 
 def test_the_mcp_tool_comes_from_the_command():
-    assert any(s.name == "fa_layouts" and s.command == "layouts" for s in SPECS)
+    assert any(s.name == "figrism_layouts" and s.command == "layouts" for s in SPECS)
 
 
 def test_no_matplotlib_to_describe_layouts():

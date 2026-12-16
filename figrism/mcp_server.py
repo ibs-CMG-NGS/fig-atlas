@@ -1,17 +1,17 @@
-"""`fa mcp`: the fa commands as tools for any AI agent (roadmap 7.6).
+"""`figrism mcp`: the figrism commands as tools for any AI agent (roadmap 7.6).
 
 A Model Context Protocol server over stdio (newline-delimited JSON-RPC 2.0),
 with no dependency beyond the standard library. Claude Code, Gemini CLI,
 opencode, Antigravity, Cursor, Codex and other MCP clients start it as::
 
-    fa mcp                      # or: python -m figrism mcp [--root <repo>]
+    figrism mcp                      # or: python -m figrism mcp [--root <repo>]
 
-Each tool runs one ``fa ... --json`` command in a child process (so nothing a
+Each tool runs one ``figrism ... --json`` command in a child process (so nothing a
 build prints can corrupt the protocol stream) and returns its JSON. The tool
 list and argument schemas are generated from the CLI's own parser, so the
-tools and ``fa --help`` cannot drift apart. Commands that change files never
+tools and ``figrism --help`` cannot drift apart. Commands that change files never
 write unless called with ``apply: true``: without it they return the planned
-diff (``--dry-run``), which the agent shows the user first. ``fa_figure_images``
+diff (``--dry-run``), which the agent shows the user first. ``figrism_figure_images``
 returns the built figures (and preflight overlays) as images so the agent can
 look at them.
 """
@@ -27,13 +27,15 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from .old_names import tool_name
+
 PROTOCOLS = ("2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05")
 INSTRUCTIONS = (
     "Figrism manages publication figures as config-driven projects. Read AGENTS.md in the repository for the "
     "rules (raw data is read-only; every visual value lives in the project config with comments). Typical flow: "
-    "fa_new_project -> fa_bundle_check -> fa_ingest_bundle -> fa_build (preflight) -> fa_figure_images -> "
-    "fa_verify; fa_promote / fa_retire move projects through the paper lifecycle. For a figure whose panels are "
-    "not an equal grid, fa_layouts names the tested arrangements to call from the analysis script. Tools that "
+    "figrism_new_project -> figrism_bundle_check -> figrism_ingest_bundle -> figrism_build (preflight) -> figrism_figure_images -> "
+    "figrism_verify; figrism_promote / figrism_retire move projects through the paper lifecycle. For a figure whose panels are "
+    "not an equal grid, figrism_layouts names the tested arrangements to call from the analysis script. Tools that "
     "change files return a dry-run diff unless apply is true: show the diff to the user and apply only with "
     "their consent.")
 
@@ -41,8 +43,8 @@ INSTRUCTIONS = (
 @dataclass(frozen=True)
 class ToolSpec:
     name: str
-    command: str                       # fa subcommand
-    fixed: tuple[str, ...] = ()        # leading positional values (e.g. "project" for fa new)
+    command: str                       # figrism subcommand
+    fixed: tuple[str, ...] = ()        # leading positional values (e.g. "project" for figrism new)
     kind: str = "read"                 # read | build | change
     exclude: tuple[str, ...] = ()      # parser dests not offered as arguments
     description: str = ""              # replaces the subcommand's help
@@ -52,40 +54,40 @@ class ToolSpec:
 ALWAYS_EXCLUDED = ("help", "json", "dry_run", "root", "command")
 
 SPECS = (
-    ToolSpec("fa_list", "list", description="List the projects (name, namespace, config)."),
-    ToolSpec("fa_renderers", "renderers",
+    ToolSpec("figrism_list", "list", description="List the projects (name, namespace, config)."),
+    ToolSpec("figrism_renderers", "renderers",
              description="Plot names a plots: block or figrism.render() can draw: core, packs and recipes."),
-    ToolSpec("fa_layouts", "layouts",
+    ToolSpec("figrism_layouts", "layouts",
              description="Panel arrangements an analysis script can use (figrism.layouts): without a name, "
                          "one line each; with a name, its ASCII shape, call, usage and figures: config keys; "
                          "'composition' for a layout inside a cell of another; 'fixed_size' for a panel kept "
                          "at its printed size. Use it before writing layout code."),
-    ToolSpec("fa_bundle_check", "bundle", ("check",),
+    ToolSpec("figrism_bundle_check", "bundle", ("check",),
              description="Check data bundles against the contract of their plot_type: structure, required "
-                         "columns, the renderer that draws them. Run before fa_ingest_bundle."),
-    ToolSpec("fa_bundle_contracts", "bundle", ("contracts",), exclude=("paths", "all", "verbose"),
+                         "columns, the renderer that draws them. Run before figrism_ingest_bundle."),
+    ToolSpec("figrism_bundle_contracts", "bundle", ("contracts",), exclude=("paths", "all", "verbose"),
              description="The bundle contracts and plot types the installed renderers draw."),
-    ToolSpec("fa_status", "status", exclude=("check",)),
-    ToolSpec("fa_impact", "impact"),
-    ToolSpec("fa_lineage", "lineage"),
-    ToolSpec("fa_lint", "lint", exclude=("write", "check")),
-    ToolSpec("fa_claims", "claims", exclude=("write", "check")),
-    ToolSpec("fa_build", "build", kind="build", timeout=3600,
+    ToolSpec("figrism_status", "status", exclude=("check",)),
+    ToolSpec("figrism_impact", "impact"),
+    ToolSpec("figrism_lineage", "lineage"),
+    ToolSpec("figrism_lint", "lint", exclude=("write", "check")),
+    ToolSpec("figrism_claims", "claims", exclude=("write", "check")),
+    ToolSpec("figrism_build", "build", kind="build", timeout=3600,
              description="Build projects (analysis -> publish -> verify); preflight adds the print checks "
                          "(overlaps, clipping, sizes, fonts). Writes only under outputs/."),
-    ToolSpec("fa_verify", "verify", kind="build"),
-    ToolSpec("fa_new_project", "new", ("project",), kind="change", exclude=("package", "plot_type", "doc"),
+    ToolSpec("figrism_verify", "verify", kind="build"),
+    ToolSpec("figrism_new_project", "new", ("project",), kind="change", exclude=("package", "plot_type", "doc"),
              description="Create a project: commented config, analysis-script skeleton, figure spec, build-list "
                          "entry. Flat sandbox without domain/category."),
-    ToolSpec("fa_new_renderer", "new", ("renderer",), kind="change",
+    ToolSpec("figrism_new_renderer", "new", ("renderer",), kind="change",
              exclude=("domain", "category", "raw_root", "slug"),
              description="Create a renderer skeleton with its SCHEMA, test and package export; plot_type makes "
-                         "fa_ingest_bundle use it. Renderers are shapes: core by default."),
-    ToolSpec("fa_ingest_bundle", "ingest", ("bundle",), kind="change", timeout=3600,
+                         "figrism_ingest_bundle use it. Renderers are shapes: core by default."),
+    ToolSpec("figrism_ingest_bundle", "ingest", ("bundle",), kind="change", timeout=3600,
              description="Add a data bundle to a project: check it, write its full commented plots block to the "
                          "config, then build. The values are a starting point: check the build with preflight."),
-    ToolSpec("fa_promote", "promote", kind="change", timeout=3600),
-    ToolSpec("fa_retire", "retire", kind="change", timeout=3600),
+    ToolSpec("figrism_promote", "promote", kind="change", timeout=3600),
+    ToolSpec("figrism_retire", "retire", kind="change", timeout=3600),
 )
 
 APPLY = {"type": "boolean", "default": False,
@@ -153,9 +155,9 @@ def tool_definitions() -> list[dict]:
                             "idempotentHint": True, "openWorldHint": False},
         })
     tools.append({
-        "name": "fa_figure_images",
+        "name": "figrism_figure_images",
         "description": "The built figure PNGs of a project (and its preflight overlays, if any) as images, to "
-                       "look at a figure after fa_build. Build first.",
+                       "look at a figure after figrism_build. Build first.",
         "inputSchema": {"type": "object", "properties": {
             "project": {"type": "string", "description": "project name"},
             "max_images": {"type": "integer", "default": 4, "description": "at most this many images"},
@@ -169,7 +171,7 @@ def tool_definitions() -> list[dict]:
 
 
 def argv_for(spec: ToolSpec, args: dict) -> list[str]:
-    """The fa command line for a tool call (always --json)."""
+    """The figrism command line for a tool call (always --json)."""
     parsers, _ = _subparsers()
     actions = {a.dest: a for a in _arguments(parsers[spec.command], spec)}
     unknown = set(args) - set(actions) - ({"apply"} if spec.kind == "change" else set())
@@ -204,14 +206,14 @@ def _env() -> dict:
     return env
 
 
-def run_fa(root: Path, argv: list[str], timeout: int) -> tuple[int, str, str]:
+def run_command(root: Path, argv: list[str], timeout: int) -> tuple[int, str, str]:
     try:
         res = subprocess.run([sys.executable, "-m", "figrism", "--root", str(root), *argv], cwd=root,
                              env=_env(), capture_output=True, text=True, encoding="utf-8", errors="replace",
                              timeout=timeout, stdin=subprocess.DEVNULL)
         return res.returncode, res.stdout, res.stderr
     except subprocess.TimeoutExpired:
-        return 1, "", f"fa {' '.join(argv)} did not finish within {timeout} s"
+        return 1, "", f"figrism {' '.join(argv)} did not finish within {timeout} s"
 
 
 def _text(s: str) -> dict:
@@ -219,7 +221,8 @@ def _text(s: str) -> dict:
 
 
 def call_tool(root: Path, name: str, args: dict) -> dict:
-    if name == "fa_figure_images":
+    name = tool_name(name)                     # fa_build, ... from a saved prompt or an agent's settings
+    if name == "figrism_figure_images":
         return figure_images(root, **args)
     spec = next((s for s in SPECS if s.name == name), None)
     if spec is None:
@@ -228,7 +231,7 @@ def call_tool(root: Path, name: str, args: dict) -> dict:
         argv = argv_for(spec, args or {})
     except ValueError as exc:
         return {"content": [_text(str(exc))], "isError": True}
-    rc, out, err = run_fa(root, argv, spec.timeout)
+    rc, out, err = run_command(root, argv, spec.timeout)
     content = [_text(out.strip() or "(no output)")]
     if rc != 0 and err.strip():
         content.append(_text("stderr:\n" + err.strip()[-4000:]))
@@ -239,7 +242,7 @@ def call_tool(root: Path, name: str, args: dict) -> dict:
 
 
 def _png_paths(root: Path, project: str) -> list[Path]:
-    rc, out, _ = run_fa(root, ["verify", project, "--json"], 300)
+    rc, out, _ = run_command(root, ["verify", project, "--json"], 300)
     paths = []
     try:
         rows = json.loads(out).get("rows", [])
@@ -259,7 +262,7 @@ def figure_images(root: Path, project: str, max_images: int = 4, max_pixels: int
     from PIL import Image
     paths = _png_paths(root, project)
     if not paths:
-        return {"content": [_text(f"no built PNG figures for {project!r}; run fa_build first")], "isError": True}
+        return {"content": [_text(f"no built PNG figures for {project!r}; run figrism_build first")], "isError": True}
     content = [_text("\n".join(p.relative_to(root).as_posix() for p in paths[:max_images]))]
     for p in paths[:max_images]:
         with Image.open(p) as im:
@@ -303,7 +306,7 @@ class Server:
                     result = call_tool(self.root, p.get("name", ""), p.get("arguments") or {})
                 except KeyError:
                     return _error(mid, -32602, f"unknown tool {p.get('name')!r}")
-                except TypeError as exc:                  # bad arguments to fa_figure_images
+                except TypeError as exc:                  # bad arguments to figrism_figure_images
                     result = {"content": [_text(str(exc))], "isError": True}
             elif method in ("resources/list", "prompts/list"):
                 result = {method.split("/")[0]: []}

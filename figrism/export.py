@@ -1,6 +1,6 @@
 """Export a published figure as an RO-Crate (roadmap Phase 3P, step P.5).
 
-``fa export <project> [--figure N]`` packages what a reader or a journal needs
+``figrism export <project> [--figure N]`` packages what a reader or a journal needs
 to check a figure -- the figure files, its README, its Source Data and its
 provenance record -- as an RO-Crate 1.1 directory (https://w3id.org/ro/crate/1.1):
 a folder plus ``ro-crate-metadata.json`` describing every file and the build
@@ -38,7 +38,7 @@ def export_figure(root: Path, folder: Path, out: Path, include_inputs: bool = Fa
     number = folder.name.split("_")[1]
     rec_path = folder / f"figure_{number}.provenance.json"
     if not rec_path.is_file():
-        raise FileNotFoundError(f"{folder}: no provenance record; build the figure with `fa build`")
+        raise FileNotFoundError(f"{folder}: no provenance record; build the figure with `figrism build`")
     rec = json.loads(rec_path.read_text(encoding="utf-8"))
     if out.exists():
         shutil.rmtree(out)
@@ -95,7 +95,7 @@ def export_figure(root: Path, folder: Path, out: Path, include_inputs: bool = Fa
                       "description": "Project config (repository path); effective values in the provenance record"})
     env = rec.get("environment") or {}
     pk = env.get("packages", {})
-    graph.append({"@id": "#build", "@type": "CreateAction", "name": f"fa build ({run.get('entrypoint', '')})".strip(),
+    graph.append({"@id": "#build", "@type": "CreateAction", "name": f"figrism build ({run.get('entrypoint', '')})".strip(),
                   "startTime": run.get("started"), "endTime": run.get("finished"),
                   "instrument": {"@id": code_id}, "object": inputs,
                   "result": [{"@id": p} for p in parts if p.startswith("figure_") and not p.endswith(("/", ".json"))],

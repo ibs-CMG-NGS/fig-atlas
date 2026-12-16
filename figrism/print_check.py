@@ -118,7 +118,7 @@ def audit_figure(
     ``pages_needed``, the smallest printed text and line (``min_font_printed_pt``,
     ``min_line_printed_pt``), the texts below ``min_font_pt``
     (``smallest_texts``) and the verdicts ``font_ok``, ``line_ok`` and
-    ``fits_one_page``. `fa audit-print` and preflight run it on every figure."""
+    ``fits_one_page``. `figrism audit-print` and preflight run it on every figure."""
     with _record_draws() as (texts, lines):
         fig.canvas.draw()
     renderer = fig.canvas.get_renderer()

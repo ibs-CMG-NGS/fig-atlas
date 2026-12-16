@@ -11,7 +11,7 @@ output file is written. Thresholds come from the project's resolved config
 Also checks, while the script renders, for font families that had to be
 substituted and missing glyphs, and -- on the files the project last
 published -- PDF fonts (Type 3 / not embedded / not allowed) and PNG
-resolution at the printed size. Run `fa build` first so those files are current.
+resolution at the printed size. Run `figrism build` first so those files are current.
 
 Writes outputs/preflight/preflight_findings.csv and, per figure with
 findings, an overlay PNG (outputs/preflight/<project>/<figure>.png) with each
@@ -20,7 +20,7 @@ finding outlined and numbered (red = error, orange = warn).
 Usage:
     python scripts/preflight.py                         # storyline compendium projects
     python scripts/preflight.py --projects <name> ...
-    fa preflight ...                                    # same
+    figrism preflight ...                                    # same
 Exit code 1 if any error-level finding.
 """
 from __future__ import annotations
@@ -216,7 +216,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--projects", nargs="*", help="project names (default: the storyline compendium)")
     ap.add_argument("--report-only", action="store_true",
-                    help="always exit 0 (used by `fa build --preflight`; `fa verify` decides via preflight.mode)")
+                    help="always exit 0 (used by `figrism build --preflight`; `figrism verify` decides via preflight.mode)")
     ap.add_argument("--worker", help=argparse.SUPPRESS)
     ap.add_argument("--worker-out", help=argparse.SUPPRESS)
     args = ap.parse_args()
@@ -267,7 +267,7 @@ def main() -> int:
     report = OUT / "preflight_findings.csv"
     _write_rows(report, rows)
     # Each project's own findings also go next to its manifests, where
-    # `fa verify` picks them up (preflight.mode: report | enforce).
+    # `figrism verify` picks them up (preflight.mode: report | enforce).
     for name, p in checked.items():
         _write_rows(get_config(p.config).manifests_root / "preflight.csv", [r for r in rows if r["project"] == name])
     by = {}

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "figrism"
-version = "0.4.1"
+version = "0.5.0"
 description = "Config-driven, verifiable and provenance-tracked publication figures"
 readme = "README.md"
 license = "MIT"
@@ -33,7 +33,8 @@ test = ["pytest>=7.0"]
 docs = ["mkdocs>=1.6,<2", "mkdocs-material>=9.5,<10", "mkdocs-static-i18n>=1.2,<2"]
 
 [project.scripts]
-fa = "figrism.cli:main"
+figrism = "figrism.cli:main"
+fa = "figrism.old_names:fa"               # the old command, until 1.0
 
 # Plugin points (figrism.plugins): what the omics pack adds to the core.
 [project.entry-points."figrism.renderers"]
@@ -55,7 +56,8 @@ omics = "figrism_omics.cli:register"
 Repository = "https://github.com/ibs-cmg-ngs/figrism"
 
 [tool.setuptools.packages.find]
-include = ["figrism", "figrism.*", "figrism_omics", "figrism_omics.*"]
+# fig_atlas, fig_atlas_omics: the old import names, until 1.0 (figrism/old_names.py).
+include = ["figrism", "figrism.*", "figrism_omics", "figrism_omics.*", "fig_atlas", "fig_atlas_omics"]
 
 [tool.setuptools.package-data]
 figrism = ["templates/*.md", "templates/*.tmpl", "styles/*.yaml", "matplotlibrc"]

@@ -2,7 +2,7 @@
 
 A tutorial marks what is run with HTML comments, invisible on the page:
 
-    <!-- run -->                      the next ```bash block: each `fa ...` line is run
+    <!-- run -->                      the next ```bash block: each `figrism ...` line is run
     <!-- replace: <file> | <text> --> the next code block replaces the line of <file>
                                       that contains <text>
 
@@ -32,7 +32,7 @@ def steps(doc: Path) -> list[dict]:
 
 
 def new_project_repo(dest: Path) -> None:
-    """A new project repository as `fa init` makes it, plus the example bundles --
+    """A new project repository as `figrism init` makes it, plus the example bundles --
     nothing else from this repository: no scripts/, styles/, matplotlibrc or
     .vscode/. The installed package must bring everything a build needs."""
     from figrism.repo_commands import plan_init
@@ -51,7 +51,7 @@ def replace_line(path: Path, anchor: str, body: str) -> None:
 
 def run(doc: Path, repo: Path, after_step=None) -> list[str]:
     """Run a tutorial's marked steps in ``repo``; returns each command's output.
-    Besides `fa` commands, a step may make folders and copy example data
+    Besides `figrism` commands, a step may make folders and copy example data
     (`mkdir -p <dir>`, `cp -r <src> <dir>/`), done here without a shell.
     ``after_step(i, step, repo)`` is called after each step (0-based)."""
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
@@ -72,7 +72,7 @@ def run(doc: Path, repo: Path, after_step=None) -> list[str]:
                     src = repo / words[2]
                     shutil.copytree(src, repo / words[3] / src.name)
                     continue
-                assert words[0] == "fa", f"tutorial command is not an fa, mkdir -p or cp -r command: {line}"
+                assert words[0] == "figrism", f"tutorial command is not a figrism, mkdir -p or cp -r command: {line}"
                 res = subprocess.run([sys.executable, "-m", "figrism", *words[1:]], cwd=repo, env=env,
                                      capture_output=True, text=True, encoding="utf-8", errors="replace",
                                      timeout=600)

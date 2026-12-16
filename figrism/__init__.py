@@ -46,6 +46,6 @@ def render(name: str, *args, **kwargs):
     """Draw a plot by name -- ``figrism.render("volcano", ax, df, params)`` --
     wherever its renderer lives: the core, an installed domain pack, or a
     recipe (figrism.renderer_registry.find). Scripts need not know which;
-    `fa renderers` lists the names."""
+    `figrism renderers` lists the names."""
     from .renderer_registry import render as _render
     return _render(name, *args, **kwargs)

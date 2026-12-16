@@ -5,10 +5,10 @@ key the code never asks for is silently ignored, and a key the code asks for
 but the config lacks silently falls back to a default typed in Python. Both
 defeat "the config is the source of truth" (AGENTS.md 1.2) without a sound.
 
-While ``fa build`` runs an analysis script (figrism.provenance), every
+While ``figrism build`` runs an analysis script (figrism.provenance), every
 ProjectConfig wraps its values in ``TrackingDict``, which notes each key path
 that is read and each one that is asked for but missing. The provenance
-record keeps both lists; ``fa lint`` compares them with the config file:
+record keeps both lists; ``figrism lint`` compares them with the config file:
 
 - unread   keys in the config that nothing read during the build (dead keys,
            or typos of a key the code wanted)
@@ -214,7 +214,7 @@ def leaf_paths(d: dict, prefix: str = "") -> list[str]:
     return out
 
 
-# Structural blocks read by the build tooling (fa build, publish, verify) in
+# Structural blocks read by the build tooling (figrism build, publish, verify) in
 # other processes, not by the analysis script: never reported as unread.
 TOOLING_BLOCKS = ("project", "paths", "publish")
 

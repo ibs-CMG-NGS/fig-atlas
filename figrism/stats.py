@@ -13,10 +13,10 @@ its adjusted P column, and registers the table::
     fig.savefig(...)
 
 Tables registered since the previous ``savefig`` belong to the figure saved
-next. ``fa build`` writes them as CSV beside that figure
+next. ``figrism build`` writes them as CSV beside that figure
 (``<stem>.statistics/<name>.csv``) and lists them in the provenance record;
 publish copies them to ``figure_NN_statistics/`` and names them in the
-README's statistics tables. Outside ``fa build`` registering is a no-op.
+README's statistics tables. Outside ``figrism build`` registering is a no-op.
 
 Tests are scipy's; corrections are implemented here (no extra dependency).
 """

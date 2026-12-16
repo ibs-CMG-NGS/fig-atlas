@@ -1,7 +1,7 @@
 """Storyline tools (scripts/storyline.py, roadmap S.1): storyline.yaml as the
 single source of the figure assignment, the generated registry table, and the
 consistency check. Runs the package tools (figrism/tools/) on a throwaway
-project repository, named by $FA_ROOT."""
+project repository, named by $FIGRISM_ROOT."""
 from __future__ import annotations
 
 import importlib.util
@@ -58,7 +58,7 @@ def _project(root: Path, ns: str, name: str):
 @pytest.fixture
 def tool(tmp_path: Path, monkeypatch):
     (tmp_path / ".figrism").write_text("")                 # marks a project repository
-    monkeypatch.setenv("FA_ROOT", str(tmp_path))
+    monkeypatch.setenv("FIGRISM_ROOT", str(tmp_path))
     _project(tmp_path, "lab/paper", "lab-paper-main-fig1-a")
     _project(tmp_path, "lab/paper", "lab-paper-main-fig2-b")
     _project(tmp_path, "lab/archive", "lab-paper-main-fig9-old")

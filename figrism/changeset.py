@@ -1,5 +1,5 @@
-"""Planned file changes for the `fa` commands that edit the repository
-(roadmap Phase 7: fa new project, fa retire, fa promote, ...).
+"""Planned file changes for the `figrism` commands that edit the repository
+(roadmap Phase 7: figrism new project, figrism retire, figrism promote, ...).
 
 A command first builds a ChangeSet -- files to create, move, edit -- from the
 repository as it is, then either shows it (``--dry-run``: a unified diff per

@@ -8,7 +8,7 @@ bold-lettered paragraph per panel) at the figures' own print scale; a legend tha
 doesn't fit under its figure moves to the top of the next page.
 
 Usage:
-    fa storyline compile --plan docs/storylines/figure_plan_<topic>.md
+    figrism storyline compile --plan docs/storylines/figure_plan_<topic>.md
     python scripts/compile_storyline_pdf.py --all
 """
 
@@ -73,7 +73,7 @@ def storyline_revision(content: str, records_dir: Path | None = None) -> str:
     """Revision ID of a storyline: the highest "개편(N)" entry it records, as
     "R035". Every storyline change is logged as a numbered 개편 entry, so the
     highest number identifies the current state of the plan. Revision records
-    (``revisions/RNNN.md``, `fa storyline revisions`) count too."""
+    (``revisions/RNNN.md``, `figrism storyline revisions`) count too."""
     nums = [int(n) for n in _REVISION_RE.findall(content)]
     if records_dir is not None and records_dir.is_dir():
         nums += [int(m.group(1)) for f in records_dir.glob("R*.md") if (m := re.fullmatch(r"R(\d+)", f.stem))]
@@ -181,7 +181,7 @@ def parse_storyline_md(md_path: Path, use_yaml: bool = True) -> dict:
 
     The figure/table assignment comes from the storyline's storyline.yaml
     (scripts/storyline.py) when it exists; the hardcoded lists below are the
-    legacy fallback and the source `fa storyline init` converts."""
+    legacy fallback and the source `figrism storyline init` converts."""
     content = md_path.read_text(encoding="utf-8")
     
     # Extract title
@@ -194,7 +194,7 @@ def parse_storyline_md(md_path: Path, use_yaml: bool = True) -> dict:
         hypo_match = re.search(r"가설[^\n]*:\s*([^\n]+)", content)
     hypothesis = hypo_match.group(1).strip() if hypo_match else ""
     
-    # Without a storyline.yaml (`fa storyline init` writes one from this draft):
+    # Without a storyline.yaml (`figrism storyline init` writes one from this draft):
     # the paper projects the storyline text names, in manuscript order -- main
     # figures, then supplementary -- by their names <domain>-paper-<main|supp>-fig<N>-<slug>.
     figures = paper_slots(content)
@@ -267,7 +267,7 @@ def get_figure_metadata(project: str, figure_number: int | None) -> dict:
             except Exception:
                 pass
                 
-    # Live numbers (fa claims): fill {name} placeholders from the values the
+    # Live numbers (figrism claims): fill {name} placeholders from the values the
     # build recorded, as publish does for the README.
     pdf = find_figure_pdf(project, fn)
     rec = pdf.with_name(pdf.stem + ".provenance.json") if pdf else None
@@ -604,7 +604,7 @@ def generate_appendix_page(story_data: dict, rows: list[dict], out_pdf: Path, pa
     notes = ("• Inputs: repository files the build read (raw data, configs, styles), each recorded with its sha256.\n"
              "• Live numbers: values the build recorded and the legend quotes (figrism.claims), so legend and data cannot drift.\n"
              "• Source data: per-panel tables of the plotted values, published as figure_NN_source_data/ (CSV).\n"
-             "• Data requests: requests whose delivered or derived files the figure read (`fa storyline evidence`).")
+             "• Data requests: requests whose delivered or derived files the figure read (`figrism storyline evidence`).")
     ax.text(0.08, 0.89 - t_h - 0.03, notes, fontsize=6.8, color="#475569", va="top", linespacing=1.35)
     ax.plot([0.08, 0.92], [0.045, 0.045], color="#e2e8f0", lw=1.0)
     ax.text(0.08, 0.025, f"Figrism {_figrism_version()} | storyline compendium", fontsize=7.0, color="#94a3b8")
@@ -996,7 +996,7 @@ def compile_storyline_pdf(md_path: Path, strict: bool = False) -> Path | None:
             print(f"  [!] preflight: {proj} has {st['preflight_errors']} error(s)")
     if strict and (story_data["health"]["stale"] or story_data["health"]["preflight_errors"]):
         print("  [x] --strict: not compiling with stale figures or preflight errors "
-              "(rebuild with `fa build <project> --preflight`)")
+              "(rebuild with `figrism build <project> --preflight`)")
         return None
     pg = _compendium_page()
     gap_pt = CAPTION_STYLE["figure_gap_pt"]

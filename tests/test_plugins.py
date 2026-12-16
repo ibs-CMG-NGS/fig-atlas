@@ -1,5 +1,5 @@
 """Plugin points and bundle contracts (roadmap 6a.2): figrism.plugins,
-figrism.contracts, `fa bundle`, and the omics pack's registrations."""
+figrism.contracts, `figrism bundle`, and the omics pack's registrations."""
 from __future__ import annotations
 
 import importlib

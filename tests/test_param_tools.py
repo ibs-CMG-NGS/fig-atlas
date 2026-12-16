@@ -87,7 +87,7 @@ def test_hardcoded_literals_are_found_unless_allowed(tmp_path):
     f.write_text("def r(ax, params):\n"
                  "    ax.set_title('t', fontsize=13)\n"
                  "    ax.plot([0], linewidth=params.get('lw', 1.0))\n"
-                 "    ax.text(0, 0, 'x', fontsize=6)  # fa: allow-literal tiny watermark by design\n"
+                 "    ax.text(0, 0, 'x', fontsize=6)  # figrism: allow-literal tiny watermark by design\n"
                  "    ax.grid(alpha=1)\n")
     hits = pt.hardcoded([f])
     assert [(h["line"], h["kwarg"], h["value"]) for h in hits] == [(2, "fontsize", 13)]

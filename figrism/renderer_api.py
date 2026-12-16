@@ -17,13 +17,15 @@ The contract:
   (``figrism.renderers.render_*``, or by name with ``figrism.render``).
 
 Anything else -- a module or name starting with ``_``, a helper inside another
-renderer's module -- may change in any release. ``fa new renderer --from`` copies
+renderer's module -- may change in any release. ``figrism new renderer --from`` copies
 a core renderer whole, so it reports the imports of the copy that are outside
 the contract (:func:`outside`).
 """
 from __future__ import annotations
 
 import re
+
+from .old_names import current
 
 API: dict[str, frozenset[str]] = {
     "figrism": frozenset({"render"}),
@@ -32,7 +34,7 @@ API: dict[str, frozenset[str]] = {
     "figrism.stats": frozenset({"stars"}),
 }
 
-_IMPORT = re.compile(r"^from\s+(figrism[\w.]*)\s+import\s+\(?([^)\n]+(?:\n[^)\n]+)*?)\)?\s*(?:#.*)?$", re.M)
+_IMPORT = re.compile(r"^from\s+((?:figrism|fig_atlas)[\w.]*)\s+import\s+\(?([^)\n]+(?:\n[^)\n]+)*?)\)?\s*(?:#.*)?$", re.M)
 
 
 def _public_renderer(module: str, name: str) -> bool:
@@ -46,6 +48,7 @@ def outside(text: str) -> list[str]:
     imports that is not part of the contract (sorted)."""
     out = set()
     for module, names in _IMPORT.findall(text):
+        module = current(module)
         for raw in names.replace("\n", ",").split(","):
             name = raw.split("#")[0].strip().split(" as ")[0].strip()
             if not name:

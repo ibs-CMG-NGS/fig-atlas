@@ -1,22 +1,22 @@
-"""fa: one command-line entry point for building and checking figure atlases.
+"""figrism: one command-line entry point for building and checking figure atlases.
 
-    fa list                         projects and where their configs live
-    fa build <project>... | --all   analysis -> publish -> verify
-    fa verify <project>             completeness checks for a built project
-    fa status [project...]          which published figures are stale (content changed since built)
-    fa impact <file|folder>         which published figures used a file
-    fa lineage <project>            a figure's upstream: outputs <- run <- config <- code <- data bundles
-    fa diff-figure <project>        what changed in a figure since a storyline snapshot (or a saved record)
-    fa claims [project...]          numbers typed by hand into figure legends (--list, --write, --check)
-    fa export <project>             a published figure as an RO-Crate (files, source data, provenance)
-    fa lint [project...]            config keys the build never read, likely typos, defaults used (--hardcoded)
-    fa param scaffold|explain|sync  renderer parameters: commented YAML, where a value comes from, fill defaults
-    fa audit-print ...              printed font/line sizes on a page preset
-    fa preflight ...                overlap, clipping and panel-intrusion checks
-    fa baseline check|record ...    compendium output hashes (regression check)
-    fa inventory [--check]          which project uses which renderer
-    fa storyline [--plan ...]       compile storyline compendium PDF(s); also init | registry | check | revisions | snapshots | diff | requests | evidence
-    fa manifest                     consolidate the master manifest
+    figrism list                         projects and where their configs live
+    figrism build <project>... | --all   analysis -> publish -> verify
+    figrism verify <project>             completeness checks for a built project
+    figrism status [project...]          which published figures are stale (content changed since built)
+    figrism impact <file|folder>         which published figures used a file
+    figrism lineage <project>            a figure's upstream: outputs <- run <- config <- code <- data bundles
+    figrism diff-figure <project>        what changed in a figure since a storyline snapshot (or a saved record)
+    figrism claims [project...]          numbers typed by hand into figure legends (--list, --write, --check)
+    figrism export <project>             a published figure as an RO-Crate (files, source data, provenance)
+    figrism lint [project...]            config keys the build never read, likely typos, defaults used (--hardcoded)
+    figrism param scaffold|explain|sync  renderer parameters: commented YAML, where a value comes from, fill defaults
+    figrism audit-print ...              printed font/line sizes on a page preset
+    figrism preflight ...                overlap, clipping and panel-intrusion checks
+    figrism baseline check|record ...    compendium output hashes (regression check)
+    figrism inventory [--check]          which project uses which renderer
+    figrism storyline [--plan ...]       compile storyline compendium PDF(s); also init | registry | check | revisions | snapshots | diff | requests | evidence
+    figrism manifest                     consolidate the master manifest
 
 Run it from anywhere inside the repository (installed with ``pip install -e .``)
 or as ``python -m figrism`` without installing. ``--json`` prints machine-
@@ -86,10 +86,10 @@ def cmd_list(args, root: Path) -> int:
 
 def cmd_build(args, root: Path) -> int:
     if args.all and args.projects:
-        print("fa build: give project names or --all, not both", file=sys.stderr)
+        print("figrism build: give project names or --all, not both", file=sys.stderr)
         return EXIT_USAGE
     if not (args.all or args.projects):
-        print("fa build: name at least one project (see `fa list`) or use --all", file=sys.stderr)
+        print("figrism build: name at least one project (see `figrism list`) or use --all", file=sys.stderr)
         return EXIT_USAGE
     projects = list_projects(root) if args.all else [find_project(root, n) for n in args.projects]
 
@@ -195,7 +195,7 @@ def _figure_record(root: Path, project: str, number: int) -> tuple[Path, dict]:
     p = find_project(root, project)
     hits = sorted(get_config(p.config).figures_root.glob(f"figure_{number:02d}_*/figure_{number:02d}.provenance.json"))
     if not hits:
-        raise ProjectError(f"{project} figure {number}: no published provenance record; build it with `fa build {project}`")
+        raise ProjectError(f"{project} figure {number}: no published provenance record; build it with `figrism build {project}`")
     return hits[0], json.loads(hits[0].read_text(encoding="utf-8"))
 
 
@@ -219,13 +219,13 @@ def cmd_diff_figure(args, root: Path) -> int:
         snaps = sorted((root / "outputs" / "storylines").glob(f"*/{args.snapshot or 'R*'}/provenance/{name}"),
                        key=lambda q: int(q.parents[1].name[1:]) if q.parents[1].name[1:].isdigit() else -1)
         if not snaps:
-            print(f"fa diff-figure: no storyline snapshot holds {name}"
+            print(f"figrism diff-figure: no storyline snapshot holds {name}"
                   + (f" for {args.snapshot}" if args.snapshot else "") + "; give --against <record.json>",
                   file=sys.stderr)
             return EXIT_USAGE
         old_path = snaps[-1]
     if not old_path.is_file():
-        print(f"fa diff-figure: {old_path} not found", file=sys.stderr)
+        print(f"figrism diff-figure: {old_path} not found", file=sys.stderr)
         return EXIT_USAGE
     d = diff_records(json.loads(old_path.read_text(encoding="utf-8")), now)
     try:
@@ -286,7 +286,7 @@ def cmd_param(args, root: Path) -> int:
         schemas = pt.renderer_schemas()
         name = args.target.removeprefix("render_")
         if name not in schemas:
-            print(f"fa param: no schema for {args.target}; renderers with one: {', '.join(sorted(schemas))}",
+            print(f"figrism param: no schema for {args.target}; renderers with one: {', '.join(sorted(schemas))}",
                   file=sys.stderr)
             return EXIT_USAGE
         print(pt.scaffold(name), end="")
@@ -295,7 +295,7 @@ def cmd_param(args, root: Path) -> int:
     _, rec = _latest_record(root, p)
     if args.action == "explain":
         if not args.key:
-            print("fa param explain: give a dotted key, e.g. plots.volcano.lfc_min", file=sys.stderr)
+            print("figrism param explain: give a dotted key, e.g. plots.volcano.lfc_min", file=sys.stderr)
             return EXIT_USAGE
         print(f"{p.name}: {args.key}")
         layout = pt.layout_schema(root / p.analysis_script) if p.analysis_script else []
@@ -303,7 +303,7 @@ def cmd_param(args, root: Path) -> int:
         return EXIT_OK
     # sync
     if rec is None:
-        print(f"fa param sync: no recorded key usage for {p.name}; build it first (`fa build {p.name}`)", file=sys.stderr)
+        print(f"figrism param sync: no recorded key usage for {p.name}; build it first (`figrism build {p.name}`)", file=sys.stderr)
         return EXIT_USAGE
     import yaml as _yaml
     raw = _yaml.safe_load(p.config.read_text(encoding="utf-8")) or {}
@@ -333,7 +333,7 @@ def cmd_param(args, root: Path) -> int:
     try:
         written = pt.apply_sync(p.config, plan, include_computed=args.include_computed)
     except yamledit_error() as exc:
-        print(f"fa param sync: {exc}", file=sys.stderr)
+        print(f"figrism param sync: {exc}", file=sys.stderr)
         return EXIT_FAILED
     print(f"\nwrote {len(written)} key(s) to {p.config_rel(root)}; values are the defaults the build used, "
           "so figures do not change")
@@ -369,7 +369,7 @@ def _lint_hardcoded(args, root: Path) -> int:
         print(f"baseline written: {HARDCODED_BASELINE} ({len(hits)} literal(s) in {len(by_file)} file(s))")
     if args.check:
         if not base.is_file():
-            print(f"fa lint --hardcoded --check: no baseline {HARDCODED_BASELINE}; record one with --write",
+            print(f"figrism lint --hardcoded --check: no baseline {HARDCODED_BASELINE}; record one with --write",
                   file=sys.stderr)
             return EXIT_USAGE
         import csv as _csv
@@ -388,7 +388,7 @@ def _lint_hardcoded(args, root: Path) -> int:
             for h in hs:
                 print(f"        {h['line']:5}  {h['kwarg']}={h['value']}   {h['code']}")
     print(f"\n{len(hits)} literal style value(s) in {len(by_file)} file(s) (fontsize=, linewidth=, s=, pad=, ...); "
-          f"move them to the config, or mark a deliberate one with `# fa: allow-literal <reason>`. --verbose lists them.")
+          f"move them to the config, or mark a deliberate one with `# figrism: allow-literal <reason>`. --verbose lists them.")
     return EXIT_OK
 
 
@@ -428,7 +428,7 @@ def cmd_lint(args, root: Path) -> int:
     for r in results:
         if not r["recorded"]:
             if args.projects:
-                print(f"{r['project']}: no key usage recorded yet; build it with `fa build {r['project']}`")
+                print(f"{r['project']}: no key usage recorded yet; build it with `figrism build {r['project']}`")
             continue
         print(f"{r['project']}  ({r['config']})")
         for t in r["typos"]:
@@ -515,7 +515,7 @@ def cmd_claims(args, root: Path) -> int:
     if args.check:
         base = root / CLAIMS_BASELINE
         if not base.is_file():
-            print(f"fa claims: no baseline {CLAIMS_BASELINE}; record one with --write", file=sys.stderr)
+            print(f"figrism claims: no baseline {CLAIMS_BASELINE}; record one with --write", file=sys.stderr)
             return EXIT_USAGE
         before: dict[tuple, int] = {}
         with base.open(encoding="utf-8") as fh:
@@ -547,7 +547,7 @@ def cmd_claims(args, root: Path) -> int:
 
 
 def cmd_bundle(args, root: Path) -> int:
-    """`fa bundle check <path>... | --all` and `fa bundle contracts` (figrism.contracts)."""
+    """`figrism bundle check <path>... | --all` and `figrism bundle contracts` (figrism.contracts)."""
     from .contracts import all_contracts, check_bundle, find_bundles, ingest_map
     contracts, ingest = all_contracts(), ingest_map()
     if args.action == "contracts":
@@ -582,7 +582,7 @@ def cmd_bundle(args, root: Path) -> int:
     if args.all or not paths:
         paths = find_bundles(root / "raw_data")
     if not paths:
-        print("fa: no bundles found", file=sys.stderr)
+        print("figrism: no bundles found", file=sys.stderr)
         return EXIT_USAGE
     reports = [check_bundle(p if p.is_absolute() else (Path.cwd() / p), contracts, ingest, rel_to=root)
                for p in paths]
@@ -642,7 +642,7 @@ def _run_changeset(cs, args, after=None) -> int:
 
 
 def cmd_init(args) -> int:
-    """`fa init [PATH]`: an empty project repository (figrism.repo_commands.plan_init)."""
+    """`figrism init [PATH]`: an empty project repository (figrism.repo_commands.plan_init)."""
     from .repo_commands import plan_init
     target = Path(args.path).resolve()
     target.mkdir(parents=True, exist_ok=True)
@@ -651,7 +651,7 @@ def cmd_init(args) -> int:
 
 
 def cmd_new(args, root: Path) -> int:
-    """`fa new project <name> [--domain D --category C]` or `fa new renderer <name>`."""
+    """`figrism new project <name> [--domain D --category C]` or `figrism new renderer <name>`."""
     from .changeset import ChangeConflict
     from .repo_commands import plan_new_project, plan_new_renderer
     if args.kind == "renderer":
@@ -661,7 +661,7 @@ def cmd_new(args, root: Path) -> int:
     try:
         cs = plan_new_project(root, args.name, args.domain, args.category, args.raw_root, args.slug)
     except ChangeConflict as exc:
-        print(f"fa: {exc}", file=sys.stderr)
+        print(f"figrism: {exc}", file=sys.stderr)
         return EXIT_FAILED
 
     def check():
@@ -680,7 +680,7 @@ def _plan_or_fail(plan):
     try:
         return plan(), None
     except (ChangeConflict, ProjectError) as exc:
-        print(f"fa: {exc}", file=sys.stderr)
+        print(f"figrism: {exc}", file=sys.stderr)
         return None, EXIT_FAILED
 
 
@@ -691,12 +691,12 @@ def _build_check(root: Path, name: str, skip: bool):
             return []
         from .projects import build_project
         result = build_project(root, find_project(root, name), capture=True)
-        return [] if result.ok else [f"{name} no longer builds: step {result.failed_step!r} failed (see `fa build {name}`)"]
+        return [] if result.ok else [f"{name} no longer builds: step {result.failed_step!r} failed (see `figrism build {name}`)"]
     return check
 
 
 def cmd_retire(args, root: Path) -> int:
-    """`fa retire <project>`: move it to <domain>/archive/ and build it once."""
+    """`figrism retire <project>`: move it to <domain>/archive/ and build it once."""
     from .repo_commands import plan_retire
     cs, err = _plan_or_fail(lambda: plan_retire(root, args.project))
     if err:
@@ -705,7 +705,7 @@ def cmd_retire(args, root: Path) -> int:
 
 
 def cmd_promote(args, root: Path) -> int:
-    """`fa promote <project> --figure N --slug s [--supp]`."""
+    """`figrism promote <project> --figure N --slug s [--supp]`."""
     from .repo_commands import paper_name, plan_promote
     cs, err = _plan_or_fail(lambda: plan_promote(root, args.project, args.figure, args.slug, args.supp))
     if err:
@@ -716,7 +716,7 @@ def cmd_promote(args, root: Path) -> int:
 
 
 def cmd_ingest(args, root: Path) -> int:
-    """`fa ingest bundle <bundle> --project P [--name N]`: Case B as one command."""
+    """`figrism ingest bundle <bundle> --project P [--name N]`: Case B as one command."""
     from .repo_commands import plan_ingest_bundle
     cs, err = _plan_or_fail(lambda: plan_ingest_bundle(root, Path(args.path), args.project, args.name))
     if err:
@@ -725,13 +725,13 @@ def cmd_ingest(args, root: Path) -> int:
 
 
 def cmd_mcp(args, root: Path) -> int:
-    """`fa mcp`: an MCP server on stdin/stdout (figrism.mcp_server)."""
+    """`figrism mcp`: an MCP server on stdin/stdout (figrism.mcp_server)."""
     from .mcp_server import serve
     return serve(root)
 
 
 def cmd_renderers(args, root: Path) -> int:
-    """`fa renderers`: every plot name figrism.render() can draw, its family and where it lives."""
+    """`figrism renderers`: every plot name figrism.render() can draw, its family and where it lives."""
     from .renderer_registry import available
     rows = available()
     if args.json:
@@ -747,7 +747,7 @@ def cmd_renderers(args, root: Path) -> int:
 
 
 def cmd_layouts(args, root: Path) -> int:
-    """`fa layouts [NAME]`: the panel arrangements of figrism.layouts -- one line each, or one in full."""
+    """`figrism layouts [NAME]`: the panel arrangements of figrism.layouts -- one line each, or one in full."""
     from .layouts._catalog import catalog
     info = catalog()
     entries = info["layouts"]
@@ -755,7 +755,7 @@ def cmd_layouts(args, root: Path) -> int:
         entries = [e for e in entries if e["name"] == args.name]
         if not entries and args.name not in ("composition", "fixed_size"):
             names = ", ".join(e["name"] for e in info["layouts"])
-            print(f"fa layouts: no layout {args.name!r}; layouts: {names} (and composition, fixed_size)",
+            print(f"figrism layouts: no layout {args.name!r}; layouts: {names} (and composition, fixed_size)",
                   file=sys.stderr)
             return EXIT_USAGE
     if args.json:
@@ -782,8 +782,8 @@ def cmd_layouts(args, root: Path) -> int:
     width = max(len(e["name"]) for e in entries)
     for e in entries:
         print(f"{e['name']:<{width}}  {e['summary']}")
-    print(f"\n{len(entries)} layouts. `fa layouts NAME` shows one in full (shape, call, config keys); "
-          f"`fa layouts composition` how to put a layout inside a cell of another; `fa layouts fixed_size` "
+    print(f"\n{len(entries)} layouts. `figrism layouts NAME` shows one in full (shape, call, config keys); "
+          f"`figrism layouts composition` how to put a layout inside a cell of another; `figrism layouts fixed_size` "
           f"how to keep a panel at its printed size. Then: {info['finish']}.")
     return EXIT_OK
 
@@ -795,8 +795,8 @@ def _plugin_commands(sub) -> dict:
     for plugin, register in load_all("commands"):
         try:
             handlers.update(register(sub))
-        except Exception as exc:                        # noqa: BLE001 -- a broken pack must not break `fa`
-            print(f"fa: plugin command {plugin.name} failed to register: {exc}", file=sys.stderr)
+        except Exception as exc:                        # noqa: BLE001 -- a broken pack must not break `figrism`
+            print(f"figrism: plugin command {plugin.name} failed to register: {exc}", file=sys.stderr)
     return handlers
 
 
@@ -807,7 +807,7 @@ def _passthrough(target: str, extra: list[str], root: Path) -> int:
     repository, a script path in it."""
     if target.endswith(".py"):
         if not (root / target).is_file():
-            print(f"fa: {target} is a development tool of the Figrism source repository, not found here",
+            print(f"figrism: {target} is a development tool of the Figrism source repository, not found here",
                   file=sys.stderr)
             return EXIT_USAGE
         cmd = [sys.executable, target]
@@ -830,7 +830,7 @@ PASSTHROUGH = {
 def _describes_package(args) -> bool:
     """Commands that only describe the installed package -- what it can draw and
     arrange -- so they also run outside a project repository (e.g. right after
-    installing, before `fa init`)."""
+    installing, before `figrism init`)."""
     return args.command in ("renderers", "layouts") or (args.command == "bundle" and args.action == "contracts")
 
 
@@ -846,10 +846,10 @@ def _installed_version() -> str:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="fa", description=__doc__.split("\n\n")[0],
-                                 epilog="Run `fa <command> -h` for a command's options.")
+    ap = argparse.ArgumentParser(prog="figrism", description=__doc__.split("\n\n")[0],
+                                 epilog="Run `figrism <command> -h` for a command's options.")
     ap.add_argument("--root", type=Path, help="repository root (default: found from the working directory)")
-    ap.add_argument("--version", action="version", version=f"fa {_installed_version()}",
+    ap.add_argument("--version", action="version", version=f"figrism {_installed_version()}",
                     help="the installed Figrism version (record it with your figures)")
     sub = ap.add_subparsers(dest="command", metavar="<command>")
 
@@ -858,11 +858,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true", help="machine-readable output")
 
     p = sub.add_parser("build", help="analysis -> publish -> verify for projects")
-    p.add_argument("projects", nargs="*", metavar="PROJECT", help="bare project name(s), see `fa list`")
+    p.add_argument("projects", nargs="*", metavar="PROJECT", help="bare project name(s), see `figrism list`")
     p.add_argument("--all", action="store_true", help="every project, then consolidate the master manifest")
     p.add_argument("--dry-run", action="store_true", help="show the steps without running them")
     p.add_argument("--preflight", action="store_true",
-                   help="run `fa preflight` after publishing, before verify (verify then reports its findings)")
+                   help="run `figrism preflight` after publishing, before verify (verify then reports its findings)")
     p.add_argument("--json", action="store_true", help="machine-readable result (child output is captured)")
 
     p = sub.add_parser("verify", help="completeness checks for one built project")
@@ -940,12 +940,12 @@ def build_parser() -> argparse.ArgumentParser:
                                 "letters, digits, _)")
     p.add_argument("--package", default="figrism.renderers",
                    help="renderer: the package it goes in (default the core; a pack only for a field-specific shape)")
-    p.add_argument("--plot-type", help="renderer: bundles with this plot_type are drawn by it (fa ingest bundle)")
+    p.add_argument("--plot-type", help="renderer: bundles with this plot_type are drawn by it (figrism ingest bundle)")
     p.add_argument("--doc", help="renderer: one line on what the plot shows (module docstring)")
     p.add_argument("--family", default="column", choices=list(FAMILY_KEYS),
                    help="renderer: the gallery family it belongs to (default: column; figrism/family.py)")
     p.add_argument("--from", dest="start_from", metavar="RENDERER",
-                   help="renderer: start from a copy of this existing renderer (`fa renderers`; the gallery shows "
+                   help="renderer: start from a copy of this existing renderer (`figrism renderers`; the gallery shows "
                         "each) instead of the placeholder scatter plot")
     p.add_argument("--domain", help="namespace domain, e.g. lab (omit with --category for a flat sandbox project)")
     p.add_argument("--category", choices=("exploratory", "paper"), help="namespace category")
@@ -978,7 +978,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dry-run", action="store_true", help="show the moves and diffs; write nothing")
     p.add_argument("--json", action="store_true", help="machine-readable output")
 
-    p = sub.add_parser("mcp", help="serve the fa commands as tools to AI agents (Model Context Protocol, stdio)")
+    p = sub.add_parser("mcp", help="serve the figrism commands as tools to AI agents (Model Context Protocol, stdio)")
 
     p = sub.add_parser("renderers", help="plot names figrism.render() can draw: core, packs and recipes")
     p.add_argument("--json", action="store_true", help="machine-readable output")
@@ -1019,13 +1019,13 @@ def main(argv: list[str] | None = None) -> int:
     if len(argv) >= 2 and argv[0] == "--root":
         root_arg, argv = Path(argv[1]), argv[2:]
     if argv and argv[0] == "init":
-        # `fa init [PATH]` makes a project repository, so it needs none to exist.
+        # `figrism init [PATH]` makes a project repository, so it needs none to exist.
         return cmd_init(ap.parse_args(argv))
     if argv and argv[0] in PASSTHROUGH:
         try:
             root = find_root(root_arg)
         except ProjectError as exc:
-            print(f"fa: {exc}", file=sys.stderr)
+            print(f"figrism: {exc}", file=sys.stderr)
             return EXIT_USAGE
         return _passthrough(PASSTHROUGH[argv[0]][0], argv[1:], root)
 
@@ -1049,7 +1049,7 @@ def main(argv: list[str] | None = None) -> int:
                     "mcp": cmd_mcp}
         return {**ap.plugin_handlers, **handlers}[args.command](args, root)
     except ProjectError as exc:
-        print(f"fa: {exc}", file=sys.stderr)
+        print(f"figrism: {exc}", file=sys.stderr)
         return EXIT_USAGE
 
 

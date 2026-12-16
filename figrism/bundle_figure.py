@@ -11,8 +11,8 @@ Each block is one panel, drawn in order (a, b, c, ...) on a grid:
 
 A block with ``bundle`` reads the bundle's ``inputs/data.csv`` (or, for an
 image panel, the channel files listed in its metadata). A block without one
-gets its data from the analysis script's ``load(name, block)``. ``fa ingest
-bundle`` writes such blocks; the analysis script from ``fa new project`` calls
+gets its data from the analysis script's ``load(name, block)``. ``figrism ingest
+bundle`` writes such blocks; the analysis script from ``figrism new project`` calls
 ``draw_plots``.
 
 Renderers drawn this way take ``(ax, df, params)``, ``(fig, df, params)`` (a
@@ -104,7 +104,7 @@ def draw_plots(fig, plots: dict, root: Path, layout: dict | None = None, load=No
     layout = layout or {}
     names = [k for k, v in (plots or {}).items() if isinstance(v, dict) and v.get("renderer")]
     if not names:
-        raise ValueError("no plots to draw: add a block with `fa ingest bundle <bundle> --project <name>`, "
+        raise ValueError("no plots to draw: add a block with `figrism ingest bundle <bundle> --project <name>`, "
                          "or a plots.<name> block with a renderer")
     cols = int(layout.get("columns") or min(len(names), 3))      # 0 / unset: one per panel, up to 3
     rows = math.ceil(len(names) / cols)
@@ -131,7 +131,7 @@ def draw_plots(fig, plots: dict, root: Path, layout: dict | None = None, load=No
 
 
 def draw_bundle(bundle: Path, width_mm: float = 85.0, height_mm: float = 62.0, root: Path | None = None):
-    """One bundle drawn on its own, as `fa ingest bundle` would draw it: its
+    """One bundle drawn on its own, as `figrism ingest bundle` would draw it: its
     plot_type's renderer with its plot_params, on a figure of the given
     printed size (single column by default). Returns the figure.
     Used by the example gallery (docs/reference/gallery.md) and its test."""

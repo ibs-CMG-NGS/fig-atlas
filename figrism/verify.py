@@ -101,7 +101,7 @@ def _provenance_rows(config: ProjectConfig) -> list[dict[str, str]]:
 
 
 def _preflight_rows(config: ProjectConfig) -> list[dict[str, str]]:
-    """Fold the project's last `fa preflight` results into the report.
+    """Fold the project's last `figrism preflight` results into the report.
 
     Nothing is added if preflight never ran for the project. Error findings
     become WARN rows (``preflight.mode: report``, the default) or FAIL rows
@@ -119,8 +119,8 @@ def _preflight_rows(config: ProjectConfig) -> list[dict[str, str]]:
     figures = [f for f in config.figures_root.glob("figure_*/figure_*.*") if f.is_file()]
     if figures and max(f.stat().st_mtime for f in figures) > path.stat().st_mtime:
         rows.append({"kind": "preflight", "id": "stale", "path": shown, "bytes": "", "status": "WARN",
-                     "detail": "preflight results are older than the published figures; run `fa preflight --projects "
-                               f"{config.project_name}` (or `fa build --preflight`)"})
+                     "detail": "preflight results are older than the published figures; run `figrism preflight --projects "
+                               f"{config.project_name}` (or `figrism build --preflight`)"})
     for f in findings:
         if f.get("severity") == "error":
             rows.append({"kind": "preflight", "id": f"{f.get('figure', '')}:{f.get('check', '')}", "path": shown,

@@ -105,7 +105,7 @@ def test_render_table_group_col_rules_and_striping():
 
     df = pd.DataFrame({
         "stage": ["Set up", "Set up", "Trace", "Trace", "Paper"],
-        "cmd": ["fa init", "fa new", "fa status", "fa impact", "fa promote"],
+        "cmd": ["figrism init", "figrism new", "figrism status", "figrism impact", "figrism promote"],
     })
     fig = plt.figure(figsize=(6, 4), dpi=100)
     ax = fig.add_axes([0.05, 0.05, 0.9, 0.9])

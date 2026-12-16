@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["README.md", "docs/howto/install.md", "docs/howto/install.ko.md"]
 TAG = re.compile(r"figrism(?:@|/archive/refs/tags/)v(\d+\.\d+\.\d+)")
-SHOWN = re.compile(r"`fa (\d+\.\d+\.\d+) \(")
+SHOWN = re.compile(r"`figrism (\d+\.\d+\.\d+) \(")
 
 
 def test_readme_and_install_guide_name_the_package_release():
@@ -17,9 +17,11 @@ def test_readme_and_install_guide_name_the_package_release():
     found = {}
     for page in PAGES:
         text = (ROOT / page).read_text(encoding="utf-8")
-        for v in TAG.findall(text) + SHOWN.findall(text):
+        named = TAG.findall(text) + SHOWN.findall(text)
+        assert TAG.search(text), f"{page} names no release (or this test no longer recognises it)"
+        for v in named:
             found.setdefault(v, set()).add(page)
-    assert found, "no release named"
+    assert any(SHOWN.search((ROOT / page).read_text(encoding="utf-8")) for page in PAGES), "no example of --version"
     if re.fullmatch(r"\d+\.\d+\.\d+", version):          # a release; a development version may lag
         assert set(found) == {version}, f"pyproject says {version}; pages name {found}"
     else:

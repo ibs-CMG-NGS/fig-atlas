@@ -1,12 +1,12 @@
 """Parameter tools on top of the renderer schemas (roadmap Phase 2, step 2.3).
 
-    fa param scaffold <renderer>          commented YAML block for a renderer's params
-    fa param explain <project> <key>      where a config value comes from
-    fa param sync <project> [--apply]     write the defaults the build fell back on into the config
-    fa lint --hardcoded                   literal style values in renderer / analysis code
+    figrism param scaffold <renderer>          commented YAML block for a renderer's params
+    figrism param explain <project> <key>      where a config value comes from
+    figrism param sync <project> [--apply]     write the defaults the build fell back on into the config
+    figrism lint --hardcoded                   literal style values in renderer / analysis code
 
 ``sync`` makes the config the source of truth (AGENTS.md 1.2) without
-guessing: the provenance record of the last ``fa build`` lists every config
+guessing: the provenance record of the last ``figrism build`` lists every config
 path the code asked for but did not find, with the default it used
 (``config.usage.defaults``). Writing exactly those values changes no figure;
 comments come from the schema when a renderer declares the key. Edits go
@@ -21,6 +21,7 @@ from pathlib import Path
 import yaml
 
 from . import yamledit
+from .old_names import ALLOW_LITERAL
 from .schema import CODE_DEFAULT, Param, StyleRef
 
 
@@ -300,13 +301,12 @@ def apply_sync(config_path: Path, plan: list[dict], include_computed: bool = Fal
 STYLE_KWARGS = {"fontsize", "linewidth", "lw", "linewidths", "markersize", "ms", "s", "pad", "labelpad",
                 "rotation", "alpha", "size", "width", "height", "headwidth", "mutation_scale", "labelsize",
                 "length", "markeredgewidth", "mew", "elinewidth", "capsize"}
-ALLOW = "fa: allow-literal"
 
 
 def hardcoded(paths: list[Path]) -> list[dict]:
     """Calls passing a number literal to a visual keyword (fontsize=7,
     linewidth=0.5, ...) instead of a config value. A line carrying
-    ``# fa: allow-literal <reason>`` is skipped."""
+    ``# figrism: allow-literal <reason>`` is skipped."""
     out = []
     for path in paths:
         text = path.read_text(encoding="utf-8")
@@ -322,7 +322,7 @@ def hardcoded(paths: list[Path]) -> list[dict]:
                 if kw.arg in STYLE_KWARGS and isinstance(kw.value, ast.Constant) \
                         and isinstance(kw.value.value, (int, float)) and not isinstance(kw.value.value, bool):
                     line = lines[kw.value.lineno - 1]
-                    if ALLOW in line:
+                    if any(mark in line for mark in ALLOW_LITERAL):
                         continue
                     if kw.arg in ("alpha", "rotation") and kw.value.value in (0, 1):
                         continue           # identity values: no styling decision

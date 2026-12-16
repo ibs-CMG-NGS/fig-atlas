@@ -40,6 +40,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .old_names import DISTRIBUTION, env_var
+
 SCHEMA = "fig-atlas/provenance@1"
 # Folders whose files are never data inputs: caches, environments (a conda prefix
 # kept in the repository as ./fig-atlas), built documentation. Hidden folders
@@ -50,10 +52,9 @@ CODE_SUFFIXES = (".py", ".pyc")
 # figrism modules that run the pipeline but never shape a figure's content:
 # left out of the code a figure depends on, so editing them doesn't mark every
 # figure stale. Renderers, domain helpers, config loading and page geometry stay.
-TOOLING = {f"figrism/{m}.py" for m in ("__init__", "__main__", "cli", "projects", "provenance", "publish",
-                                         "verify", "preflight", "print_check", "spec", "claims",
-                                         "source_data", "export",
-                                         "config_usage")}
+TOOLING = {f"{pkg}/{m}.py" for pkg in ("figrism", "fig_atlas")     # fig_atlas: in records made before 0.5
+           for m in ("__init__", "__main__", "cli", "projects", "provenance", "publish", "verify", "preflight",
+                     "print_check", "spec", "claims", "source_data", "export", "config_usage", "old_names")}
 PACKAGES = ("matplotlib", "numpy", "pandas", "scipy", "seaborn", "pyyaml", "pypdf", "adjustText",
             "matplotlib-venn", "squarify", "figrism")
 
@@ -285,7 +286,7 @@ class Recorder:
             run = {"started": started,
                    "finished": datetime.datetime.now().astimezone().isoformat(timespec="seconds"),
                    "script": self._rel(script.resolve()),
-                   "entrypoint": os.environ.get("FA_ENTRYPOINT", "python -m figrism.provenance")}
+                   "entrypoint": env_var("ENTRYPOINT", "python -m figrism.provenance")}
             git = {"commit": self._git("rev-parse", "HEAD"),
                    "uncommitted_code": sum(c["uncommitted"] for c in code)}
             claims_mod = sys.modules.get("figrism.claims")
@@ -375,7 +376,7 @@ def run(script: str | Path, root: Path | None = None) -> list[Path]:
     sys.addaudithook(rec.hook)
     rec.patch_savefig()
     from . import config_usage
-    config_usage.ENABLED = True                 # note which config keys the run reads (fa lint)
+    config_usage.ENABLED = True                 # note which config keys the run reads (figrism lint)
     config_usage.instrument_renderers()         # ... and which renderer defaults it falls back on
     started = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
     sys.argv = [str(script)]
@@ -435,8 +436,8 @@ def check_freshness(root: Path, record: dict, cache: HashCache | None = None) ->
 
 
 def is_orphan(root: Path, rec: dict) -> bool:
-    """An output whose project's config is gone: the project was moved (fa
-    promote, fa retire) or removed, and this folder is left from before."""
+    """An output whose project's config is gone: the project was moved
+    (figrism promote, figrism retire) or removed, and this folder is left from before."""
     cfg = (rec.get("config") or {}).get("path")
     return bool(cfg) and not (root / cfg).is_file()
 
@@ -472,7 +473,7 @@ def build_index(root: Path, cache: HashCache | None = None) -> dict:
     """Every published figure record, summarised: what it is, when and from
     which commit it was built, what it read (by bundle) and whether it is
     fresh. Written to outputs/provenance_index.json; the master manifest and
-    `fa lineage` read it."""
+    `figrism lineage` read it."""
     cache = cache or HashCache(root)
     figures = {}
     for rec_path, rec in published_records(root):
@@ -554,6 +555,12 @@ def _changes(a: dict, b: dict) -> tuple[list[str], list[str], list[str]]:
             sorted(k for k in set(a) & set(b) if a[k] != b[k]))
 
 
+def _packages(record: dict) -> dict:
+    """A record's package versions; one made before 0.5 lists figrism under its old name."""
+    return {"figrism" if k == DISTRIBUTION else k: v
+            for k, v in ((record.get("environment") or {}).get("packages") or {}).items()}
+
+
 def diff_records(a: dict, b: dict) -> dict:
     """What differs between two provenance records of a figure: inputs and
     code (added, removed, changed), effective config keys (old -> new),
@@ -562,8 +569,7 @@ def diff_records(a: dict, b: dict) -> dict:
     ca, cb = a.get("config") or {}, b.get("config") or {}
     ea, eb = _flatten(ca.get("effective") or {}), _flatten(cb.get("effective") or {})
     keys = _changes(ea, eb)
-    pa = (a.get("environment") or {}).get("packages", {})
-    pb = (b.get("environment") or {}).get("packages", {})
+    pa, pb = _packages(a), _packages(b)
     oa = {o["path"].rsplit("/", 1)[-1].rsplit(".", 1)[-1]: o.get("sha256") for o in a.get("outputs", [])}
     ob = {o["path"].rsplit("/", 1)[-1].rsplit(".", 1)[-1]: o.get("sha256") for o in b.get("outputs", [])}
     return {

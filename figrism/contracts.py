@@ -9,7 +9,7 @@ contract and the renderer that draws it. A contract has two levels:
 
 The core ships the contracts and plot types it can draw itself; domain packs
 add theirs through the ``figrism.contracts`` and ``figrism.ingest`` entry
-points (figrism.plugins). ``fa bundle check`` runs them.
+points (figrism.plugins). ``figrism bundle check`` runs them.
 """
 from __future__ import annotations
 

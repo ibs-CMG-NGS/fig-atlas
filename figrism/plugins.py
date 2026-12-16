@@ -18,7 +18,7 @@ Entry points are read from the installed package metadata: after adding or
 changing one, re-run ``pip install -e .``.
 
 A project repository can hold renderers of its own, without a package to
-install: a ``renderers/`` folder at its root (a Python package; ``fa new
+install: a ``renderers/`` folder at its root (a Python package; ``figrism new
 renderer`` run in the repository creates it). It counts as one more plugin,
 named "project", in the renderers group, and its ``INGEST`` table
 ({plot_type: "renderers.module:render_function"}) in the ingest group.
@@ -31,6 +31,8 @@ import warnings
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+
+from .old_names import DISTRIBUTION, PACKAGES, current, is_marked
 
 GROUPS = {
     "renderers": "figrism.renderers",
@@ -50,7 +52,7 @@ def project_root(start: Path | None = None) -> Path | None:
     package imports. None outside such a repository."""
     here = (start or Path.cwd()).resolve()
     for p in [here, *here.parents]:
-        if (p / ".figrism").is_file():
+        if is_marked(p):
             if (p / PROJECT_PACKAGE / "__init__.py").is_file():
                 if str(p) not in sys.path:
                     sys.path.insert(0, str(p))
@@ -68,14 +70,20 @@ class Plugin:
 
 
 def entry_points(group: str) -> list[Plugin]:
-    """Declared plugins of a group (short name or full entry-point group), sorted by name."""
+    """Declared plugins of a group (short name or full entry-point group), sorted by name.
+    A pack written for fig-atlas declares its group under the old name; it counts too."""
     from importlib.metadata import entry_points as _eps
     full = GROUPS.get(group, group)
     short = next((k for k, v in GROUPS.items() if v == full), group)
     out = []
-    for ep in _eps(group=full):
-        dist = getattr(getattr(ep, "dist", None), "name", "") or ""
-        out.append(Plugin(short, ep.name, ep.value, dist))
+    for declared in (full, *(old + full.removeprefix(new) for old, new in PACKAGES.items()
+                             if full.startswith(f"{new}."))):
+        for ep in _eps(group=declared):
+            dist = getattr(getattr(ep, "dist", None), "name", "") or ""
+            plugin = Plugin(short, ep.name, current(ep.value), dist)
+            # fig-atlas itself still installed beside figrism: its omics pack is ours.
+            if dist != DISTRIBUTION and plugin not in out:
+                out.append(plugin)
     if short in ("renderers", "ingest") and project_root() is not None:
         value = PROJECT_PACKAGE if short == "renderers" else f"{PROJECT_PACKAGE}:INGEST"
         out.append(Plugin(short, "project", value, "project"))

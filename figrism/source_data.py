@@ -10,11 +10,11 @@ before it saves the figure::
     fig.savefig(...)
 
 Tables registered since the previous ``savefig`` belong to the figure saved
-next. ``fa build`` (the provenance recorder) writes them as CSV files beside
+next. ``figrism build`` (the provenance recorder) writes them as CSV files beside
 that figure (``<stem>.source_data/panel_a.csv``, one per table), lists them in
 the figure's provenance record with row counts and hashes, and publish copies
 them to ``figure_NN_source_data/`` with an index. CSV keeps the output
-byte-identical between builds; outside ``fa build`` registering is a no-op.
+byte-identical between builds; outside ``figrism build`` registering is a no-op.
 """
 from __future__ import annotations
 

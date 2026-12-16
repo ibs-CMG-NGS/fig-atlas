@@ -1,5 +1,5 @@
-"""What the layouts are, read from their docstrings (``fa layouts``, the
-``fa_layouts`` MCP tool).
+"""What the layouts are, read from their docstrings (``figrism layouts``, the
+``figrism_layouts`` MCP tool).
 
 Each layout module's docstring is its documentation: a one-line summary, the
 shape drawn in ASCII, how to use it, and its config keys. ``catalog`` reads

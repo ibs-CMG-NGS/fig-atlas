@@ -38,11 +38,11 @@ print_check:
   min_font_pt: 5.0
   min_line_pt: 0.25
 
-# [Preflight] Thresholds for figrism.preflight / `fa preflight` (roadmap
+# [Preflight] Thresholds for figrism.preflight / `figrism preflight` (roadmap
 # Phase 3): overlapping text, clipping and panel intrusion, measured in mm
 # on the final printed canvas.
 preflight:
-  # How `fa verify` treats preflight errors: "report" lists them as WARN
+  # How `figrism verify` treats preflight errors: "report" lists them as WARN
   # (the build still passes); "enforce" makes them FAIL -- set it in a
   # project's config before submission.
   mode: "report"
@@ -134,7 +134,7 @@ preflight:
   # hardcoded fontsize.
   font_size_outlier_frac: 0.25
   # [Allowed defects] A figure that shows a defect on purpose (a teaching
-  # figure, a "before" panel) marks those axes with gid "fa-allow:<name>";
+  # figure, a "before" panel) marks those axes with gid "figrism-allow:<name>";
   # list <name> here with the reason, e.g. {demo: "overlap shown in panel a"}.
   # Findings inside such axes are reported as info with the reason; a mark
   # with no reason here allows nothing and is reported.

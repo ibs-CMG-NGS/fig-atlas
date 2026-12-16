@@ -1,4 +1,4 @@
-"""`fa` CLI (figrism/cli.py) and project discovery/build (figrism/projects.py).
+"""`figrism` CLI (figrism/cli.py) and project discovery/build (figrism/projects.py).
 
 Builds run against a throwaway repository whose analysis/publish/verify
 scripts are stubs that log their call, so the orchestration (order, stop on
@@ -60,7 +60,7 @@ def test_find_root_outside_repo_fails(tmp_path):
 
 @pytest.mark.parametrize("argv", [["layouts"], ["renderers"], ["bundle", "contracts"]])
 def test_package_listings_run_outside_a_repository(tmp_path, monkeypatch, capsys, argv):
-    """What the package can draw and arrange is shown right after installing, before `fa init`."""
+    """What the package can draw and arrange is shown right after installing, before `figrism init`."""
     monkeypatch.chdir(tmp_path)
     assert main(argv) == EXIT_OK
     assert capsys.readouterr().out.strip()

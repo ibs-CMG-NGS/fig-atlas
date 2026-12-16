@@ -3,7 +3,7 @@
 A throwaway repository with a data bundle, a config, a style preset and an
 analysis script that reads files in three different ways (pandas, yaml,
 open()) and reads another project's output. The script runs under
-`python -m figrism.provenance` exactly as `fa build` runs it.
+`python -m figrism.provenance` exactly as `figrism build` runs it.
 """
 from __future__ import annotations
 

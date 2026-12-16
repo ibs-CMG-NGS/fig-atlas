@@ -99,9 +99,9 @@ def test_korean_page_matches_its_english_page(ko):
 
 
 def test_structure_reads_what_it_should():
-    text = ("# T\n\n## S\n\n<!-- run -->\n```bash\nfa build x  # 빌드\n```\n\n```\nd/   ← 폴더\n```\n\n![a](img/x.png)\n\n"
+    text = ("# T\n\n## S\n\n<!-- run -->\n```bash\nfigrism build x  # 빌드\n```\n\n```\nd/   ← 폴더\n```\n\n![a](img/x.png)\n\n"
             "| a |\n|---|\n| 1 |\n\n[g](guide/01.md#왜)\n\n```mermaid\nflowchart TD\n  A[\"가\"]\n```\n")
     s = structure(text)
     assert s["headings"] == [1, 2] and s["markers"] == ["<!-- run -->"] and s["images"] == ["img/x.png"]
     assert s["tables"] == 1 and s["links"] == ["guide/01.md"]
-    assert s["code"] == [("bash", "fa build x"), ("", "d/"), ("mermaid", "(diagram)")]
+    assert s["code"] == [("bash", "figrism build x"), ("", "d/"), ("mermaid", "(diagram)")]

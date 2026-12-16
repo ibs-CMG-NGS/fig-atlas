@@ -20,7 +20,7 @@ or a PDF/SVG beside an unchanged PNG (exit 0, re-record when intended).
 Usage:
     python scripts/figure_baseline.py record [--build]   # write docs/baselines/compendium_outputs.json
     python scripts/figure_baseline.py check  [--build]   # compare current outputs with it (exit 1 on change)
-    fa baseline check --build --projects <project>
+    figrism baseline check --build --projects <project>
 """
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def find_config(project: str) -> Path:
 
 
 def build(project: str) -> None:
-    """analysis -> publish -> verify (the same steps as `fa build`)."""
+    """analysis -> publish -> verify (the same steps as `figrism build`)."""
     r = build_project(ROOT, find_project(ROOT, project), capture=True)
     if not r.ok:
         raise SystemExit(f"[{project}] {r.failed_step} failed:\n{r.output_tail}")

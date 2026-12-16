@@ -19,7 +19,7 @@ came from, and keep code defaults from drifting apart.
 
 The renderer's ``params.get("key", default)`` calls stay as they are: the
 decorator hands the renderer a ``BoundParams``, a dict that checks values
-against the schema (warn by default, raise under ``FA_SCHEMA=strict``) and
+against the schema (warn by default, raise under ``FIGRISM_SCHEMA=strict``) and
 answers a missing key with the schema default -- a ``StyleRef`` resolves to
 the style preset's value, so one shared default replaces the copies typed in
 each renderer. Renderers without a schema behave exactly as before.
@@ -31,6 +31,8 @@ import os
 import warnings
 from dataclasses import dataclass, field
 from typing import Any
+
+from .old_names import env_var
 
 
 class SchemaWarning(UserWarning):
@@ -73,7 +75,7 @@ class Param:
     a tuple of allowed values. ``default`` is the value used when the config
     has none (a number, a ``StyleRef`` to a style preset key, or
     ``CODE_DEFAULT``). ``unit``, ``role`` and ``tune`` are the three parts of
-    the config comment (AGENTS.md 1.6): `fa param scaffold` writes them next
+    the config comment (AGENTS.md 1.6): `figrism param scaffold` writes them next
     to the key. ``range`` is (min, max), ``aliases`` old names still
     accepted, and ``open_keys`` marks a dict whose keys are free (rename
     maps, per-group colours).
@@ -126,7 +128,7 @@ class Param:
 class Schema:
     """The parameters of one renderer (or, as ``LAYOUT_SCHEMA``, the keys an
     analysis script reads itself): a list of ``Param`` plus shared groups in
-    ``extends`` (e.g. ``typography()``). `fa param` and `fa lint` read it, and
+    ``extends`` (e.g. ``typography()``). `figrism param` and `figrism lint` read it, and
     ``uses_schema`` checks the values a renderer receives against it."""
     name: str
     params: list[Param] = field(default_factory=list)
@@ -171,7 +173,7 @@ class BoundParams(dict):
         problems = schema.validate(data)
         if problems:
             text = f"{schema.name}: " + "; ".join(problems)
-            if os.environ.get("FA_SCHEMA") == "strict":
+            if env_var("SCHEMA") == "strict":
                 raise ValueError(text)
             warnings.warn(text, SchemaWarning, stacklevel=3)
 
