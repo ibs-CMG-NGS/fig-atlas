@@ -1,0 +1,42 @@
+name: Release
+
+# Pushing a version tag publishes a GitHub release with that version's CHANGELOG.md section.
+# It does not wait for CI: push the tag once CI has passed on the release commit.
+#   git tag -a v1.2.3 -m "fig-atlas 1.2.3" && git push origin v1.2.3
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write   # create the release
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: The tag matches the version in pyproject.toml
+        run: grep -qxF "version = \"${GITHUB_REF_NAME#v}\"" <(tr -d '\r' < pyproject.toml)
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          # Links relative to the repository do not resolve on a release page: point them at the tag.
+          awk -v h="## [${GITHUB_REF_NAME#v}]" \
+            'index($0,h)==1{f=1;next} f&&/^## \[/{exit} f' CHANGELOG.md |
+            sed -E "s#\]\((docs/[^)]*)\)#](${url}/blob/${GITHUB_REF_NAME}/\1)#g" > notes.md
+          grep -q '[^[:space:]]' notes.md   # fails when the version has no section
+          printf '\nFull notes: [CHANGELOG.md](%s/blob/%s/CHANGELOG.md). Install: `pip install "git+%s@%s"`.\n' \
+            "$url" "$GITHUB_REF_NAME" "$url" "$GITHUB_REF_NAME" >> notes.md
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "fig-atlas ${GITHUB_REF_NAME#v}" --notes-file notes.md
