@@ -74,8 +74,9 @@ Your figures live in a *project repository*, separate from this package:
 ```bash
 figrism init my-figures && cd my-figures
 figrism new project first-figure
-figrism bundle check /path/to/bundle                       # inputs/data.csv + metadata/metadata.yaml
-figrism ingest bundle /path/to/bundle --project first-figure
+# copy your data bundle (inputs/data.csv + metadata/metadata.yaml) to raw_data/first-figure/my-bundle
+figrism bundle check raw_data/first-figure/my-bundle
+figrism ingest bundle raw_data/first-figure/my-bundle --project first-figure
 figrism build first-figure --preflight
 ```
 

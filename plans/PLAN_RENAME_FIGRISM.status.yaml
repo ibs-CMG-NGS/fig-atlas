@@ -10,7 +10,7 @@ gates:                          # researcher decisions (plan section 6): pending
   G1: "passed 2026-12-17 (author: go ahead with phase 1)"
   G2: "passed 2026-12-17 (the old import names keep working until 1.0, like `fa`)"
   G3: "passed 2026-12-17 (author: release 0.5.0 once the macOS check passes)"
-  G4: pending                   # publish on PyPI and mint the DOI
+  G4: "PyPI passed 2026-12-18 (author: publish now, ahead of submission); DOI pending until just before submission"
 phase_gates:                    # a phase's cards can start only after these gates have passed
   1: [G1, G2]
   2: [G3]
@@ -80,7 +80,7 @@ cards:
     depends_on: [N-06]
     owner: "claude"
     commits: []                 # in that repository
-    notes: "merged 2026-12-17 with 0.5.1, in a new conda environment; every project was built with 0.4.1 and 0.5.1: the figure files and the claims are identical; imports stay on the old names until N-10"
+    notes: "merged 2026-12-17 with 0.5.1, in a new conda environment; every project was built with 0.4.1 and 0.5.1: the figure files and the claims are identical; its imports moved to the new names the same day"
   - id: N-08
     title: "paper repository: pins, figure text, table scripts; rebuild all nine figures; manuscript and storyline records"
     phase: 3
@@ -92,11 +92,11 @@ cards:
   - id: N-09
     title: "PyPI release (trusted publishing) and Zenodo DOI"
     phase: 4
-    status: todo
+    status: in_progress
     depends_on: [N-08]
-    owner: ""
-    commits: []
-    notes: "switch the Zenodo integration on before the release that should get the DOI"
+    owner: "claude"
+    commits: [3ad70b4]
+    notes: "PyPI done 2026-12-18: 0.5.3 (PR #66), published by release.yml from the version tag, after a rehearsal on TestPyPI; `pip install figrism` works in a new environment. Left: the DOI -- switch the Zenodo integration on before the release that should get the DOI"
   - id: N-10
     title: "remove the old names"
     phase: 4
@@ -104,4 +104,4 @@ cards:
     depends_on: [N-07, N-08]
     owner: ""
     commits: []
-    notes: "when G2 says; move the study repository's imports first"
+    notes: "when G2 says; the study repository's imports have moved (N-07)"

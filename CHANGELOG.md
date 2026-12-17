@@ -6,6 +6,11 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- The README's quick start puts the data bundle under `raw_data/`, where `figrism ingest bundle` needs it. It
+  showed a path outside the project repository, which the command refuses.
+
 ## [0.5.3] — 2026-12-18
 
 ### Added
