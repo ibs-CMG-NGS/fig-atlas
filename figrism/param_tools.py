@@ -21,7 +21,7 @@ from pathlib import Path
 import yaml
 
 from . import yamledit
-from .old_names import ALLOW_LITERAL
+from .old_names import ALLOW, ALLOW_LITERAL  # noqa: F401 -- ALLOW: for scripts of 0.4
 from .schema import CODE_DEFAULT, Param, StyleRef
 
 

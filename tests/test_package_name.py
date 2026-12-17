@@ -16,7 +16,7 @@ ABOUT_THE_OLD_NAME = (
     "docs/decisions/0010-the-package-is-named-figrism.md", "docs/decisions/0010-the-package-is-named-figrism.ko.md",
     "docs/howto/move_from_fig_atlas.md", "docs/howto/move_from_fig_atlas.ko.md",
     "fig_atlas/__init__.py", "fig_atlas_omics/__init__.py", "figrism/old_names.py",
-    "tests/test_old_names.py", "tests/test_package_name.py",
+    "tests/names_0_4_1.txt", "tests/test_old_names.py", "tests/test_package_name.py",
 )
 # file -> what may be said there (regular expression over the line)
 ALLOWED = {

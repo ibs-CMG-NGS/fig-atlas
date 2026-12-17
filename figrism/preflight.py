@@ -100,7 +100,7 @@ from dataclasses import asdict, dataclass, field
 import numpy as np
 from matplotlib.colors import to_hex, to_rgba
 
-from .old_names import allowed_gid
+from .old_names import ALLOW_GID, allowed_gid  # noqa: F401 -- ALLOW_GID: for scripts of 0.4
 
 MM_PER_INCH = 25.4
 PANEL_TAG_GID = "panel-tag"   # set by figrism.renderers.panels on every panel tag

@@ -3,6 +3,7 @@ repository made with fig-atlas builds with figrism unchanged, until 1.0. This
 file goes away together with figrism/old_names.py."""
 from __future__ import annotations
 
+import importlib
 import json
 import os
 import shutil
@@ -95,6 +96,27 @@ def test_an_old_renderer_in_a_config_draws():
 def test_the_renderer_contract_covers_old_imports():
     text = "from fig_atlas.schema import Param\nfrom fig_atlas.renderers._basic import finish\n"
     assert renderer_api.outside(text) == ["figrism.renderers._basic.finish"]
+
+
+@pytest.mark.filterwarnings("ignore::DeprecationWarning")
+def test_every_public_name_of_0_4_1_is_still_there():
+    """0.5.0 went out without preflight.ALLOW_GID, and a figure script that used it stopped."""
+    gone, modules = [], 0
+    for line in (ROOT / "tests" / "names_0_4_1.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("#"):
+            continue
+        module, names = line.split(":")
+        here = importlib.import_module(old_names.current(module))
+        gone += [f"{module}.{n}" for n in names.split() if not hasattr(here, n)]
+        modules += 1
+    assert modules > 100
+    assert not gone, f"public in 0.4.1 and gone: {gone}"
+
+
+def test_a_mark_written_with_the_old_constant_is_understood():
+    from figrism import param_tools, preflight
+    assert old_names.allowed_gid(preflight.ALLOW_GID + "demo") == "demo"
+    assert param_tools.ALLOW in old_names.ALLOW_LITERAL
 
 
 # ------------------------------------------------------------------ plugins --
