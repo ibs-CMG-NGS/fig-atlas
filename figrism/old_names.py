@@ -7,7 +7,9 @@
   config, a pack's entry point) as the new one;
 - the marker of a project repository, ``.fig-atlas``;
 - environment variables ``FA_*``; the marks ``# fa: allow-literal`` and ``fa-allow:``;
-- the command ``fa`` and the MCP tool names ``fa_*``.
+- the command ``fa`` and the MCP tool names ``fa_*``;
+- constants and functions called otherwise since 0.5: ``ALLOW`` and ``ALLOW_GID`` below, imported by
+  the modules that had them, and ``run_fa`` in ``mcp_server``.
 """
 from __future__ import annotations
 
@@ -24,6 +26,7 @@ DISTRIBUTION = "fig-atlas"
 MARKERS = (".figrism", ".fig-atlas")                 # the first is the one `figrism init` writes
 ALLOW_LITERAL = ("figrism: allow-literal", "fa: allow-literal")
 ALLOW_GIDS = ("figrism-allow:", "fa-allow:")
+ALLOW, ALLOW_GID = ALLOW_LITERAL[1], ALLOW_GIDS[1]   # param_tools.ALLOW and preflight.ALLOW_GID of 0.4, as they were
 UNTIL = "works until 1.0"
 
 

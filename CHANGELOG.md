@@ -6,6 +6,15 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.1] — 2026-12-17
+
+### Fixed
+
+- **Three names of 0.4.1 that 0.5.0 had dropped are back**, until 1.0 like the other old names:
+  `preflight.ALLOW_GID`, `param_tools.ALLOW` and `mcp_server.run_fa`. With 0.5.0 an analysis script that
+  marks its axes with `ALLOW_GID + "<name>"` stops with an `AttributeError`; with 0.5.1 it builds
+  unchanged. A test now holds every public name of 0.4.1.
+
 ## [0.5.0] — 2026-12-17
 
 **fig-atlas is now Figrism** (FIGures Reproducible In Scientific Manuscripts;

@@ -216,6 +216,9 @@ def run_command(root: Path, argv: list[str], timeout: int) -> tuple[int, str, st
         return 1, "", f"figrism {' '.join(argv)} did not finish within {timeout} s"
 
 
+run_fa = run_command                       # its name in 0.4; works until 1.0
+
+
 def _text(s: str) -> dict:
     return {"type": "text", "text": s}
 

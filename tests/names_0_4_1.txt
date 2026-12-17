@@ -1,0 +1,131 @@
+# The public names of every module of fig-atlas 0.4.1, read by tests/test_old_names.py.
+# They work until 1.0. A name taken away on purpose before that goes out of this list, and into
+# CHANGELOG.md under "Removed".
+fig_atlas: FigureSpec PageSpec ProjectConfig audit_figure get_config load_bundle_params publish render repo_root save_page_figure text_param verify_atlas write_report
+fig_atlas.bundle_figure: DRAWABLE FIGURE_ARGS bundle_data call_shape draw_bundle draw_plot draw_plots drawable fit_in_cells resolve
+fig_atlas.changeset: Change ChangeConflict ChangeSet TASKS tasks_with
+fig_atlas.claims: NUMBER PLACEHOLDER REGISTRY classify fill placeholders record scan use_from
+fig_atlas.cli: CLAIMS_BASELINE CLAIMS_FIELDS EXIT_FAILED EXIT_OK EXIT_USAGE FAMILY_KEYS HARDCODED_BASELINE PASSTHROUGH ProjectError build_env build_parser build_project build_steps cmd_build cmd_bundle cmd_claims cmd_diff_figure cmd_export cmd_impact cmd_ingest cmd_init cmd_layouts cmd_lineage cmd_lint cmd_list cmd_mcp cmd_new cmd_param cmd_promote cmd_renderers cmd_retire cmd_status cmd_verify find_project find_root list_projects main yamledit_error
+fig_atlas.config: ProjectConfig find_config_file get_config repo_root style_path
+fig_atlas.config_usage: DEFAULTS ENABLED MISSED READ READERS TOOLING_BLOCKS TrackingDict classify_unread instrument_renderers leaf_paths lint
+fig_atlas.contracts: BundleReport CORE_CONTRACTS CORE_INGEST Contract Finding all_contracts check_bundle contract_for find_bundles ingest_map
+fig_atlas.da_ingest: prep_da_go_cluster_df prep_da_kegg_df prep_da_volcano_df
+fig_atlas.export: FORMATS RO_CRATE export_figure
+fig_atlas.family: FAMILIES FAMILY_KEYS OTHER describe family_of family_of_plot group title
+fig_atlas.go_term_clustering: JACCARD_DIST_THRESHOLD cluster_cross_condition_terms cluster_go_terms long_table_from_ora_bundles select_clusters_by_group term_gene_sets
+fig_atlas.images: Channel PENDING Prepared load prepare readme_lines record take with_hashes
+fig_atlas.layouts: LAYOUTS Layout finish grid matrix mm_axes panel_cells row stack wide_bottom
+fig_atlas.layouts._catalog: EXAMPLES PAGE catalog
+fig_atlas.layouts._core: ALIGN_MM Cells Layout MAX_DEPTH finish mm_axes panel_cells
+fig_atlas.layouts.grid: Layout grid
+fig_atlas.layouts.matrix: Layout matrix
+fig_atlas.layouts.row: Layout row
+fig_atlas.layouts.stack: Layout stack
+fig_atlas.layouts.wide_bottom: Layout wide_bottom
+fig_atlas.mcp_server: ALWAYS_EXCLUDED APPLY INSTRUCTIONS PROTOCOLS SPECS Server ToolSpec argv_for call_tool figure_images run_fa serve tool_definitions
+fig_atlas.page: MM_PER_INCH PageSpec save_page_figure
+fig_atlas.param_tools: ALLOW CODE_DEFAULT Param STYLE_KWARGS StyleRef apply_sync comment_for explain find_param hardcoded layout_param layout_schema renderer_function_modules renderer_schemas scaffold sync_plan
+fig_atlas.params: load_bundle_params text_param
+fig_atlas.plugins: GROUPS PROJECT_PACKAGE Plugin entry_points load load_all project_root
+fig_atlas.preflight: ALLOW_GID DEFAULTS Finding MM_PER_INCH PANEL_TAG_GID capture_font_issues check_pdf check_png check_print_size draw_overlay font_size_profile panel_of preflight
+fig_atlas.print_check: PageSpec audit_figure
+fig_atlas.projects: BuildResult MANIFEST_STEP MARKER PREFLIGHT_STEP PUBLISH_STEP Project ProjectError VERIFY_STEP build_env build_project build_steps find_project find_root list_projects step_name
+fig_atlas.provenance: CODE_SUFFIXES HashCache INDEX_PATH PACKAGES Recorder SCHEMA SKIP_PARTS TOOLING build_index bundle_info check_freshness diff_records impacted_by is_orphan lineage main published_records run statistics_tables
+fig_atlas.publish: DEFAULT_TEMPLATE FigureSpec ProjectConfig publish
+fig_atlas.recipes: CORE_RECIPES Recipe all_recipes get recipe render
+fig_atlas.renderer_api: API outside
+fig_atlas.renderer_registry: CORE GROUP available directories find modules package_modules packages path_marker render
+fig_atlas.renderers: align_title_to_labels panel_label place_panel_tags render_bar_scatter render_bland_altman render_boxplot render_column_scatter render_correlation_matrix render_correlation_scatter render_dose_response render_dot_matrix render_effect_dots render_flow_diagram render_funnel render_group_scatter render_grouped_bar render_grouped_hbar render_heatmap render_histogram render_image_panel render_jaccard_heatmap render_line_band render_multi_group_heatmap render_paired_dumbbell render_paired_plot render_pca render_raincloud render_roc_curve render_sample_metric_bars render_signed_heatmap render_stacked_bar render_stacked_share_hbar render_survival render_table render_threshold_scatter render_tier_hbar render_treatment_schematic render_ts_profile render_two_set_euler render_upset render_venn render_violin
+fig_atlas.renderers._basic: CODE_DEFAULT GROUPS Param SCHEMA Schema Signed TEXT X_AXIS Y_AXIS finish groups legend text_param with_roles
+fig_atlas.renderers.bar_scatter: CODE_DEFAULT FAMILY Param SCHEMA Schema render_bar_scatter uses_schema
+fig_atlas.renderers.bland_altman: FAMILY GROUPS Param SCHEMA Schema Signed TEXT groups legend render_bland_altman text_param uses_schema
+fig_atlas.renderers.boxplot: CODE_DEFAULT FAMILY Param SCHEMA Schema render_boxplot uses_schema
+fig_atlas.renderers.column_scatter: CODE_DEFAULT FAMILY Param SCHEMA Schema render_column_scatter stars summarise text_param uses_schema
+fig_atlas.renderers.correlation_matrix: CODE_DEFAULT FAMILY Param SCHEMA Schema Signed readable_text_color render_correlation_matrix stars uses_schema
+fig_atlas.renderers.correlation_scatter: FAMILY GROUPS Param SCHEMA Schema TEXT X_AXIS Y_AXIS finish groups legend render_correlation_scatter uses_schema
+fig_atlas.renderers.dose_response: FAMILY GROUPS Param SCHEMA Schema TEXT X_AXIS Y_AXIS finish fit_four_pl four_pl groups legend render_dose_response uses_schema
+fig_atlas.renderers.dot_matrix: FAMILY Param SCHEMA Schema render_dot_matrix text_param typography uses_schema
+fig_atlas.renderers.dumbbell: FAMILY Param SCHEMA Schema render_paired_dumbbell uses_schema
+fig_atlas.renderers.effect_dots: FAMILY Param SCHEMA Schema render_effect_dots uses_schema with_roles
+fig_atlas.renderers.flow_diagram: FAMILY MM_PER_PT Param SCHEMA Schema VERTICAL_SLOPE render_flow_diagram uses_schema
+fig_atlas.renderers.funnel: CODE_DEFAULT FAMILY Param SCHEMA Schema render_funnel text_param uses_schema
+fig_atlas.renderers.group_scatter: FAMILY Param SCHEMA Schema render_group_scatter uses_schema with_roles
+fig_atlas.renderers.grouped_bar: CODE_DEFAULT FAMILY Param SCHEMA Schema render_grouped_bar stars summarise text_param uses_schema
+fig_atlas.renderers.grouped_hbar: CODE_DEFAULT FAMILY Param SCHEMA Schema render_grouped_hbar text_param typography uses_schema
+fig_atlas.renderers.heatmap: CODE_DEFAULT FAMILY Param SCHEMA Schema render_heatmap uses_schema
+fig_atlas.renderers.histogram: FAMILY GROUPS Param SCHEMA Schema TEXT X_AXIS Y_AXIS finish groups legend render_histogram uses_schema
+fig_atlas.renderers.image_panel: FAMILY Param SCHEMA Schema render_image_panel uses_schema
+fig_atlas.renderers.jaccard_heatmap: CODE_DEFAULT FAMILY Param SCHEMA Schema render_jaccard_heatmap text_param uses_schema
+fig_atlas.renderers.line_band: CODE_DEFAULT FAMILY Param SCHEMA Schema render_line_band summarise text_param typography uses_schema
+fig_atlas.renderers.multi_group_heatmap: CODE_DEFAULT FAMILY Param SCHEMA Schema render_multi_group_heatmap uses_schema
+fig_atlas.renderers.paired_plot: CODE_DEFAULT FAMILY Param SCHEMA Schema render_paired_plot stars summarise text_param uses_schema
+fig_atlas.renderers.panels: PANEL_TAG_GID align_title_to_labels panel_label place_panel_tags
+fig_atlas.renderers.pca: FAMILY Param SCHEMA Schema render_pca text_param uses_schema
+fig_atlas.renderers.raincloud: CODE_DEFAULT FAMILY Param SCHEMA Schema render_raincloud stars text_param uses_schema
+fig_atlas.renderers.roc_curve: FAMILY GROUPS Param SCHEMA Schema TEXT groups legend render_roc_curve text_param uses_schema
+fig_atlas.renderers.sample_metric_bars: FAMILY Param SCHEMA Schema render_sample_metric_bars uses_schema
+fig_atlas.renderers.signed_heatmap: FAMILY Param SCHEMA Schema readable_text_color render_signed_heatmap uses_schema
+fig_atlas.renderers.stacked_bar: CODE_DEFAULT FAMILY Param SCHEMA Schema TEXT Y_AXIS finish render_stacked_bar uses_schema
+fig_atlas.renderers.stacked_share_hbar: FAMILY Param SCHEMA Schema render_stacked_share_hbar uses_schema
+fig_atlas.renderers.survival: FAMILY GROUPS Param SCHEMA Schema TEXT X_AXIS Y_AXIS finish groups kaplan_meier legend render_survival uses_schema
+fig_atlas.renderers.table: FAMILY Param SCHEMA Schema StyleRef render_table uses_schema
+fig_atlas.renderers.text_color: contrast_ratio readable_text_color relative_luminance
+fig_atlas.renderers.threshold_scatter: CODE_DEFAULT FAMILY Param SCHEMA Schema render_threshold_scatter text_param typography uses_schema
+fig_atlas.renderers.tier_hbar: CODE_DEFAULT FAMILY Param SCHEMA Schema render_tier_hbar text_param uses_schema
+fig_atlas.renderers.treatment_schematic: FAMILY Param SCHEMA Schema render_treatment_schematic uses_schema
+fig_atlas.renderers.ts_profile: CODE_DEFAULT FAMILY Param SCHEMA Schema render_ts_profile uses_schema
+fig_atlas.renderers.two_set_euler: FAMILY Param SCHEMA Schema render_two_set_euler uses_schema
+fig_atlas.renderers.upset: FAMILY Param SCHEMA Schema render_upset uses_schema
+fig_atlas.renderers.venn: FAMILY Param SCHEMA Schema render_venn uses_schema
+fig_atlas.renderers.violin: FAMILY Param SCHEMA Schema TEXT Y_AXIS finish render_violin uses_schema
+fig_atlas.repo_commands: CATEGORIES ChangeConflict ChangeSet FAMILY_KEYS INIT_GITIGNORE INIT_README NAME ProjectError RENDERER_NAME TASKS TEMPLATES list_projects paper_name plan_ingest_bundle plan_init plan_new_project plan_new_renderer plan_promote plan_retire plot_block project_paths tasks_with
+fig_atlas.schema: BoundParams CODE_DEFAULT Param Schema SchemaWarning StyleRef TYPOGRAPHY_KEYS active_style typography uses_schema
+fig_atlas.schema_tools: NO_DEFAULT Read by_key extract_defaults
+fig_atlas.source_data: PENDING add file_name index_markdown take write
+fig_atlas.spec: FigureSpec
+fig_atlas.stats: CORRECTIONS CORRECTION_NAMES DEFAULT_THRESHOLDS PENDING TESTS TEST_NAMES adjust anova compare_to_control describe record stars take two_group write
+fig_atlas.tools: project_root
+fig_atlas.tools.audit_print_size: PageSpec ROOT compendium_pages main project_root run_worker style_path
+fig_atlas.tools.compile_storyline_pdf: CAPTION_STYLE COMPENDIUM_PAGE_PRESET OUTLINE_TITLE_CHARS PAPER_NAME PROJECT_ROOT TABLE_PAGE add_outline appendix_rows archive_revision compile_storyline_pdf default_storyline find_figure_pdf generate_appendix_page generate_caption_page generate_cover_page generate_table_page get_figure_metadata main outline_entries paper_slots parse_storyline_md project_root rows_that_fit storyline_revision storyline_yaml_path style_path table_layout
+fig_atlas.tools.consolidate_manifest: OUTPUTS PROVENANCE_COLUMNS ROOT active_projects build_index main project_root
+fig_atlas.tools.figure_baseline: BASELINE ProjectError ROOT STORYLINES build build_project compendium_projects environment find_config find_project main png_pixels_sha256 project_root published_files
+fig_atlas.tools.preflight: FIELDS OUT PRESET_KEYS ProjectError ROOT build_env check_published_files compendium_projects consistency_rows find_project main project_root run_worker style_path
+fig_atlas.tools.renderer_inventory: OUT PACKAGES ROOT STORYLINES build compendium_projects main project_root projects_by_script renderer_calls renderer_modules
+fig_atlas.tools.storyline: DEFAULT_PLAN NEW_PLAN NEW_YAML ProjectError REG_END REG_START REQUESTS_DIR ROOT cmd_check cmd_diff cmd_evidence cmd_init cmd_new cmd_registry cmd_requests cmd_revisions cmd_snapshots find_archived find_project main project_root registry_table
+fig_atlas.tools.storyline_evidence: DATE FILE_EXT GENERIC STATUSES TOKEN draft figure_evidence front_matter_text ledger link load_requests revision_records split_front_matter sync
+fig_atlas.tools.storyline_revisions: FULL_DATE HEADER KINDS blocks_in_record extract_blocks group mentions record_text report sync write_index
+fig_atlas.tools.storyline_snapshot: MAX_KEYS SCHEMA current diff draft_block figure_changes figure_state health_line health_summary list_snapshots load preflight_errors provenance_path render revision_number snapshot_extras
+fig_atlas.tools.tutorial: ROOT STEP new_project_repo replace_line run steps
+fig_atlas.verify: ProjectConfig verify_atlas write_report
+fig_atlas.yamledit: Document NotRoundTrippable STYLES load round_trip_style
+fig_atlas_omics: MODULES prep_da_go_cluster_df prep_da_kegg_df prep_da_volcano_df
+fig_atlas_omics.cli: contents register run
+fig_atlas_omics.contracts: CONTRACTS Contract INGEST
+fig_atlas_omics.da_ingest: prep_da_go_cluster_df prep_da_kegg_df prep_da_volcano_df
+fig_atlas_omics.go_term_clustering: JACCARD_DIST_THRESHOLD cluster_cross_condition_terms cluster_go_terms long_table_from_ora_bundles select_clusters_by_group term_gene_sets
+fig_atlas_omics.recipes: RECIPES
+fig_atlas_omics.renderers: count_cluster_row_groups describe_stars render_binary_motif_heatmap render_chromosome_ideogram render_cis_linkage_panel render_clustered_go_heatmap render_count_summary render_cross_condition_dotplot render_cross_condition_heatmap render_gene_model_track render_go_bar render_go_cluster_dot render_go_dot render_go_rrvgo_treemap render_interval_track render_ma_plot render_motif_architecture_table render_motif_dotplot render_pathway_evidence_dotplot render_pathway_test_matrix render_peak_feature_composition render_peak_feature_enrichment render_segment_array render_single_tf_expression_scatter_bar render_species_response_scatter render_tf_expression_scatter_grid render_volcano
+fig_atlas_omics.renderers._tracks: axes_width_pt pack_rows text_span
+fig_atlas_omics.renderers.binary_motif_heatmap: CODE_DEFAULT FAMILY Param SCHEMA Schema render_binary_motif_heatmap text_param typography uses_schema
+fig_atlas_omics.renderers.chromosome_ideogram: CODE_DEFAULT FAMILY Param SCHEMA STAINS Schema render_chromosome_ideogram text_param typography uses_schema
+fig_atlas_omics.renderers.cis_linkage: CODE_DEFAULT FAMILY Param SCHEMA Schema render_cis_linkage_panel uses_schema
+fig_atlas_omics.renderers.clustered_go_heatmap: FAMILY Param SCHEMA Schema readable_text_color render_clustered_go_heatmap uses_schema
+fig_atlas_omics.renderers.count_summary: CODE_DEFAULT FAMILY Param SCHEMA Schema render_count_summary text_param uses_schema
+fig_atlas_omics.renderers.cross_condition_dotplot: CODE_DEFAULT FAMILY Param SCHEMA Schema render_cross_condition_dotplot text_param typography uses_schema
+fig_atlas_omics.renderers.cross_condition_heatmap: CODE_DEFAULT FAMILY Param SCHEMA Schema count_cluster_row_groups render_cross_condition_heatmap text_param typography uses_schema
+fig_atlas_omics.renderers.gene_model_track: FAMILY Param SCHEMA Schema pack_rows render_gene_model_track text_span uses_schema
+fig_atlas_omics.renderers.go_bar: CODE_DEFAULT FAMILY Param SCHEMA Schema render_go_bar text_param uses_schema
+fig_atlas_omics.renderers.go_cluster_dot: CODE_DEFAULT FAMILY Param SCHEMA Schema render_go_cluster_dot text_param uses_schema
+fig_atlas_omics.renderers.go_dot: CODE_DEFAULT FAMILY Param SCHEMA Schema render_go_dot text_param uses_schema
+fig_atlas_omics.renderers.go_rrvgo_treemap: CODE_DEFAULT FAMILY Param SCHEMA Schema render_go_rrvgo_treemap text_param uses_schema
+fig_atlas_omics.renderers.interval_track: CODE_DEFAULT FAMILY Param SCHEMA Schema pack_rows render_interval_track text_param text_span typography uses_schema
+fig_atlas_omics.renderers.ma_plot: FAMILY Param RECIPE SCHEMA Schema recipe render_ma_plot render_recipe uses_schema
+fig_atlas_omics.renderers.motif_dotplot: CODE_DEFAULT FAMILY Param SCHEMA Schema render_motif_dotplot text_param uses_schema
+fig_atlas_omics.renderers.motif_table: FAMILY Param SCHEMA Schema draw_sequence_logo_box render_motif_architecture_table uses_schema
+fig_atlas_omics.renderers.pathway_evidence_dotplot: DEFAULT_COLORS FAMILY Param SCHEMA Schema render_pathway_evidence_dotplot uses_schema
+fig_atlas_omics.renderers.pathway_test_matrix: CODE_DEFAULT FAMILY Param SCHEMA Schema render_pathway_test_matrix uses_schema
+fig_atlas_omics.renderers.peak_feature_enrichment: CODE_DEFAULT FAMILY Param SCHEMA Schema render_peak_feature_composition render_peak_feature_enrichment text_param uses_schema
+fig_atlas_omics.renderers.segment_array: FAMILY Param SCHEMA Schema render_segment_array text_param typography uses_schema
+fig_atlas_omics.renderers.species_response_scatter: FAMILY Param SCHEMA Schema render_species_response_scatter uses_schema
+fig_atlas_omics.renderers.tf_expression_bars: CODE_DEFAULT FAMILY Param SCHEMA Schema describe_stars gene_tests render_single_tf_expression_scatter_bar render_tf_expression_scatter_grid uses_schema
+fig_atlas_omics.renderers.volcano: FAMILY Param RECIPE SCHEMA Schema recipe render_recipe render_volcano uses_schema
