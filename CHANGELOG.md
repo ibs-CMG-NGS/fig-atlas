@@ -6,6 +6,15 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.2] — 2026-12-17
+
+### Fixed
+
+- **Storyline registry tables written by fig-atlas are recognised again.** 0.5.0 and 0.5.1 looked for the
+  table's marker with the new command's name only, so `figrism storyline check` called an unchanged table
+  out of date and `figrism storyline registry` put a second pair of markers around it. The table itself
+  was right. Run `figrism storyline registry` once to remove doubled markers.
+
 ## [0.5.1] — 2026-12-17
 
 ### Fixed

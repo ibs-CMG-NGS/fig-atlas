@@ -119,6 +119,20 @@ def test_a_mark_written_with_the_old_constant_is_understood():
     assert param_tools.ALLOW in old_names.ALLOW_LITERAL
 
 
+def test_a_registry_table_written_by_0_4_is_found():
+    """0.5.0 and 0.5.1 looked for the marker with the new command's name only: `storyline check` called
+    the table out of date, and `storyline registry` put a second pair of markers around it."""
+    from figrism.tools.storyline import REG_END, REG_START, _replace_registry
+    old = REG_START.replace("figrism storyline", "fa storyline")
+    assert old != REG_START
+    table, head, tail = ["| Manuscript Figure |", "| a |"], ["# Plan", ""], ["", "> a revision"]
+    text = "\n".join([*head, old, *table, REG_END, *tail])
+    assert _replace_registry(text, table) == text
+    assert _replace_registry(text, [*table, "| b |"]) == text.replace("| a |", "| a |\n| b |")
+    doubled = "\n".join([*head, old, REG_START, *table, REG_END, REG_END, *tail])
+    assert _replace_registry(doubled, table) == text.replace(old, REG_START)
+
+
 # ------------------------------------------------------------------ plugins --
 def _declare(monkeypatch, *eps):
     """Entry points as (distribution, group, value)."""

@@ -12,7 +12,7 @@ fig-atlas and remove fig-atlas later, that folder and the command go with it. So
 
 ```bash
 pip uninstall fig-atlas
-pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.5.1"
+pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.5.2"
 figrism --version
 ```
 
@@ -24,7 +24,7 @@ the `pip install` line again with `--force-reinstall --no-deps`.
 In your repository's `requirements.txt`, the name and the address both change:
 
 ```text
-figrism @ git+https://github.com/ibs-CMG-NGS/figrism@v0.5.1
+figrism @ git+https://github.com/ibs-CMG-NGS/figrism@v0.5.2
 ```
 
 A pin to a release up to `v0.4.1` keeps the name `fig-atlas`. GitHub forwards the old repository
