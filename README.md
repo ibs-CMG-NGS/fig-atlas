@@ -8,7 +8,7 @@ reproducible build product of a *data bundle*, a *commented configuration* and a
 - **Every visual value lives in the config** — colours, sizes, thresholds, layout — each with a
   comment giving its role, unit and how to tune it. Researchers change figures without reading code.
 - **Figures are drawn at final print size** (1:1 on page presets) and **checked before print**:
-  24 pre-print checks find text overlaps, clipping, too-small text, colours that colour-blind
+  35 pre-print checks find text overlaps, clipping, too-small text, colours that colour-blind
   readers cannot tell apart, Type 3 fonts and low resolution, with an overlay showing where.
 - **Every figure records its provenance** — the data files it actually read (with hashes), the
   code and configuration — so `figrism status` tells which figures a data change made stale, and the
@@ -27,35 +27,32 @@ The core is domain-neutral (bars, lines with error bands, scatter, heatmaps, Ven
 panels, ...); field-specific readers, bundle contracts and recipes come as plug-in packs. An omics
 pack (`figrism_omics`: volcano, MA, GO enrichment, motifs, ...) is included.
 
-*Formerly fig-atlas (up to 0.4.x): [what to change, and when](docs/howto/move_from_fig_atlas.md).*
+*Formerly fig-atlas (up to 0.4.x): [what to change, and when](https://ibs-cmg-ngs.github.io/figrism/howto/move_from_fig_atlas/).*
 
 ## Install
 
-Python 3.10+ on Linux, macOS or Windows (CI tests all three, on Python 3.12). There is no PyPI
-package yet: install a release from GitHub into the environment you use for your figures. The
-commands use `v0.5.2`; the newest is on the [releases page](https://github.com/ibs-CMG-NGS/figrism/releases).
+Python 3.10+ on Linux, macOS or Windows (CI tests all three, on Python 3.12). Install
+it from [PyPI](https://pypi.org/project/figrism/) into the environment you use for your figures:
 
 ```bash
 conda create -n figures python=3.12 && conda activate figures      # or a venv
-pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.5.2"
+pip install figrism
 figrism --version
 ```
 
-Without Git: `pip install "https://github.com/ibs-CMG-NGS/figrism/archive/refs/tags/v0.5.2.zip"`.
-Pin the release in your project repository's `requirements.txt`
-(`figrism @ git+https://github.com/ibs-CMG-NGS/figrism@v0.5.2`) so co-authors and reviewers
-install the same version. The journal presets use Arial: macOS and Windows have it; on Linux
+Pin the release in your project repository's `requirements.txt` (`figrism==0.5.3`) so co-authors
+and reviewers install the same version. The journal presets use Arial: macOS and Windows have it; on Linux
 install it (for example `ttf-mscorefonts-installer`), or preflight reports the substituted font.
 Rebuilds are byte-identical on one platform with one set of fonts, not across platforms.
 
 **The full guide** -- venv, optional parts, upgrading, troubleshooting, in English and Korean:
-[docs/howto/install.md](docs/howto/install.md), online at
+[docs/howto/install.md](https://ibs-cmg-ngs.github.io/figrism/howto/install/), online at
 https://ibs-cmg-ngs.github.io/figrism/howto/install/.
 
 **With an AI agent** (Claude Code, Codex, Gemini CLI, ...), install a release the same way: the
 agent works in your project repository, where `figrism init` writes the rules it reads (`AGENTS.md`),
 and calls the installed `figrism` commands, directly or as MCP tools
-([docs/howto/ai_agents.md](docs/howto/ai_agents.md)). A clone of this repository is for changing
+([docs/howto/ai_agents.md](https://ibs-cmg-ngs.github.io/figrism/howto/ai_agents/)). A clone of this repository is for changing
 Figrism itself.
 
 To change Figrism itself, install a copy of the source *editable*:
@@ -95,15 +92,15 @@ and open http://127.0.0.1:8000.
 
 - **Guide for researchers** (`docs/guide/`, English with a Korean version): what the tool does and how a figure flows from data
   to paper, for scientists with no programming background.
-- **Tutorials**: [first figure](docs/tutorials/first_figure.md) (run by CI as written),
-  [arrange the panels with a layout](docs/tutorials/layouts.md),
-  [imaging figure](docs/tutorials/imaging_figure.md).
-- **How-to**: [connect AI agents](docs/howto/ai_agents.md), [write a domain pack](docs/howto/new_domain_pack.md).
-- **Reference** (generated from the code): [commands](docs/reference/cli.md), [Python functions](docs/reference/api.md),
-  [config keys](docs/reference/config.md), [renderer gallery](docs/reference/gallery.md),
-  [data bundle contracts](docs/contracts/README.md).
-- **Design decisions**: [docs/decisions/](docs/decisions/README.md).
-- **Rules for people and AI agents** working in a project repository: [AGENTS.md](AGENTS.md).
+- **Tutorials**: [first figure](https://ibs-cmg-ngs.github.io/figrism/tutorials/first_figure/) (run by CI as written),
+  [arrange the panels with a layout](https://ibs-cmg-ngs.github.io/figrism/tutorials/layouts/),
+  [imaging figure](https://ibs-cmg-ngs.github.io/figrism/tutorials/imaging_figure/).
+- **How-to**: [connect AI agents](https://ibs-cmg-ngs.github.io/figrism/howto/ai_agents/), [write a domain pack](https://ibs-cmg-ngs.github.io/figrism/howto/new_domain_pack/).
+- **Reference** (generated from the code): [commands](https://ibs-cmg-ngs.github.io/figrism/reference/cli/), [Python functions](https://ibs-cmg-ngs.github.io/figrism/reference/api/),
+  [config keys](https://ibs-cmg-ngs.github.io/figrism/reference/config/), [renderer gallery](https://ibs-cmg-ngs.github.io/figrism/reference/gallery/),
+  [data bundle contracts](https://ibs-cmg-ngs.github.io/figrism/contracts/).
+- **Design decisions**: [docs/decisions/](https://ibs-cmg-ngs.github.io/figrism/decisions/).
+- **Rules for people and AI agents** working in a project repository: [AGENTS.md](https://github.com/ibs-CMG-NGS/figrism/blob/main/AGENTS.md).
 
 ## Development
 
@@ -119,4 +116,4 @@ the package export). Renderers are shapes, not fields: see design decision 0003.
 
 ## Licence and citation
 
-Code: MIT, © 2026 ibs-CMG-NGS ([LICENSE](LICENSE)). Please cite as in [CITATION.cff](CITATION.cff).
+Code: MIT, © 2026 ibs-CMG-NGS ([LICENSE](https://github.com/ibs-CMG-NGS/figrism/blob/main/LICENSE)). Please cite as in [CITATION.cff](https://github.com/ibs-CMG-NGS/figrism/blob/main/CITATION.cff).

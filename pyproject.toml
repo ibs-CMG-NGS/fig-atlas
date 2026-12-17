@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "figrism"
-version = "0.5.2"
+version = "0.5.3"
 description = "Config-driven, verifiable and provenance-tracked publication figures"
 readme = "README.md"
 license = "MIT"
@@ -53,7 +53,9 @@ omics = "figrism_omics.recipes:RECIPES"
 omics = "figrism_omics.cli:register"
 
 [project.urls]
-Repository = "https://github.com/ibs-cmg-ngs/figrism"
+Documentation = "https://ibs-cmg-ngs.github.io/figrism/"
+Repository = "https://github.com/ibs-CMG-NGS/figrism"
+Changelog = "https://github.com/ibs-CMG-NGS/figrism/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 # fig_atlas, fig_atlas_omics: the old import names, until 1.0 (figrism/old_names.py).

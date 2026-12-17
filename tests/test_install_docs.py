@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["README.md", "docs/howto/install.md", "docs/howto/install.ko.md"]
-TAG = re.compile(r"figrism(?:@|/archive/refs/tags/)v(\d+\.\d+\.\d+)")
+TAG = re.compile(r"figrism(?:==|@v)(\d+\.\d+\.\d+)")        # a PyPI version or a GitHub tag
 SHOWN = re.compile(r"`figrism (\d+\.\d+\.\d+) \(")
 
 

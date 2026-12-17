@@ -5,8 +5,7 @@ the environment they use for their figures, and keep their figures in a separate
 repository* (made with `figrism init`). Only people who change Figrism itself need a copy of its source
 (the last section).
 
-There is no PyPI package yet, so `pip install figrism` does not work. pip installs a release
-straight from GitHub instead, which pins the version just as well.
+Releases are on [PyPI](https://pypi.org/project/figrism/), so `pip install figrism` installs the newest one.
 
 ## What you need
 
@@ -14,20 +13,17 @@ straight from GitHub instead, which pins the version just as well.
 |---|---|
 | Python | 3.10 or newer (the tests run on 3.12), on Windows, macOS or Linux |
 | An environment | conda (Miniconda, Anaconda) or Python's own `venv`; one environment per research project is easiest to keep reproducible |
-| Git | for the first install form below; the second form works without it |
+| Git | not needed to install a release; only to install from GitHub or to change Figrism itself |
 | Fonts | the journal presets use Arial: Windows and macOS have it; on Linux install it (e.g. `ttf-mscorefonts-installer`), or the checks report the substituted font |
 
 ## Install a release
-
-Pick the newest release from the [releases page](https://github.com/ibs-CMG-NGS/figrism/releases);
-the commands below use `v0.5.2`.
 
 With conda:
 
 ```bash
 conda create -n figures python=3.12
 conda activate figures
-pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.5.2"
+pip install figrism
 ```
 
 With `venv`:
@@ -36,7 +32,7 @@ With `venv`:
 python -m venv .venv
 .venv\Scripts\activate                 # Windows (PowerShell or cmd)
 source .venv/bin/activate              # macOS, Linux
-pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.5.2"
+pip install figrism
 ```
 
 Run these in the folder you work in, usually your project repository. `python -m venv .venv`
@@ -46,17 +42,19 @@ Linux). That is expected: it is the installed package, not a copy to edit. Leave
 and keep it out of git (the `.gitignore` that `figrism init` writes does); to start over, delete it and
 run the commands again. Activate it in every new terminal before you run `figrism`.
 
-Without Git, install the release archive instead (same package):
+For a particular release, name its version: `pip install figrism==0.5.3`. What each release changed is on the
+[releases page](https://github.com/ibs-CMG-NGS/figrism/releases). Releases before 0.5.3 are not on PyPI;
+install those, or a version that is not released yet, from GitHub (needs Git):
 
 ```bash
-pip install "https://github.com/ibs-CMG-NGS/figrism/archive/refs/tags/v0.5.2.zip"
+pip install "git+https://github.com/ibs-CMG-NGS/figrism@v0.5.3"
 ```
 
 Optional parts are named in brackets: `workflow` (Snakemake), `docs` (to build this documentation
 site), `test` (pytest).
 
 ```bash
-pip install "figrism[workflow] @ git+https://github.com/ibs-CMG-NGS/figrism@v0.5.2"
+pip install "figrism[workflow]"
 ```
 
 ## Check the installation
@@ -67,7 +65,7 @@ figrism --help
 ```
 
 `figrism --version` prints the version and the folder the package is imported from, for example
-`figrism 0.5.2 (.../site-packages)`. `figrism renderers` and `figrism layouts` show what it can draw and arrange, even before you make a project repository. Then make a project repository and a first figure:
+`figrism 0.5.3 (.../site-packages)`. `figrism renderers` and `figrism layouts` show what it can draw and arrange, even before you make a project repository. Then make a project repository and a first figure:
 [Tutorial: first figure](../tutorials/first_figure.md).
 
 ## Pin the version in your project repository
@@ -76,14 +74,14 @@ Write the release into a `requirements.txt` at the top of your project repositor
 (a co-author, a reviewer, you in two years) installs the same Figrism:
 
 ```text
-figrism @ git+https://github.com/ibs-CMG-NGS/figrism@v0.5.2
+figrism==0.5.3
 ```
 
 ```bash
 pip install -r requirements.txt
 ```
 
-`pip freeze` shows the exact commit that was installed. Each figure's provenance record also keeps
+`pip freeze` shows the exact version that was installed. Each figure's provenance record also keeps
 the code it was built with.
 
 ## Upgrade
@@ -133,7 +131,7 @@ installed editable. Run the tests with `python -m pytest`.
 | Problem | Cause and fix |
 |---|---|
 | `figrism: command not found` (`'figrism' is not recognized` on Windows) | The environment is not active: `conda activate figures` (or activate the `venv`). `python -m figrism` works the same as `figrism`. |
-| `git: command not found` during the install | Use the archive form above (`.../archive/refs/tags/v0.5.2.zip`), or install Git. |
+| `git: command not found` during the install | Install from PyPI (`pip install figrism`), which does not need Git, or install Git. |
 | `figrism --version` shows a folder you did not expect | Python found another copy of Figrism, often because you ran it inside a Figrism source folder. Run `figrism` from your project repository. |
 | On Windows, a DLL error when you run the environment's `python.exe` directly | Activate the environment first; it puts the libraries (`Library\bin`) on the path. |
 | The checks report a substituted font | Install Arial (Linux), or use a preset with a font you have. |
