@@ -6,6 +6,18 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.5.3] — 2026-12-18
+
+### Added
+
+- **Figrism is on PyPI**: `pip install figrism`, without Git. Each version tag now publishes the package there
+  as well as the GitHub release. The package's code is that of 0.5.2; pins to a GitHub tag keep working.
+
+### Changed
+
+- The README and the install guides, in both languages, install from PyPI. The README's links are full
+  addresses, so they also work on the PyPI page, and it gives the present number of pre-print checks (35).
+
 ## [0.5.2] — 2026-12-17
 
 ### Fixed

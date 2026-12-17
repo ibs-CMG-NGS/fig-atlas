@@ -1,18 +1,25 @@
 name: Release
 
-# Pushing a version tag publishes a GitHub release with that version's CHANGELOG.md section.
-# It does not wait for CI: push the tag once CI has passed on the release commit.
+# Pushing a version tag publishes a GitHub release with that version's CHANGELOG.md section, and the
+# package on PyPI. It does not wait for CI: push the tag once CI has passed on the release commit.
 #   git tag -a v1.2.3 -m "Figrism 1.2.3" && git push origin v1.2.3
+#
+# Rehearsal: "Run workflow" (gh workflow run release.yml) uploads the package to TestPyPI only.
+#
+# PyPI and TestPyPI know this repository as a trusted publisher (no token is stored here): the owner
+# and repository, this file's name (release.yml) and the environments below (pypi, testpypi) must
+# match what is registered there. A version on PyPI can never be uploaded a second time.
 
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 
 permissions:
-  contents: write   # create the release
+  contents: read
 
 jobs:
-  release:
+  build:
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -21,7 +28,42 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: The tag matches the version in pyproject.toml
+        if: github.event_name == 'push'
         run: grep -qxF "version = \"${GITHUB_REF_NAME#v}\"" <(tr -d '\r' < pyproject.toml)
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Build the package and check what PyPI will show
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+
+      - name: The built package installs and runs
+        run: |
+          python -m venv "$RUNNER_TEMP/clean"
+          "$RUNNER_TEMP/clean/bin/pip" install dist/*.whl
+          cd "$RUNNER_TEMP" && clean/bin/figrism --version && clean/bin/figrism renderers > /dev/null
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  release:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write   # create the release
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
 
       - name: Release notes from CHANGELOG.md
         run: |
@@ -31,8 +73,8 @@ jobs:
             'index($0,h)==1{f=1;next} f&&/^## \[/{exit} f' CHANGELOG.md |
             sed -E "s#\]\((docs/[^)]*)\)#](${url}/blob/${GITHUB_REF_NAME}/\1)#g" > notes.md
           grep -q '[^[:space:]]' notes.md   # fails when the version has no section
-          printf '\nFull notes: [CHANGELOG.md](%s/blob/%s/CHANGELOG.md). Install: `pip install "git+%s@%s"`.\n' \
-            "$url" "$GITHUB_REF_NAME" "$url" "$GITHUB_REF_NAME" >> notes.md
+          printf '\nFull notes: [CHANGELOG.md](%s/blob/%s/CHANGELOG.md). Install: `pip install figrism==%s`.\n' \
+            "$url" "$GITHUB_REF_NAME" "${GITHUB_REF_NAME#v}" >> notes.md
 
       - name: Create the release
         env:
@@ -40,3 +82,38 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" --verify-tag \
             --title "Figrism ${GITHUB_REF_NAME#v}" --notes-file notes.md
+
+  pypi:
+    needs: [build, release]
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/figrism/
+    permissions:
+      id-token: write   # trusted publishing: PyPI checks the identity of this workflow
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  testpypi:
+    needs: build
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/project/figrism/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true   # a second rehearsal of the same version is not an error
