@@ -71,8 +71,8 @@ cards:
     status: done
     depends_on: [N-05]
     owner: "claude"
-    commits: [b92cb96]
-    notes: "v0.5.0 released; the old documentation address is forwarded by the repository ibs-cmg-ngs.github.io; v0.4.1 still installs from the old address"
+    commits: [b92cb96, cc912bf]
+    notes: "v0.5.0 released; the old documentation address is forwarded by the repository ibs-cmg-ngs.github.io; v0.4.1 still installs from the old address; 0.5.1 (PR #63) puts back three public names of 0.4.1 that 0.5.0 had dropped, found while doing N-08"
   - id: N-07
     title: "study repository: environment, editor tasks, string comparisons; sample figures equal before and after"
     phase: 3
@@ -84,9 +84,9 @@ cards:
   - id: N-08
     title: "paper repository: pins, figure text, table scripts; rebuild all nine figures; manuscript and storyline records"
     phase: 3
-    status: todo
+    status: in_review
     depends_on: [N-06]
-    owner: ""
+    owner: "claude"
     commits: []
     notes: "look at every figure whose text changed: preflight missed a label that ran out of its box (risk R9)"
   - id: N-09
