@@ -9,7 +9,7 @@ decided:                        # settled before the gates
 gates:                          # researcher decisions (plan section 6): pending | passed <date and note>
   G1: "passed 2026-12-17 (author: go ahead with phase 1)"
   G2: "passed 2026-12-17 (the old import names keep working until 1.0, like `fa`)"
-  G3: pending                   # rename the GitHub repository and release 0.5.0
+  G3: "passed 2026-12-17 (author: release 0.5.0 once the macOS check passes)"
   G4: pending                   # publish on PyPI and mint the DOI
 phase_gates:                    # a phase's cards can start only after these gates have passed
   1: [G1, G2]
@@ -28,7 +28,7 @@ cards:
   - id: N-02
     title: "rename the packages and every use in code, tests, examples, scripts and CI, with the listed exceptions"
     phase: 1
-    status: in_review
+    status: done
     depends_on: [N-01]
     owner: "claude"
     commits: [a3f4cc2]
@@ -36,7 +36,7 @@ cards:
   - id: N-03
     title: "old names keep working: import aliases, python -m, renderer strings, plugin groups, repository marker"
     phase: 1
-    status: in_review
+    status: done
     depends_on: [N-02]
     owner: "claude"
     commits: [b003888]
@@ -44,7 +44,7 @@ cards:
   - id: N-11
     title: "command `figrism` with `fa` as the old name; MCP tools `figrism_*`; allow-literal mark and environment variables"
     phase: 1
-    status: in_review
+    status: done
     depends_on: [N-02]
     owner: "claude"
     commits: [b003888]
@@ -52,7 +52,7 @@ cards:
   - id: N-04
     title: "documentation in both languages, CITATION, templates, regenerated reference, moving from the old name"
     phase: 1
-    status: in_review
+    status: done
     depends_on: [N-02, N-11]
     owner: "claude"
     commits: [ed6d334]
@@ -60,19 +60,19 @@ cards:
   - id: N-05
     title: "verification: CI on three systems, examples equal to 0.4.1, wheel install in a clean environment"
     phase: 1
-    status: in_progress
+    status: done
     depends_on: [N-03, N-04, N-11]
     owner: "claude"
-    commits: []
-    notes: "done on Windows: test suite, site, CI checks, clean wheel install, gallery pictures equal to 0.4.1; waiting for CI on three systems"
+    commits: [b92cb96]
+    notes: "CI passed on three systems for PR #61 and for the release commit"
   - id: N-06
     title: "rename the GitHub repository, merge, deploy the site, redirect page, release 0.5.0"
     phase: 2
-    status: todo
+    status: done
     depends_on: [N-05]
-    owner: ""
-    commits: []
-    notes: ""
+    owner: "claude"
+    commits: [b92cb96, cc912bf]
+    notes: "v0.5.0 released; the old documentation address is forwarded by the repository ibs-cmg-ngs.github.io; v0.4.1 still installs from the old address; 0.5.1 (PR #63) puts back three public names of 0.4.1 that 0.5.0 had dropped, found while doing N-08"
   - id: N-07
     title: "study repository: environment, editor tasks, string comparisons; sample figures equal before and after"
     phase: 3
@@ -84,9 +84,9 @@ cards:
   - id: N-08
     title: "paper repository: pins, figure text, table scripts; rebuild all nine figures; manuscript and storyline records"
     phase: 3
-    status: todo
+    status: in_review
     depends_on: [N-06]
-    owner: ""
+    owner: "claude"
     commits: []
     notes: "look at every figure whose text changed: preflight missed a label that ran out of its box (risk R9)"
   - id: N-09
